@@ -1,0 +1,853 @@
+{
+  "site": {
+    "name": "Nayeem Hoshen",
+    "person": "Mohammad Nayeem Hoshen",
+    "base": "https://nayeemhoshenonik-a11y.github.io/nayeem-portfolio/",
+    "email": "nayeemhoshenonik@gmail.com",
+    "phone": "+8801950648154",
+    "phoneLabel": "01950648154",
+    "whatsapp": "8801950648154",
+    "updated": "2026-12-09"
+  },
+  "sectors": [
+    {
+      "slug": "restaurants",
+      "name": "Restaurants & Cafés",
+      "short": "Restaurants",
+      "acc": "#FF5A3C",
+      "word": "RESTAURANTS",
+      "tagline": "Menus that make people hungry",
+      "for": "Restaurants, cafés, cloud kitchens, dessert and drinks shops",
+      "headline": [
+        "Websites that make people",
+        "hungry."
+      ],
+      "lead": "Most diners look a place up before they visit or order. I build restaurant sites where the menu, the food and the way to order come first, with motion that makes every dish feel worth the trip.",
+      "needsTitle": "What a restaurant site has to do.",
+      "needs": [
+        {
+          "t": "A menu people can read",
+          "d": "A real web menu with photos and prices, not a blurry PDF. Easy to update when prices change, and readable by Google."
+        },
+        {
+          "t": "One tap to order",
+          "d": "Order buttons that go straight to WhatsApp, Messenger, foodpanda or your own order form, wherever you already take orders."
+        },
+        {
+          "t": "Hours, location, booking",
+          "d": "Opening hours, a map pin, click-to-call and table booking, all within thumb reach on a phone."
+        },
+        {
+          "t": "A feeling, not a template",
+          "d": "Your dishes, colours and story as the design: a neon wok, a steaming dumpling, a bowl that slides in. The things people remember."
+        }
+      ],
+      "includes": [
+        "Full menu with categories, photos, prices and spice or diet tags",
+        "Order buttons for WhatsApp, Messenger, foodpanda or your own order form",
+        "Table booking request form",
+        "Google Maps location, opening hours and click-to-call",
+        "Offers and combo banner you can change yourself",
+        "Photo gallery and a short story of the place",
+        "Google Business Profile setup and menu data Google can read",
+        "Phone-first, fast build on your own domain"
+      ],
+      "addons": [
+        "Online ordering with cart and delivery areas",
+        "QR menu for tables",
+        "Bangla and English menu",
+        "Monthly menu and offer updates"
+      ],
+      "steps": [
+        {
+          "t": "Taste and talk",
+          "d": "We go through your menu, best sellers and how orders come in today."
+        },
+        {
+          "t": "Menu structure",
+          "d": "Categories, which photos to shoot and the order path for phone users."
+        },
+        {
+          "t": "Design and motion",
+          "d": "A look built from your food, with one hero moment for your signature dish."
+        },
+        {
+          "t": "Launch and Maps",
+          "d": "Go live, connect Google Maps and hand over a menu you can edit."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I change prices and dishes myself?",
+          "a": "Yes. The menu is built so you can edit items, prices and photos without touching code, or I can handle monthly updates for you."
+        },
+        {
+          "q": "I'm already on foodpanda and Facebook. Why a website?",
+          "a": "Those platforms own the page and the customer. Your site is the one place that shows your full menu and story, comes up when people search your name on Google, and sends orders straight to you."
+        },
+        {
+          "q": "Will it work well on phones?",
+          "a": "It's designed for phones first: menu, call, map and order buttons sit within thumb reach, and pages stay light so they load on mobile data."
+        },
+        {
+          "q": "Can customers pay online?",
+          "a": "Cash on delivery works from day one. bKash and card payments can be added through a local payment gateway when you're ready."
+        }
+      ],
+      "ctaTitle": "Running a restaurant? Let's build yours.",
+      "wa": "Hi Nayeem, I run a restaurant/café and I'd like a website.",
+      "seoTitle": "Restaurant & Café Website Design | Nayeem Hoshen",
+      "seoDesc": "Restaurant and café websites with photo menus, one-tap ordering, table booking and Google Maps, designed with motion and built fast for phones.",
+      "noun": "restaurant",
+      "owners": "restaurant owners",
+      "customer": "guest"
+    },
+    {
+      "slug": "healthcare",
+      "name": "Healthcare & Clinics",
+      "short": "Healthcare",
+      "acc": "#4FD1C5",
+      "word": "HEALTHCARE",
+      "tagline": "Calm, clear sites that book patients",
+      "for": "Dental clinics, medical centres, diagnostic labs, physiotherapy and wellness practices",
+      "headline": [
+        "Websites patients",
+        "trust",
+        "before they walk in."
+      ],
+      "lead": "Patients compare clinics on their phone before they call. I design clinic sites that explain treatments simply, show the people and the place, and make booking a visit the easiest next step.",
+      "needsTitle": "What a clinic site has to do.",
+      "needs": [
+        {
+          "t": "Explain, don't scare",
+          "d": "Treatment pages in plain words, with diagrams or live 3D, so patients understand what will happen before they arrive."
+        },
+        {
+          "t": "Booking without phone tag",
+          "d": "An appointment request that picks the service, doctor and time, then lands in your WhatsApp or inbox."
+        },
+        {
+          "t": "Faces and credentials",
+          "d": "Doctor profiles with qualifications, chamber hours and photos of the clinic, because trust starts with people."
+        },
+        {
+          "t": "Found on Google Maps",
+          "d": "A site and Google Business Profile that say the same thing, so you show up when someone nearby searches for care."
+        }
+      ],
+      "includes": [
+        "Service and treatment pages written in plain language",
+        "Appointment request form with service, doctor and preferred time",
+        "Doctor profiles with degrees, chamber days and hours",
+        "Clinic tour, equipment and hygiene section",
+        "Prices or 'starting from' ranges, for the services you choose",
+        "FAQ, preparation and aftercare notes",
+        "WhatsApp, click-to-call and Google Maps",
+        "Forms that ask only for what's needed to book"
+      ],
+      "addons": [
+        "Live 3D treatment explainers, like Dentex",
+        "Bangla and English pages",
+        "Appointment reminder messages",
+        "Before/after gallery with patient consent"
+      ],
+      "steps": [
+        {
+          "t": "Understand the practice",
+          "d": "Your main treatments, your doctors and the questions patients ask most."
+        },
+        {
+          "t": "Patient path",
+          "d": "From first search to booked visit: which pages, which answers, which button."
+        },
+        {
+          "t": "Design and explainers",
+          "d": "A calm look, clear type and visuals that make each treatment easy to grasp."
+        },
+        {
+          "t": "Launch and listings",
+          "d": "Go live, align your Google Business Profile and show your front desk how bookings arrive."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can patients book online?",
+          "a": "Yes. Patients pick a service and a preferred time, and the request reaches your front desk on WhatsApp or email to confirm. A full booking calendar can be added later."
+        },
+        {
+          "q": "Can we show our prices?",
+          "a": "Yes. Many patients look for cost first, so you can show fixed prices or 'starting from' ranges for the services you choose."
+        },
+        {
+          "q": "Is patient information safe?",
+          "a": "Booking forms ask only for what's needed, run over HTTPS and aren't published on the site. Medical records never go through the website."
+        },
+        {
+          "q": "Can you build something like Dentex for us?",
+          "a": "Yes. Dentex is a concept I built to show how a treatment can be explained in live 3D. It can be adapted to your treatments, brand and language."
+        }
+      ],
+      "ctaTitle": "Running a clinic? Let's build yours.",
+      "wa": "Hi Nayeem, I run a clinic and I'd like a website.",
+      "seoTitle": "Clinic & Dental Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for dental clinics and medical practices: plain-language treatment pages, appointment requests, doctor profiles and 3D explainers that build patient trust.",
+      "noun": "clinic",
+      "owners": "clinic owners",
+      "customer": "patient"
+    },
+    {
+      "slug": "fashion-retail",
+      "name": "Fashion & Retail",
+      "short": "Fashion",
+      "acc": "#D4F534",
+      "word": "FASHION",
+      "tagline": "Stores with a walk-in feeling",
+      "for": "Clothing labels, sneaker and streetwear shops, accessories and online stores",
+      "headline": [
+        "Online stores with a",
+        "walk-in",
+        "feeling."
+      ],
+      "lead": "People can't touch clothes online, so the site has to do the work: show the piece from every side, settle the size question and make checkout feel safe. I build stores that look like your brand and sell like a good shop assistant.",
+      "needsTitle": "What a fashion store has to do.",
+      "needs": [
+        {
+          "t": "See it properly",
+          "d": "Big imagery, colourways and 3D or motion that show fabric, fit and detail the way a shelf does."
+        },
+        {
+          "t": "Settle the size question",
+          "d": "Size guides, fit notes and stock per size right beside the button, so fewer people give up and fewer orders come back."
+        },
+        {
+          "t": "Checkout people trust",
+          "d": "Cash on delivery, bKash and cards, clear delivery charges and a returns policy that's easy to find."
+        },
+        {
+          "t": "Drops and collections",
+          "d": "Launch pages, countdowns and collection stories that make a new drop feel like an event."
+        }
+      ],
+      "includes": [
+        "Product pages with gallery, colour and size selection",
+        "Size guide and fit notes on every product",
+        "Cart and checkout with cash on delivery and online payment",
+        "Orders ready for your courier, with delivery charges by area",
+        "Collections, filters and search",
+        "Delivery, returns and exchange pages",
+        "Facebook Pixel and Messenger or WhatsApp chat",
+        "Admin panel for products, stock and orders"
+      ],
+      "addons": [
+        "3D product viewer or virtual rack",
+        "Virtual try-on",
+        "Shopify theme build",
+        "Drop countdown and waitlist"
+      ],
+      "steps": [
+        {
+          "t": "Brand and catalogue",
+          "d": "Your pieces, sizes and best sellers, and how orders flow today: Facebook, WhatsApp or the shop."
+        },
+        {
+          "t": "Shopping path",
+          "d": "Collections, filters and a product page that answers size, delivery and returns."
+        },
+        {
+          "t": "Design and motion",
+          "d": "A store look built from your brand, with one signature interaction: a rack, a drop, a colourway."
+        },
+        {
+          "t": "Launch and payments",
+          "d": "Payments, courier and pixel connected, products loaded and your team trained."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Shopify, WordPress or custom?",
+          "a": "Shopify for a fast start and ready-made apps, WooCommerce if you want to own everything, or a custom Laravel store when you need special flows. I'll recommend one after seeing your catalogue."
+        },
+        {
+          "q": "Can customers pay cash on delivery?",
+          "a": "Yes. Cash on delivery stays available for buyers who prefer it, with bKash, Nagad and cards added through a gateway such as SSLCommerz."
+        },
+        {
+          "q": "I already sell on Facebook. Why a store?",
+          "a": "A Facebook page is rented space. A store gives you product pages Google can find, a checkout that doesn't wait for inbox replies, and customer data you own, and it works with your Facebook ads."
+        },
+        {
+          "q": "Can I add products myself?",
+          "a": "Yes. You get an admin panel for products, prices, stock and orders, with a short training session."
+        }
+      ],
+      "ctaTitle": "Have a brand to sell? Let's build the store.",
+      "wa": "Hi Nayeem, I have a fashion/retail brand and I'd like an online store.",
+      "seoTitle": "Fashion & Online Store Website Design | Nayeem Hoshen",
+      "seoDesc": "Clothing, sneaker and accessory stores with size guides, cash on delivery and bKash checkout, courier-ready orders and 3D product moments.",
+      "noun": "fashion",
+      "owners": "fashion brands",
+      "customer": "customer"
+    },
+    {
+      "slug": "food-brands",
+      "name": "Food & Drink Brands",
+      "short": "Food brands",
+      "acc": "#FFB547",
+      "word": "FLAVOUR",
+      "tagline": "Product sites you can almost taste",
+      "for": "Packaged food, ice cream, beverages, snacks and dessert brands",
+      "headline": [
+        "Brand sites you can almost",
+        "taste."
+      ],
+      "lead": "Shoppers can't taste a product through a screen. I build food and drink brand sites where every flavour gets its own colour and moment, the ingredients are clear, and buyers know exactly where to get it.",
+      "needsTitle": "What a food or drink brand site has to do.",
+      "needs": [
+        {
+          "t": "Flavour as design",
+          "d": "Each flavour restyles the page with its own colour, type and motion, so the range feels like a lineup, not a list."
+        },
+        {
+          "t": "Ingredients and trust",
+          "d": "Ingredients, nutrition, certifications and allergy notes on every product page."
+        },
+        {
+          "t": "Where to buy",
+          "d": "The shops, online stores and delivery apps that stock you, plus a wholesale or distributor enquiry form."
+        },
+        {
+          "t": "Ready for launches",
+          "d": "Pages for new flavours, campaigns and seasonal packs that your marketing can reuse."
+        }
+      ],
+      "includes": [
+        "A hero product moment in 3D or motion: an exploding can, an opening tub",
+        "Flavour pages with colour themes, ingredients and nutrition",
+        "Where-to-buy section with shops and online links",
+        "Wholesale and distributor enquiry form",
+        "Story, sourcing and certification pages",
+        "Campaign and new-flavour landing pages",
+        "Serving ideas, recipes and social links",
+        "Fast build with product data Google can read"
+      ],
+      "addons": [
+        "Online shop with home delivery",
+        "Store locator map",
+        "Build-your-own: cone, bowl or drink",
+        "Campaign microsite for launches"
+      ],
+      "steps": [
+        {
+          "t": "Taste the range",
+          "d": "Your flavours and packs, where you sell, and who buys: shoppers, shops or distributors."
+        },
+        {
+          "t": "Product system",
+          "d": "A flavour and product structure that grows from three items to thirty."
+        },
+        {
+          "t": "Design and motion",
+          "d": "One hero product moment, then colour and type that change with each flavour."
+        },
+        {
+          "t": "Launch",
+          "d": "Go live with buy links, the enquiry form and analytics for your campaigns."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can each flavour have its own look?",
+          "a": "Yes. Each flavour carries its own colour, imagery and motion while the layout stays the same, so new flavours are quick to add."
+        },
+        {
+          "q": "We sell through shops, not online. Do we need a site?",
+          "a": "Yes. Distributors, shops and new buyers check your site to judge the brand. A clear where-to-buy section and a wholesale form turn that visit into orders."
+        },
+        {
+          "q": "Can you make the 3D product?",
+          "a": "Yes. Cans, tubs, bottles and packs can be modelled and animated in real time, or rendered as video for lighter pages."
+        }
+      ],
+      "ctaTitle": "Launching a flavour? Let's build its stage.",
+      "wa": "Hi Nayeem, I have a food/drink brand and I'd like a website.",
+      "seoTitle": "Food & Beverage Brand Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for food and drink brands: flavour-by-flavour design, 3D product moments, ingredients and nutrition, where-to-buy and distributor enquiries.",
+      "noun": "food brand",
+      "owners": "food and drink brands",
+      "customer": "buyer"
+    },
+    {
+      "slug": "architecture",
+      "name": "Architecture & Interiors",
+      "short": "Architecture",
+      "acc": "#8CC97A",
+      "word": "SPACES",
+      "tagline": "Portfolios that let the work breathe",
+      "for": "Architecture studios, interior designers, landscape and construction firms",
+      "headline": [
+        "Portfolios as calm as",
+        "your buildings."
+      ],
+      "lead": "Studios are hired on the strength of their projects. I build architecture and interior sites that present each project as a story, from site and idea to drawings and result, with room to breathe and an easy way to start a conversation.",
+      "needsTitle": "What a studio site has to do.",
+      "needs": [
+        {
+          "t": "Projects as stories",
+          "d": "Each project with its brief, idea, drawings and finished photos, not a wall of thumbnails."
+        },
+        {
+          "t": "Filter by type",
+          "d": "Residential, commercial, interiors, landscape: clients jump straight to work that matches their plan."
+        },
+        {
+          "t": "Credibility",
+          "d": "Team, process, awards and numbers that show you deliver as well as design."
+        },
+        {
+          "t": "Enquiries worth answering",
+          "d": "A brief form that asks for site, budget range and timeline, so first calls are useful."
+        }
+      ],
+      "includes": [
+        "Project pages with story, drawings and gallery",
+        "Project filters by type and location",
+        "Studio, team and process pages",
+        "Impact numbers, press and awards",
+        "Project enquiry form with budget and timeline",
+        "Journal for site notes and updates",
+        "Large images kept fast with modern formats",
+        "Google Business Profile and Maps"
+      ],
+      "addons": [
+        "3D model or walkthrough of a project",
+        "Before/after slider for renovations",
+        "Bangla and English",
+        "Updates for each new project"
+      ],
+      "steps": [
+        {
+          "t": "Studio and projects",
+          "d": "Your strongest projects, the clients you want more of and how you work."
+        },
+        {
+          "t": "Structure",
+          "d": "Project types, filters and what every project page must show."
+        },
+        {
+          "t": "Design",
+          "d": "A quiet, image-led layout with motion that feels like moving through a space."
+        },
+        {
+          "t": "Launch",
+          "d": "Projects loaded, enquiry form connected and your Google listing aligned."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can we add new projects ourselves?",
+          "a": "Yes. Each project is a simple form for text, images, drawings and tags, so the portfolio grows with your studio."
+        },
+        {
+          "q": "Our photos are huge. Will the site be slow?",
+          "a": "Images are resized and served in modern formats automatically, so galleries stay sharp without heavy pages."
+        },
+        {
+          "q": "Can you show 3D models?",
+          "a": "Yes. A model or walkthrough can run right in the browser for the projects where it adds something."
+        }
+      ],
+      "ctaTitle": "Got projects to show? Let's build the stage.",
+      "wa": "Hi Nayeem, I run an architecture/interior studio and I'd like a website.",
+      "seoTitle": "Architecture & Interior Design Website Design | Nayeem Hoshen",
+      "seoDesc": "Portfolio websites for architects and interior designers: projects told as stories, filters by type, team and process, and enquiry forms that qualify leads.",
+      "noun": "studio",
+      "owners": "architects and designers",
+      "customer": "client"
+    },
+    {
+      "slug": "education",
+      "name": "Education & Kids",
+      "short": "Education",
+      "acc": "#B28CFF",
+      "word": "LEARNING",
+      "tagline": "Learning that feels like play",
+      "for": "Schools, coaching centres, course creators, children's books and learning brands",
+      "headline": [
+        "Learning sites that feel like",
+        "turning a page."
+      ],
+      "lead": "Parents decide with their head, children with their eyes. I build education and children's sites that are warm and playful on the surface and clear underneath: what you teach, who it's for, when it starts and how to enrol.",
+      "needsTitle": "What a learning site has to do.",
+      "needs": [
+        {
+          "t": "Clear for parents",
+          "d": "Courses, classes, fees, schedules and admission steps that a parent can follow in a minute."
+        },
+        {
+          "t": "Delight for kids",
+          "d": "Characters, page turns and colours that make learning content feel like a story."
+        },
+        {
+          "t": "Enrolment in a few taps",
+          "d": "Admission or course enquiry forms that reach your office on WhatsApp or email."
+        },
+        {
+          "t": "Updates in one place",
+          "d": "Notices, results and events that your staff can post without a developer."
+        }
+      ],
+      "includes": [
+        "Course or class pages with schedule and fees",
+        "Admission or enrolment enquiry form",
+        "Teacher and campus pages",
+        "Notice board, events and results",
+        "Interactive storybook or lesson pages",
+        "Photo gallery and space for parent reviews",
+        "WhatsApp, Maps and click-to-call",
+        "Simple admin for notices"
+      ],
+      "addons": [
+        "Online course area with videos",
+        "Online fee payment with bKash",
+        "Bangla and English",
+        "Student result lookup"
+      ],
+      "steps": [
+        {
+          "t": "Who you teach",
+          "d": "Your classes or courses, the families you serve and the questions they ask."
+        },
+        {
+          "t": "Parent path",
+          "d": "From first visit to enrolment: the pages, the answers and the button that matters."
+        },
+        {
+          "t": "Design and characters",
+          "d": "A friendly look, with motion and illustration that suit your age group."
+        },
+        {
+          "t": "Launch",
+          "d": "Go live, set up notices and train your staff."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can teachers post notices themselves?",
+          "a": "Yes. Notices, events and results are posted from a simple admin page, no developer needed."
+        },
+        {
+          "q": "Can parents pay fees online?",
+          "a": "Yes. bKash or card payments can be added through a payment gateway, with a receipt by SMS or email."
+        },
+        {
+          "q": "Can the site be in Bangla?",
+          "a": "Yes. Pages can be in Bangla, English or both, with a simple language switch."
+        }
+      ],
+      "ctaTitle": "Teaching something? Let's build where it starts.",
+      "wa": "Hi Nayeem, I run a school/course and I'd like a website.",
+      "seoTitle": "School, Course & Kids Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for schools, coaching centres, courses and children's brands: clear fees and schedules for parents, playful interactive pages for kids, and easy enrolment.",
+      "noun": "school",
+      "owners": "schools and teachers",
+      "customer": "student"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "dentex",
+      "n": "DENTEX",
+      "c": "Dental implant clinic",
+      "sectors": [
+        "healthcare"
+      ],
+      "type": "concept",
+      "live": "demos/dentex/",
+      "acc": "#2A5CFF",
+      "v": "assets/video/dentex.mp4",
+      "img": "assets/img/dentex.jpg",
+      "pos": "76% 50%",
+      "d": "One live 3D implant carries the whole page. It assembles on arrival, comes apart into crown, abutment and fixture, is scanned, planned and milled, cut open to show the fit, then cycles through tooth shades, all driven by scroll.",
+      "f": [
+        "Real-time 3D implant",
+        "Scroll-driven story",
+        "Live cutaway",
+        "Shade matching"
+      ]
+    },
+    {
+      "slug": "strata",
+      "n": "STRATA",
+      "c": "Sneaker store",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#D4F534",
+      "v": "assets/video/strata.mp4",
+      "img": "assets/img/strata.jpg",
+      "pos": "55% 50%",
+      "d": "Every colourway restyles the whole page. A pick-your-pair panel handles size, width and add-ons, then the scroll shows how the shoe is built, layer by layer.",
+      "f": [
+        "6 colourways",
+        "Pick-your-pair configurator",
+        "Build-story scroll"
+      ]
+    },
+    {
+      "slug": "br-ice",
+      "n": "BR-ICE",
+      "c": "Ice cream brand",
+      "sectors": [
+        "food-brands"
+      ],
+      "acc": "#FF8FB8",
+      "v": "assets/video/br-ice.mp4",
+      "img": "assets/img/br-ice.jpg",
+      "pos": "50% 50%",
+      "d": "The tub opens and the ice cream bursts apart into its ingredients. Each flavour gets its own colour, and you can stack, spin and snap your own cone.",
+      "f": [
+        "Exploded product",
+        "Flavour colour themes",
+        "Build-a-cone",
+        "Story chapters"
+      ]
+    },
+    {
+      "slug": "mr-chinesewala",
+      "n": "Mr. CHINESEWALA",
+      "c": "Indo-Chinese restaurant",
+      "sectors": [
+        "restaurants"
+      ],
+      "acc": "#FF4438",
+      "v": "assets/video/mr-chinesewala.mp4",
+      "img": "assets/img/mr-chinesewala.jpg",
+      "pos": "50% 50%",
+      "d": "A street-wok menu in neon: every dish lights up its own outlined name, a “Kitna teekha?” picker sets the heat, and the story burns in with fire.",
+      "f": [
+        "Neon dish names",
+        "Spice-level picker",
+        "Fire scroll story",
+        "Dry or gravy menu"
+      ]
+    },
+    {
+      "slug": "bm-shell",
+      "n": "BM-SHELL",
+      "c": "Shopify theme · phone cases",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#7C5CFF",
+      "v": "assets/video/bm-shell.mp4",
+      "img": "assets/img/bm-shell.jpg",
+      "pos": "50% 50%",
+      "d": "Built to be dropped: the case falls, spins and lands as you scroll, then five finishes and a product page with live colour picks.",
+      "f": [
+        "Drop-test scroll",
+        "5 finishes",
+        "Shopify theme",
+        "Product page"
+      ]
+    },
+    {
+      "slug": "velvetspoon",
+      "n": "VELVETSPOON",
+      "c": "Dessert cans",
+      "sectors": [
+        "food-brands"
+      ],
+      "acc": "#F5A524",
+      "v": "assets/video/velvetspoon.mp4",
+      "img": "assets/img/velvetspoon.jpg",
+      "pos": "50% 50%",
+      "d": "Dessert in a can: the can tilts and swaps flavour — Mango, Chocolate, Cheesecake — while the giant name and the background change with it.",
+      "f": [
+        "Flavour flip",
+        "3 flavours",
+        "Giant split type"
+      ]
+    },
+    {
+      "slug": "verdant",
+      "n": "VERDANT",
+      "c": "Architecture & landscape studio",
+      "sectors": [
+        "architecture"
+      ],
+      "acc": "#8CC97A",
+      "v": "assets/video/verdant.mp4",
+      "img": "assets/img/verdant.jpg",
+      "pos": "50% 60%",
+      "d": "A calm site for a regenerative architecture studio: a valley hero, a carousel of six places, impact numbers and notes from the field.",
+      "f": [
+        "Project carousel",
+        "Impact numbers",
+        "Field-notes journal"
+      ]
+    },
+    {
+      "slug": "froth",
+      "n": "FROTH",
+      "c": "Drinks shop",
+      "sectors": [
+        "restaurants"
+      ],
+      "acc": "#FFB547",
+      "v": "assets/video/froth.mp4",
+      "img": "assets/img/froth.jpg",
+      "pos": "50% 50%",
+      "d": "Each flavour floods the page with its own colour, a make-it-yours panel sets size, sweetness and extras, and the menu cards carry their flavour’s colour.",
+      "f": [
+        "6 flavours",
+        "Colour shift per flavour",
+        "Make-it-yours panel",
+        "Menu cards"
+      ]
+    },
+    {
+      "slug": "wok-wave",
+      "n": "WOK WAVE",
+      "c": "Dumpling bar",
+      "sectors": [
+        "restaurants"
+      ],
+      "acc": "#FF3B5C",
+      "v": "assets/video/wok-wave.mp4",
+      "img": "assets/img/wok-wave.jpg",
+      "pos": "50% 50%",
+      "d": "Spill the soup: the steamer lid lifts and a soup dumpling comes apart into wrapper, filling and golden broth.",
+      "f": [
+        "Exploded dumpling",
+        "Steam motion",
+        "Add to order"
+      ]
+    },
+    {
+      "slug": "mr-bowlwala",
+      "n": "Mr. BOWLWALA",
+      "c": "Healthy bowls restaurant",
+      "sectors": [
+        "restaurants"
+      ],
+      "acc": "#2FB37A",
+      "v": "assets/video/mr-bowlwala.mp4",
+      "img": "assets/img/mr-bowlwala.jpg",
+      "pos": "45% 50%",
+      "d": "Scroll to serve the next bowl. Each one arrives with its price, a protein ring and the list of today’s bowls beside it.",
+      "f": [
+        "Scroll to next bowl",
+        "Protein ring",
+        "Today’s bowls menu"
+      ]
+    },
+    {
+      "slug": "sunburn-state",
+      "n": "SUNBURN STATE",
+      "c": "Streetwear shop",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#FF6A4D",
+      "v": "assets/video/sunburn-state.mp4",
+      "img": "assets/img/sunburn-state.jpg",
+      "pos": "40% 50%",
+      "d": "A sunset shop with a 3D clothing rack: hover the pieces, pull one off the rail and try it on, under a neon Sunburn Supply sign.",
+      "f": [
+        "3D clothing rack",
+        "Pull and try on",
+        "Neon shop scene"
+      ]
+    },
+    {
+      "slug": "little-big-habits",
+      "n": "LITTLE BIG HABITS",
+      "c": "Picture book for kids",
+      "sectors": [
+        "education"
+      ],
+      "acc": "#2DBE6C",
+      "v": "assets/video/little-big-habits.mp4",
+      "img": "assets/img/little-big-habits.jpg",
+      "pos": "50% 50%",
+      "d": "A picture book on screen: pages turn in 3D between chapters like Wonder and Kindness, each with its own colour.",
+      "f": [
+        "3D page turn",
+        "Chapter colours",
+        "Chapter dots"
+      ]
+    },
+    {
+      "slug": "fit",
+      "n": "FIT",
+      "c": "Virtual try-on",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#E8E3DA",
+      "v": "",
+      "img": "assets/img/fit.jpg",
+      "pos": "50% 45%",
+      "d": "Garments float around the model in glass cards. Pick one to try it on, then choose the size and colour.",
+      "f": [
+        "Garment carousel",
+        "Try-on",
+        "Size and colour picker"
+      ]
+    },
+    {
+      "slug": "offcut",
+      "n": "OFFCUT",
+      "c": "Streetwear drop",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#D7261E",
+      "v": "",
+      "img": "assets/img/offcut.jpg",
+      "pos": "50% 40%",
+      "d": "A limited run hung on a chrome rail. Hover a piece to bring it forward with its name and price.",
+      "f": [
+        "Hanging rack",
+        "Hover to pull forward",
+        "Drop marquee"
+      ]
+    },
+    {
+      "slug": "talus",
+      "n": "TALUS",
+      "c": "Outdoor virtual store",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "acc": "#9FB4C9",
+      "v": "",
+      "img": "assets/img/talus.jpg",
+      "pos": "62% 50%",
+      "d": "A walk-in 3D store: shoes sit on the wall shelves and the bottom bar moves between clothing, caps, bags and shoes.",
+      "f": [
+        "Walk-in 3D store",
+        "Wall shelves",
+        "Category bar"
+      ]
+    },
+    {
+      "slug": "fizz",
+      "n": "FIZZ",
+      "c": "Sparkling drinks",
+      "sectors": [
+        "food-brands"
+      ],
+      "acc": "#CCDF7C",
+      "v": "",
+      "img": "assets/img/fizz.jpg",
+      "pos": "50% 50%",
+      "d": "The 3D can holds centre stage while each flavour’s name splits around it — five flavours in a row.",
+      "f": [
+        "Flavour flip",
+        "3D can",
+        "Split type"
+      ]
+    }
+  ]
+}

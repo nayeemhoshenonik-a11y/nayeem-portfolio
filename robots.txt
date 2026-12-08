@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nayeemhoshenonik-a11y.github.io/nayeem-portfolio/sitemap.xml

@@ -14,25 +14,12 @@
     return '#' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0'); }).join('');
   };
 
-  // ---------------------------------------------------------------- projects
-  var P = [
-    {"n": "STRATA", "c": "Sneaker store", "acc": "#D4F534", "v": "assets/video/strata.mp4", "img": "assets/img/strata.jpg", "pos": "55% 50%", "d": "Every colourway restyles the whole page. A pick-your-pair panel handles size, width and add-ons, then the scroll shows how the shoe is built, layer by layer.", "f": ["6 colourways", "Pick-your-pair configurator", "Build-story scroll"]},
-    {"n": "BR-ICE", "c": "Ice cream brand", "acc": "#FF8FB8", "v": "assets/video/br-ice.mp4", "img": "assets/img/br-ice.jpg", "pos": "50% 50%", "d": "The tub opens and the ice cream bursts apart into its ingredients. Each flavour gets its own colour, and you can stack, spin and snap your own cone.", "f": ["Exploded product", "Flavour colour themes", "Build-a-cone", "Story chapters"]},
-    {"n": "Mr. CHINESEWALA", "c": "Indo-Chinese restaurant", "acc": "#FF4438", "v": "assets/video/mr-chinesewala.mp4", "img": "assets/img/mr-chinesewala.jpg", "pos": "50% 50%", "d": "A street-wok menu in neon: every dish lights up its own outlined name, a “Kitna teekha?” picker sets the heat, and the story burns in with fire.", "f": ["Neon dish names", "Spice-level picker", "Fire scroll story", "Dry or gravy menu"]},
-    {"n": "BM-SHELL", "c": "Shopify theme · phone cases", "acc": "#7C5CFF", "v": "assets/video/bm-shell.mp4", "img": "assets/img/bm-shell.jpg", "pos": "50% 50%", "d": "Built to be dropped: the case falls, spins and lands as you scroll, then five finishes and a product page with live colour picks.", "f": ["Drop-test scroll", "5 finishes", "Shopify theme", "Product page"]},
-    {"n": "VELVETSPOON", "c": "Dessert cans", "acc": "#F5A524", "v": "assets/video/velvetspoon.mp4", "img": "assets/img/velvetspoon.jpg", "pos": "50% 50%", "d": "Dessert in a can: the can tilts and swaps flavour — Mango, Chocolate, Cheesecake — while the giant name and the background change with it.", "f": ["Flavour flip", "3 flavours", "Giant split type"]},
-    {"n": "VERDANT", "c": "Architecture & landscape studio", "acc": "#8CC97A", "v": "assets/video/verdant.mp4", "img": "assets/img/verdant.jpg", "pos": "50% 60%", "d": "A calm site for a regenerative architecture studio: a valley hero, a carousel of six places, impact numbers and notes from the field.", "f": ["Project carousel", "Impact numbers", "Field-notes journal"]},
-    {"n": "FROTH", "c": "Drinks shop", "acc": "#FFB547", "v": "assets/video/froth.mp4", "img": "assets/img/froth.jpg", "pos": "50% 50%", "d": "Each flavour floods the page with its own colour, a make-it-yours panel sets size, sweetness and extras, and the menu cards carry their flavour’s colour.", "f": ["6 flavours", "Colour shift per flavour", "Make-it-yours panel", "Menu cards"]},
-    {"n": "WOK WAVE", "c": "Dumpling bar", "acc": "#FF3B5C", "v": "assets/video/wok-wave.mp4", "img": "assets/img/wok-wave.jpg", "pos": "50% 50%", "d": "Spill the soup: the steamer lid lifts and a soup dumpling comes apart into wrapper, filling and golden broth.", "f": ["Exploded dumpling", "Steam motion", "Add to order"]},
-    {"n": "Mr. BOWLWALA", "c": "Healthy bowls restaurant", "acc": "#2FB37A", "v": "assets/video/mr-bowlwala.mp4", "img": "assets/img/mr-bowlwala.jpg", "pos": "45% 50%", "d": "Scroll to serve the next bowl. Each one arrives with its price, a protein ring and the list of today’s bowls beside it.", "f": ["Scroll to next bowl", "Protein ring", "Today’s bowls menu"]},
-    {"n": "SUNBURN STATE", "c": "Streetwear shop", "acc": "#FF6A4D", "v": "assets/video/sunburn-state.mp4", "img": "assets/img/sunburn-state.jpg", "pos": "40% 50%", "d": "A sunset shop with a 3D clothing rack: hover the pieces, pull one off the rail and try it on, under a neon Sunburn Supply sign.", "f": ["3D clothing rack", "Pull and try on", "Neon shop scene"]},
-    {"n": "LITTLE BIG HABITS", "c": "Picture book for kids", "acc": "#2DBE6C", "v": "assets/video/little-big-habits.mp4", "img": "assets/img/little-big-habits.jpg", "pos": "50% 50%", "d": "A picture book on screen: pages turn in 3D between chapters like Wonder and Kindness, each with its own colour.", "f": ["3D page turn", "Chapter colours", "Chapter dots"]},
-    {"n": "FIT", "c": "Virtual try-on", "acc": "#E8E3DA", "v": "", "img": "assets/img/fit.jpg", "pos": "50% 45%", "d": "Garments float around the model in glass cards. Pick one to try it on, then choose the size and colour.", "f": ["Garment carousel", "Try-on", "Size and colour picker"]},
-    {"n": "OFFCUT", "c": "Streetwear drop", "acc": "#D7261E", "v": "", "img": "assets/img/offcut.jpg", "pos": "50% 40%", "d": "A limited run hung on a chrome rail. Hover a piece to bring it forward with its name and price.", "f": ["Hanging rack", "Hover to pull forward", "Drop marquee"]},
-    {"n": "TALUS", "c": "Outdoor virtual store", "acc": "#9FB4C9", "v": "", "img": "assets/img/talus.jpg", "pos": "62% 50%", "d": "A walk-in 3D store: shoes sit on the wall shelves and the bottom bar moves between clothing, caps, bags and shoes.", "f": ["Walk-in 3D store", "Wall shelves", "Category bar"]},
-    {"n": "FIZZ", "c": "Sparkling drinks", "acc": "#CCDF7C", "v": "", "img": "assets/img/fizz.jpg", "pos": "50% 50%", "d": "The 3D can holds centre stage while each flavour’s name splits around it — five flavours in a row.", "f": ["Flavour flip", "3D can", "Split type"]}
-  ];
-  var N = P.length;
+  // ---------------------------------------------------------------- projects and sectors (js/data.js, built from data/portfolio.json)
+  var DATA = window.PORTFOLIO || { sectors: [], projects: [] };
+  var ALL = DATA.projects, SEC = {};
+  DATA.sectors.forEach(function (x) { SEC[x.slug] = x; });
+  var P = ALL.slice(), N = P.length;
+  var secOf = function (p) { return SEC[p.sectors && p.sectors[0]]; };
 
   // ---------------------------------------------------------------- videos
   // Muted, inline, and only playing while visible.
@@ -69,10 +56,13 @@
 
   // ---------------------------------------------------------------- project viewer
   var room = $('#room'), roomMedia = $('#roomMedia');
-  function openRoom(i) {
-    var p = P[i];
+  function openRoom(p) {
+    if (!p) return;
     $('#roomName').textContent = p.n;
-    $('#roomCat').textContent = p.c;
+    $('#roomCat').textContent = p.c + (p.type === 'concept' ? ' · Concept' : '');
+    var rl = $('#roomLive'); if (p.live) { rl.href = p.live; rl.hidden = false; } else rl.hidden = true;
+    var sc = secOf(p), rs = $('#roomSector');
+    if (sc) { rs.href = 'sectors/' + sc.slug + '/'; rs.textContent = sc.name + ' ↗'; rs.hidden = false; } else rs.hidden = true;
     $('#roomDesc').textContent = p.d;
     $('#roomFrame').style.boxShadow = '0 60px 120px -40px ' + p.acc + '80';
     roomMedia.innerHTML = '';
@@ -92,36 +82,57 @@
   // ---------------------------------------------------------------- 3D showroom ring
   var ringEl = $('[data-ring]'), stage = $('[data-stage]');
   var step = 360 / N, ang = 0, vel = 0, target = null, drag = false, hover = false, hold = 0, front = -1, suppress = false, ringVis = true;
-  var cards = P.map(function (p, i) {
+  var cards = [];
+  // Small sectors repeat their projects around the ring so every filter fills the stage;
+  // the ring is pushed forward so the front card always sits at the same size.
+  var slots = 0, dz = 0, ringR = function (k) { return k < 2 ? 0 : Math.max(0.6, 0.53 / Math.sin(Math.PI / k)); };
+  var RMAX = ringR(Math.max(10, ALL.length));
+  function buildRing(list) {
+    P = list; N = P.length;
+    slots = N < 2 || N >= 10 ? N : N * Math.ceil(10 / N);
+    step = 360 / Math.max(1, slots);
+    ringEl.innerHTML = ''; front = -1; ang = 0; vel = 0; target = null; hold = Date.now();
+    var rr = ringR(slots);
+    dz = RMAX - rr;
+    ringEl.style.setProperty('--r', 'calc(var(--cw) * ' + rr.toFixed(3) + ')');
+    cards = [];
+    for (var j = 0; j < slots; j++) cards.push(makeCard(P[j % N], j));
+    ringTick();
+  }
+  function makeCard(p, i) {
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', 'Open ' + p.n);
     b.style.cssText = 'position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -0.42); width: var(--cw); padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; transform: rotateY(' + (i * step).toFixed(3) + 'deg) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; -webkit-box-reflect: below 10px linear-gradient(transparent 58%, #FFFFFF26)';
     b.innerHTML = '<span data-frame style="display: block; padding: 7px; border-radius: 16px; background: #14151C; border: 1px solid #FFFFFF1F; box-shadow: 0 30px 60px -30px #000000">' +
       '<span data-media style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #000000"></span>' +
-      '<span style="display: flex; justify-content: space-between; gap: 8px; padding: 9px 4px 2px; text-align: left"><span style="font-family: \'Bricolage Grotesque\', sans-serif; font-weight: 700; font-size: clamp(13px, 1.1vw, 16px); color: #F2F0EB">' + esc(p.n) + '</span><span style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #8A8EA0">' + pad(i + 1) + '</span></span></span>';
+      '<span style="display: flex; justify-content: space-between; gap: 8px; padding: 9px 4px 2px; text-align: left"><span style="font-family: \'Bricolage Grotesque\', sans-serif; font-weight: 700; font-size: clamp(13px, 1.1vw, 16px); color: #F2F0EB">' + esc(p.n) + '</span><span style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #8A8EA0">' + pad(i % N + 1) + '</span></span></span>';
     b.querySelector('[data-media]').appendChild(makeImg(p));
-    b.addEventListener('click', function () { if (suppress) return; if (i === front) openRoom(i); else goTo(i); });
+    b.addEventListener('click', function () { if (suppress) return; if (i === front) openRoom(p); else goTo(i); });
     ringEl.appendChild(b);
     return b;
-  });
+  }
   function setFront(i) {
     if (i === front) return;
     if (front >= 0) {
       var old = cards[front];
       old.querySelector('[data-frame]').style.borderColor = '#FFFFFF1F';
       var om = old.querySelector('[data-media]');
-      om.innerHTML = ''; om.appendChild(makeImg(P[front]));
+      om.innerHTML = ''; om.appendChild(makeImg(P[front % N]));
     }
     front = i;
-    var p = P[i], c = cards[i];
+    var p = P[i % N], c = cards[i];
     c.querySelector('[data-frame]').style.borderColor = ACCENT;
     if (p.v) { var m = c.querySelector('[data-media]'); m.innerHTML = ''; m.appendChild(makeVideo(p, 'ring')); }
-    $('#spNum').textContent = pad(i + 1) + ' / ' + pad(N);
+    $('#spNum').textContent = pad(i % N + 1) + ' / ' + pad(N);
     $('#spNum').style.color = p.acc;
     $('#spName').textContent = p.n;
     $('#spCat').textContent = p.c;
     $('#spDesc').textContent = p.d;
+    $('#spType').hidden = p.type !== 'concept';
+    var sc = secOf(p), sl = $('#spSector');
+    if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase() + ' work ↗'; sl.style.color = sc.acc; sl.hidden = false; } else sl.hidden = true;
+    var lv = $('#spLive'); if (p.live) { lv.href = p.live; lv.hidden = false; } else lv.hidden = true;
     $('#spFeat').innerHTML = p.f.map(function (f) { return '<span style="padding: 6px 11px; border-radius: 999px; border: 1px solid #FFFFFF2E; font-size: 12px; color: #E4E5EA">' + esc(f) + '</span>'; }).join('');
     $('#spGlow').style.background = 'radial-gradient(closest-side, ' + p.acc + '33, transparent)';
     var info = $('#spInfo');
@@ -140,13 +151,13 @@
         ang += diff * 0.09; vel = 0;
         if (Math.abs(diff) < 0.05) { ang = target; target = null; }
       } else {
-        var idle = !reduce && !hover && Date.now() - hold > 2500;
+        var idle = !reduce && !hover && slots > 2 && Date.now() - hold > 2500;
         vel += ((idle ? -0.06 : 0) - vel) * 0.03;
         ang += vel;
       }
     }
-    ringEl.style.transform = 'rotateX(-7deg) rotateY(' + ang.toFixed(3) + 'deg)';
-    setFront(((Math.round(-ang / step) % N) + N) % N);
+    ringEl.style.transform = 'rotateX(-7deg) translateZ(calc(var(--cw) * ' + dz.toFixed(3) + ')) rotateY(' + ang.toFixed(3) + 'deg)';
+    if (slots) setFront(((Math.round(-ang / step) % slots) + slots) % slots);
   }
   (function bindStage() {
     var lastX = 0, moved = 0;
@@ -171,9 +182,43 @@
     var act = a.getAttribute('data-act');
     if (act === 'prev') nudge(1);
     else if (act === 'next') nudge(-1);
-    else if (act === 'open') openRoom(front);
+    else if (act === 'open') openRoom(P[front % N]);
     else if (act === 'close') closeRoom();
   });
+
+  // ---------------------------------------------------------------- sector chips: rebuild the ring for one sector
+  var chipsEl = $('#spChips'), chipBtns = [];
+  var chipCss = function (on, acc) {
+    return 'display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px; border-radius: 999px; cursor: pointer; font: 500 14px Inter, sans-serif; transition: background-color .3s, color .3s, border-color .3s; ' +
+      (on ? 'background: #F2F0EB; color: #0A0B0F; border: 1px solid #F2F0EB' : 'background: transparent; color: #D6D7DE; border: 1px solid #FFFFFF2E') +
+      '; --dot: ' + acc;
+  };
+  var secLink = document.createElement('a');
+  secLink.style.cssText = 'margin-left: 6px; font-size: 14px; font-weight: 600; text-decoration: none; color: #A7B5FF';
+  function setFilter(slug) {
+    buildRing(slug === 'all' ? ALL.slice() : ALL.filter(function (p) { return p.sectors.indexOf(slug) >= 0; }));
+    chipBtns.forEach(function (b) {
+      var on = b.getAttribute('data-f') === slug;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = chipCss(on, b.getAttribute('data-acc'));
+    });
+    var sc = SEC[slug];
+    if (sc) { secLink.href = 'sectors/' + sc.slug + '/'; secLink.textContent = 'Open the ' + sc.short.toLowerCase() + ' page ↗'; secLink.style.color = sc.acc; }
+    else { secLink.href = '#sectors'; secLink.textContent = 'All sectors ↓'; secLink.style.color = '#A7B5FF'; }
+  }
+  if (chipsEl) {
+    [{ slug: 'all', short: 'All work', count: ALL.length, acc: '#A7B5FF' }].concat(DATA.sectors).forEach(function (c) {
+      if (!c.count) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-f', c.slug); b.setAttribute('data-acc', c.acc);
+      b.innerHTML = '<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: ' + c.acc + '"></span>' + esc(c.short) +
+        ' <span style="font-family: \'JetBrains Mono\', monospace; font-size: 11px; opacity: .6">' + c.count + '</span>';
+      b.addEventListener('click', function () { setFilter(c.slug); });
+      chipsEl.appendChild(b); chipBtns.push(b);
+    });
+    chipsEl.appendChild(secLink);
+  }
+  setFilter('all');
 
   // ---------------------------------------------------------------- service flip
   var SV = ['#CFE07A', '#FFB59A', '#A9CFFF', '#C9B8FF', '#FFD66B', '#95E3C5'];
@@ -200,7 +245,7 @@
 
   // ---------------------------------------------------------------- the rack
   var track = $('#rackTrack');
-  P.forEach(function (p, i) {
+  ALL.forEach(function (p, i) {
     var a = document.createElement('a');
     a.href = '#rack'; a.className = 'itm';
     a.style.cssText = 'position: relative; flex: 0 0 auto; width: 170px; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #FFFFFF';
@@ -213,7 +258,7 @@
     media.appendChild(makeImg(p, p.n + ' preview'));
     a.addEventListener('mouseenter', function () { if (!p.v) return; media.innerHTML = ''; media.appendChild(makeVideo(p, 'rack')); });
     a.addEventListener('mouseleave', function () { media.innerHTML = ''; media.appendChild(makeImg(p, p.n + ' preview')); });
-    a.addEventListener('click', function (e) { e.preventDefault(); openRoom(i); });
+    a.addEventListener('click', function (e) { e.preventDefault(); openRoom(p); });
     track.appendChild(a);
   });
 

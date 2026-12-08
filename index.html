@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayeem Hoshen — 3D Web Designer &amp; Developer</title>
-<meta name="description" content="Mohammad Nayeem Hoshen designs and builds 3D animated websites and practical software that make businesses look world-class and work smarter.">
+<meta name="description" content="Mohammad Nayeem Hoshen designs and builds 3D animated websites and practical software for restaurants, clinics, fashion stores, food brands, studios and schools.">
+<link rel="canonical" href="https://nayeemhoshenonik-a11y.github.io/nayeem-portfolio/">
+<meta property="og:url" content="https://nayeemhoshenonik-a11y.github.io/nayeem-portfolio/">
 <meta property="og:title" content="Nayeem Hoshen — 3D Web Designer &amp; Developer">
 <meta property="og:description" content="3D animated websites, custom web design and business software.">
 <meta property="og:image" content="assets/img/strata.jpg">
@@ -13,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sector.css">
 </head>
 <body>
 <div style="--a: #3B5BFF; background: #0A0B0F; color: #F2F0EB; font-family: Inter, system-ui, sans-serif; overflow-x: hidden; min-width: 0">
@@ -30,9 +33,9 @@
 <a href="#top" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.03em; color: #F2F0EB; text-decoration: none">nayeem<span style="color: #3B5BFF">.</span></a>
 <nav class="nav-links" style="display: flex; gap: clamp(18px, 2.6vw, 40px); font-size: 15px; color: #B9BCC8">
 <a href="#work" style="text-decoration: none">Work</a>
+<a href="#sectors" style="text-decoration: none">Sectors</a>
 <a href="#services" style="text-decoration: none">Services</a>
 <a href="#about" style="text-decoration: none">About</a>
-<a href="#rack" style="text-decoration: none">Rack</a>
 <a href="#contact" style="text-decoration: none">Contact</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 14px">
@@ -93,10 +96,11 @@
 <div class="rv" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
 <div>
 <p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7B5FF">01 / Selected work</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">15 projects.<br><span style="color: #A7B5FF">One spinning showroom.</span></h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em"><span data-count>16</span> projects.<br><span style="color: #A7B5FF">One spinning showroom.</span></h2>
 </div>
 <p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.6; color: #A9ACB9">Drag to spin the ring. The project facing you plays — tap it to open it big.</p>
 </div>
+<div id="spChips" role="group" aria-label="Show projects by sector" style="position: relative; z-index: 6; max-width: 1280px; margin: clamp(22px, 3vw, 34px) auto 0; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px"></div>
 
 <div data-stage="1" style="position: relative; height: clamp(330px, 38vw, 540px); margin-top: clamp(24px, 3vw, 40px); perspective: 1700px; perspective-origin: 50% 28%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
 <div aria-hidden="true" style="position: absolute; left: 50%; bottom: 2%; width: min(1100px, 120vw); height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #FFFFFF14, transparent)"></div>
@@ -108,10 +112,12 @@
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding: 18px 20px; border-radius: 22px; background: #FFFFFF0D; border: 1px solid #FFFFFF1F">
 <button type="button" data-act="prev" aria-label="Previous project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #FFFFFF33; background: transparent; color: #F2F0EB; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
 <div id="spInfo" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span id="spNum" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D4F534">01 / 15</span><span id="spName" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">STRATA</span><span id="spCat" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9ACB9">Sneaker store</span></div>
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span id="spNum" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D4F534">01 / 16</span><span id="spName" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">STRATA</span><span id="spCat" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9ACB9">Sneaker store</span><span id="spType" hidden style="padding: 4px 9px; border-radius: 999px; border: 1px solid #A7B5FF; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #A7B5FF">Concept</span></div>
 <p id="spDesc" style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CBD6"></p>
 <div id="spFeat" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"></div>
+<a id="spSector" href="sectors/" style="align-self: flex-start; margin-top: 4px; font-size: 14px; font-weight: 600; color: #A7B5FF; text-decoration: none">Sector ↗</a>
 </div>
+<a id="spLive" hidden href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #FFFFFF4D; color: #F2F0EB; font: 600 14px Inter, sans-serif; text-decoration: none">Live site ↗</a>
 <button type="button" data-act="open" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 0; background: #F2F0EB; color: #0A0B0F; font: 600 14px Inter, sans-serif; cursor: pointer">Open big ↗</button>
 <button type="button" data-act="next" aria-label="Next project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #FFFFFF33; background: transparent; color: #F2F0EB; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 </div>
@@ -121,8 +127,8 @@
 <!-- PROJECT VIEWER -->
 <div id="room" role="dialog" aria-modal="true" aria-label="Project" hidden style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px">
 <button type="button" data-act="close" aria-label="Close" style="position: absolute; inset: 0; border: 0; padding: 0; background: #05060AF2; cursor: pointer"></button>
-<div style="position: relative; width: min(1180px, 100%); display: flex; flex-direction: column; gap: 14px; animation: roomIn .55s cubic-bezier(.2,.8,.2,1) both">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.03em"><span id="roomName"></span> <span id="roomCat" style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A9ACB9"></span></span><button type="button" data-act="close" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #FFFFFF4D; background: transparent; color: #F2F0EB; font: 600 14px Inter, sans-serif; cursor: pointer">Close ✕</button></div>
+<div style="position: relative; width: min(1180px, 100%, calc((100vh - 230px) * 1.6)); display: flex; flex-direction: column; gap: 14px; animation: roomIn .55s cubic-bezier(.2,.8,.2,1) both">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.03em"><span id="roomName"></span> <span id="roomCat" style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A9ACB9"></span></span><span style="display: flex; flex-wrap: wrap; gap: 10px"><a id="roomSector" hidden href="sectors/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #FFFFFF4D; color: #F2F0EB; font: 600 14px Inter, sans-serif; text-decoration: none">Sector ↗</a><a id="roomLive" hidden href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: #F2F0EB; color: #0A0B0F; font: 600 14px Inter, sans-serif; text-decoration: none">Open live site ↗</a><button type="button" data-act="close" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #FFFFFF4D; background: transparent; color: #F2F0EB; font: 600 14px Inter, sans-serif; cursor: pointer">Close ✕</button></span></div>
 <div id="roomFrame" style="border-radius: 16px; overflow: hidden; background: #121318; border: 1px solid #2A2D38">
 <div style="display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-bottom: 1px solid #23262F"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span></div>
 <div id="roomMedia" style="position: relative; aspect-ratio: 16 / 10; background: #000000"></div>
@@ -131,10 +137,64 @@
 </div>
 </div>
 
-<!-- 02 SERVICE FLIP -->
+<!-- SECTORS:START (generated by tools/build.py; edit data/portfolio.json instead) -->
+<section id="sectors" style="position: relative; overflow: hidden; border-bottom: 1px solid #1B1E2A; padding: clamp(72px, 9vw, 120px) 0">
+<div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(32px, 4vw, 52px)">
+<div>
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7B5FF">02 / Sectors</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">Pick your industry.<br><span style="color: #A7B5FF">See what I'd build.</span></h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: #A9ACB9">6 sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px)"><div class="sgrid"><a class="scard" href="sectors/restaurants/" style="--c:#FF5A3C">
+<span class="row"><span>01</span><b>4 projects</b></span>
+<span class="thumbs" aria-hidden="true"><img src="assets/img/mr-chinesewala.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/froth.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/wok-wave.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
+<h3>Restaurants &amp; Cafés</h3>
+<p>Menus that make people hungry. Restaurants, cafés, cloud kitchens, dessert and drinks shops.</p>
+<span class="go">Web design for restaurants <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard" href="sectors/healthcare/" style="--c:#4FD1C5">
+<span class="row"><span>02</span><b>1 project</b></span>
+<span class="thumbs one" aria-hidden="true"><img src="assets/img/dentex.jpg" alt="" loading="lazy" style="object-position:76% 50%"></span>
+<h3>Healthcare &amp; Clinics</h3>
+<p>Calm, clear sites that book patients. Dental clinics, medical centres, diagnostic labs, physiotherapy and wellness practices.</p>
+<span class="go">Web design for healthcare <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard" href="sectors/fashion-retail/" style="--c:#D4F534">
+<span class="row"><span>03</span><b>6 projects</b></span>
+<span class="thumbs" aria-hidden="true"><img src="assets/img/strata.jpg" alt="" loading="lazy" style="object-position:55% 50%"><img src="assets/img/bm-shell.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/sunburn-state.jpg" alt="" loading="lazy" style="object-position:40% 50%"></span>
+<h3>Fashion &amp; Retail</h3>
+<p>Stores with a walk-in feeling. Clothing labels, sneaker and streetwear shops, accessories and online stores.</p>
+<span class="go">Web design for fashion <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard" href="sectors/food-brands/" style="--c:#FFB547">
+<span class="row"><span>04</span><b>3 projects</b></span>
+<span class="thumbs" aria-hidden="true"><img src="assets/img/br-ice.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/velvetspoon.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/fizz.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
+<h3>Food &amp; Drink Brands</h3>
+<p>Product sites you can almost taste. Packaged food, ice cream, beverages, snacks and dessert brands.</p>
+<span class="go">Web design for food brands <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard" href="sectors/architecture/" style="--c:#8CC97A">
+<span class="row"><span>05</span><b>1 project</b></span>
+<span class="thumbs one" aria-hidden="true"><img src="assets/img/verdant.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
+<h3>Architecture &amp; Interiors</h3>
+<p>Portfolios that let the work breathe. Architecture studios, interior designers, landscape and construction firms.</p>
+<span class="go">Web design for architecture <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard" href="sectors/education/" style="--c:#B28CFF">
+<span class="row"><span>06</span><b>1 project</b></span>
+<span class="thumbs one" aria-hidden="true"><img src="assets/img/little-big-habits.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
+<h3>Education &amp; Kids</h3>
+<p>Learning that feels like play. Schools, coaching centres, course creators, children&#x27;s books and learning brands.</p>
+<span class="go">Web design for education <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a><a class="scard other" href="#contact" style="--c:#F2F0EB">
+<span class="row"><span>+</span><b>Your industry</b></span>
+<h3>Not on the list?</h3>
+<p>Every sector here started with one project. Tell me about your business and yours can be next.</p>
+<span class="go">Tell me about it <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a></div></div>
+</section>
+<!-- SECTORS:END -->
+
+<!-- 03 SERVICE FLIP -->
 <section id="services" class="sv" style="position: relative; overflow: hidden; height: clamp(620px, 54vw, 800px); background: #CFE07A; color: #111318">
 <div style="position: absolute; z-index: 3; top: 28px; left: clamp(20px, 5vw, 80px); right: clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">02 / What I do — service flip</h2>
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">03 / What I do — service flip</h2>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px"><span id="svNum">01</span> <span style="color: #111318A6">/ 06</span></span>
 </div>
 
@@ -181,12 +241,12 @@
 </div>
 </section>
 
-<!-- 03 THE RACK: every project on a rail -->
+<!-- 04 THE RACK: every project on a rail -->
 <section id="rack" style="position: relative; background: #050506; color: #FFFFFF; padding-top: clamp(64px, 7vw, 100px)">
 <div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8">03 / The rack</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8">04 / The rack</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.92; letter-spacing: -0.04em; text-align: center">Work that speaks.</h2>
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8">15 pieces · hover to play · tap to open</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8"><span data-count>16</span> pieces · hover to play · tap to open</p>
 </div>
 <div class="rk" style="position: relative; overflow-x: auto; overflow-y: hidden; margin-top: clamp(48px, 6vw, 80px); padding: 0 clamp(20px, 5vw, 80px) 110px">
 <div id="rackTrack" style="position: relative; display: flex; gap: 30px; width: max-content; padding: 20px 40px 0">
@@ -203,7 +263,7 @@
 </div>
 </section>
 
-<!-- 04 VIRTUAL STUDIO (about + skills) -->
+<!-- 05 VIRTUAL STUDIO (about + skills) -->
 <section id="about" style="position: relative; overflow: hidden; background: #E6E8EB; color: #15171C">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: #D7DADF; clip-path: polygon(0 0, 16% 9%, 16% 80%, 0 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: #CDD0D5; clip-path: polygon(0 100%, 16% 80%, 100% 80%, 100% 100%)"></div>
@@ -216,7 +276,7 @@
 
 <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(20px, 5vw, 80px) 150px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div class="rv" style="flex: 1 1 340px; max-width: 460px; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3D4048">04 / Behind the pixels</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3D4048">05 / Behind the pixels</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 4.6vw, 66px); line-height: 0.95; letter-spacing: -0.04em">Not just design.<br>But an experience.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2D35">I'm Mohammad Nayeem Hoshen, a web designer &amp; software developer. I combine design, 3D and code to build websites that feel alive — and software that quietly runs businesses every day.</p>
 <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #2A2D35"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9D55"></span><strong style="font-weight: 600; color: #15171C">1,284 commits</strong> in the last year</p>
@@ -234,12 +294,12 @@
 </div>
 </section>
 
-<!-- 05 PROCESS + JOURNEY -->
+<!-- 06 PROCESS + JOURNEY -->
 <section id="journey" style="border-top: 1px solid #1B1E2A">
 <div style="max-width: 1280px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 80px)">
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: 44px">
 <div>
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7B5FF">05 / How I work</p>
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7B5FF">06 / How I work</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.04em">From idea to final site.</h2>
 </div>
 <p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.6; color: #A9ACB9">Every site starts as a rough wireframe — and ends as a living 3D website.</p>
@@ -268,13 +328,13 @@
 </div>
 </section>
 
-<!-- 06 CONTACT -->
+<!-- 07 CONTACT -->
 <section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px) clamp(56px, 7vw, 96px)">
 <div class="rv" style="position: relative; overflow: hidden; border-radius: 32px; background: #3B5BFF; color: #FFFFFF; padding: clamp(32px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 48px 64px">
 <div aria-hidden="true" style="position: absolute; right: -120px; top: -160px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 26s linear infinite"><span style="position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 18px #FFFFFF"></span></div>
 <div aria-hidden="true" style="position: absolute; right: -40px; top: -80px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 16s linear infinite reverse"><span style="position: absolute; bottom: -4px; left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span></div>
 <div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">06 / Let's connect</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">07 / Let's connect</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(48px, 7vw, 104px); line-height: 0.9; letter-spacing: -0.045em">Let's work together.</h2>
 <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6">Have a project in mind? Tell me about your business and I'll design a 3D experience that makes it unforgettable.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
@@ -297,11 +357,12 @@
 <p class="rv" style="margin: 0; padding: 24px 0 40px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 11vw, 168px); line-height: 0.88; letter-spacing: -0.05em">Make it<br>feel <span style="color: #A7B5FF">real.</span></p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #1D2030; font-size: 14px; color: #8A8EA0">
 <span>© 2026 Mohammad Nayeem Hoshen. Designed &amp; built by me.</span>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#top" style="text-decoration: none">Showroom</a><a href="#services" style="text-decoration: none">Services</a><a href="#work" style="text-decoration: none">Work</a><a href="#contact" style="text-decoration: none">Contact</a></nav>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#top" style="text-decoration: none">Showroom</a><a href="#services" style="text-decoration: none">Services</a><a href="#work" style="text-decoration: none">Work</a><a href="sectors/" style="text-decoration: none">Sectors</a><a href="#contact" style="text-decoration: none">Contact</a></nav>
 </div>
 </footer>
 
 </div>
+<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

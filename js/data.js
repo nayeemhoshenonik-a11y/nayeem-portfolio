@@ -31,7 +31,7 @@ window.PORTFOLIO = {
    "short": "Food brands",
    "acc": "#FFB547",
    "tagline": "Product sites you can almost taste",
-   "count": 3
+   "count": 2
   },
   {
    "slug": "architecture",
@@ -70,191 +70,274 @@ window.PORTFOLIO = {
     "Scroll-driven story",
     "Live cutaway",
     "Shade matching"
-   ]
+   ],
+   "ar": "1152 / 720"
+  },
+  {
+   "slug": "mr-wala",
+   "n": "MR. WALA",
+   "c": "Four restaurant brands, one site system",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#E9A831",
+   "v": "assets/video/mr-wala.mp4",
+   "img": "assets/img/mr-wala.jpg",
+   "pos": "50% 50%",
+   "d": "Four desi kitchens (biryani, Indo-Chinese, smash burgers and health bowls) built on one restaurant system. Same bones, four different personalities.",
+   "f": [
+    "4 kitchens, 1 system",
+    "Dish carousel",
+    "Heat-level picker",
+    "Full menus"
+   ],
+   "ar": "1152 / 720"
+  },
+  {
+   "slug": "volta",
+   "n": "VOLTA",
+   "c": "Pasta restaurant",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#E2552E",
+   "v": "assets/video/volta.mp4",
+   "img": "assets/img/volta.jpg",
+   "pos": "50% 50%",
+   "d": "A pasta house whose menu turns like the lazy Susan on a family table. Six plates on one wooden board; every turn renames the page and repaints it in that sauce’s colour.",
+   "f": [
+    "Turning-board menu",
+    "6 dishes, 6 colours",
+    "Table booking"
+   ],
+   "ar": "1152 / 720"
   },
   {
    "slug": "strata",
    "n": "STRATA",
-   "c": "Sneaker store",
+   "c": "Sneaker label",
    "sectors": [
     "fashion-retail"
    ],
+   "type": "concept",
    "acc": "#D4F534",
    "v": "assets/video/strata.mp4",
    "img": "assets/img/strata.jpg",
    "pos": "55% 50%",
-   "d": "Every colourway restyles the whole page. A pick-your-pair panel handles size, width and add-ons, then the scroll shows how the shoe is built, layer by layer.",
+   "d": "A sneaker label that sells one idea: every layer has to earn its place. Each colourway restyles the whole page, a pick-your-pair panel handles size, width and insole, and the scroll takes the shoe apart.",
    "f": [
     "6 colourways",
     "Pick-your-pair configurator",
     "Build-story scroll"
-   ]
-  },
-  {
-   "slug": "br-ice",
-   "n": "BR-ICE",
-   "c": "Ice cream brand",
-   "sectors": [
-    "food-brands"
    ],
-   "acc": "#FF8FB8",
-   "v": "assets/video/br-ice.mp4",
-   "img": "assets/img/br-ice.jpg",
-   "pos": "50% 50%",
-   "d": "The tub opens and the ice cream bursts apart into its ingredients. Each flavour gets its own colour, and you can stack, spin and snap your own cone.",
-   "f": [
-    "Exploded product",
-    "Flavour colour themes",
-    "Build-a-cone",
-    "Story chapters"
-   ]
+   "ar": "1152 / 720"
   },
   {
-   "slug": "mr-chinesewala",
-   "n": "Mr. CHINESEWALA",
-   "c": "Indo-Chinese restaurant",
-   "sectors": [
-    "restaurants"
-   ],
-   "acc": "#FF4438",
-   "v": "assets/video/mr-chinesewala.mp4",
-   "img": "assets/img/mr-chinesewala.jpg",
-   "pos": "50% 50%",
-   "d": "A street-wok menu in neon: every dish lights up its own outlined name, a “Kitna teekha?” picker sets the heat, and the story burns in with fire.",
-   "f": [
-    "Neon dish names",
-    "Spice-level picker",
-    "Fire scroll story",
-    "Dry or gravy menu"
-   ]
-  },
-  {
-   "slug": "bm-shell",
-   "n": "BM-SHELL",
-   "c": "Shopify theme · phone cases",
+   "slug": "hale",
+   "n": "HALE",
+   "c": "Menswear label",
    "sectors": [
     "fashion-retail"
    ],
-   "acc": "#7C5CFF",
-   "v": "assets/video/bm-shell.mp4",
-   "img": "assets/img/bm-shell.jpg",
+   "type": "concept",
+   "platform": "Shopify theme concept",
+   "acc": "#CDBBA4",
+   "v": "assets/video/hale.mp4",
+   "img": "assets/img/hale.jpg",
    "pos": "50% 50%",
-   "d": "Built to be dropped: the case falls, spins and lands as you scroll, then five finishes and a product page with live colour picks.",
+   "d": "A quiet menswear label: eight pieces on one rail, each with plain notes on fabric and fit, and a lookbook that follows one man through an ordinary day.",
    "f": [
-    "Drop-test scroll",
-    "5 finishes",
-    "Shopify theme",
-    "Product page"
-   ]
-  },
-  {
-   "slug": "velvetspoon",
-   "n": "VELVETSPOON",
-   "c": "Dessert cans",
-   "sectors": [
-    "food-brands"
+    "Rail browser",
+    "Try-it-on scroll",
+    "Repairs and returns up front"
    ],
-   "acc": "#F5A524",
-   "v": "assets/video/velvetspoon.mp4",
-   "img": "assets/img/velvetspoon.jpg",
-   "pos": "50% 50%",
-   "d": "Dessert in a can: the can tilts and swaps flavour — Mango, Chocolate, Cheesecake — while the giant name and the background change with it.",
-   "f": [
-    "Flavour flip",
-    "3 flavours",
-    "Giant split type"
-   ]
-  },
-  {
-   "slug": "verdant",
-   "n": "VERDANT",
-   "c": "Architecture & landscape studio",
-   "sectors": [
-    "architecture"
-   ],
-   "acc": "#8CC97A",
-   "v": "assets/video/verdant.mp4",
-   "img": "assets/img/verdant.jpg",
-   "pos": "50% 60%",
-   "d": "A calm site for a regenerative architecture studio: a valley hero, a carousel of six places, impact numbers and notes from the field.",
-   "f": [
-    "Project carousel",
-    "Impact numbers",
-    "Field-notes journal"
-   ]
-  },
-  {
-   "slug": "froth",
-   "n": "FROTH",
-   "c": "Drinks shop",
-   "sectors": [
-    "restaurants"
-   ],
-   "acc": "#FFB547",
-   "v": "assets/video/froth.mp4",
-   "img": "assets/img/froth.jpg",
-   "pos": "50% 50%",
-   "d": "Each flavour floods the page with its own colour, a make-it-yours panel sets size, sweetness and extras, and the menu cards carry their flavour’s colour.",
-   "f": [
-    "6 flavours",
-    "Colour shift per flavour",
-    "Make-it-yours panel",
-    "Menu cards"
-   ]
+   "ar": "720 / 496"
   },
   {
    "slug": "wok-wave",
    "n": "WOK WAVE",
-   "c": "Dumpling bar",
+   "c": "Dumpling and noodle bar",
    "sectors": [
     "restaurants"
    ],
+   "type": "concept",
    "acc": "#FF3B5C",
    "v": "assets/video/wok-wave.mp4",
    "img": "assets/img/wok-wave.jpg",
    "pos": "50% 50%",
-   "d": "Spill the soup: the steamer lid lifts and a soup dumpling comes apart into wrapper, filling and golden broth.",
+   "d": "A late-night dumpling bar in Brooklyn. Every dish takes over the screen in its own colour with its Chinese name huge behind it, then says it plainly: “Spill the soup.”",
    "f": [
-    "Exploded dumpling",
-    "Steam motion",
-    "Add to order"
-   ]
-  },
-  {
-   "slug": "mr-bowlwala",
-   "n": "Mr. BOWLWALA",
-   "c": "Healthy bowls restaurant",
-   "sectors": [
-    "restaurants"
+    "One dish per screen",
+    "Chilli levels",
+    "Late-night hours",
+    "Table booking"
    ],
-   "acc": "#2FB37A",
-   "v": "assets/video/mr-bowlwala.mp4",
-   "img": "assets/img/mr-bowlwala.jpg",
-   "pos": "45% 50%",
-   "d": "Scroll to serve the next bowl. Each one arrives with its price, a protein ring and the list of today’s bowls beside it.",
-   "f": [
-    "Scroll to next bowl",
-    "Protein ring",
-    "Today’s bowls menu"
-   ]
+   "ar": "1152 / 720"
   },
   {
-   "slug": "sunburn-state",
-   "n": "SUNBURN STATE",
-   "c": "Streetwear shop",
+   "slug": "bm-shell",
+   "n": "BM-SHELL",
+   "c": "Phone case brand",
    "sectors": [
     "fashion-retail"
    ],
-   "acc": "#FF6A4D",
-   "v": "assets/video/sunburn-state.mp4",
-   "img": "assets/img/sunburn-state.jpg",
-   "pos": "40% 50%",
-   "d": "A sunset shop with a 3D clothing rack: hover the pieces, pull one off the rail and try it on, under a neon Sunburn Supply sign.",
+   "type": "concept",
+   "platform": "Shopify theme concept",
+   "acc": "#7C5CFF",
+   "v": "assets/video/bm-shell.mp4",
+   "img": "assets/img/bm-shell.jpg",
+   "pos": "50% 50%",
+   "d": "A phone-case brand that shows protection instead of claiming it: the case comes apart into six layers, then the phone falls as you scroll and lands on its back.",
    "f": [
-    "3D clothing rack",
-    "Pull and try on",
-    "Neon shop scene"
-   ]
+    "Exploded 6-layer view",
+    "Scroll drop test",
+    "Make-it-yours builder"
+   ],
+   "ar": "1152 / 720"
+  },
+  {
+   "slug": "tumble",
+   "n": "TUMBLE",
+   "c": "Coffee roaster",
+   "sectors": [
+    "food-brands"
+   ],
+   "type": "concept",
+   "acc": "#C9773F",
+   "v": "assets/video/tumble.mp4",
+   "img": "assets/img/tumble.jpg",
+   "pos": "50% 50%",
+   "d": "A coffee roaster that tells the trip from bean to cup in four scrolls (Fresh, Ground, Pulled, Yours), with the real numbers of a good espresso along the way.",
+   "f": [
+    "Bean-to-cup scroll",
+    "Brew numbers",
+    "Subscriptions"
+   ],
+   "ar": "720 / 496"
+  },
+  {
+   "slug": "kerb",
+   "n": "KERB",
+   "c": "Street sneaker shop",
+   "sectors": [
+    "fashion-retail"
+   ],
+   "type": "concept",
+   "acc": "#F26B2A",
+   "v": "assets/video/kerb.mp4",
+   "img": "assets/img/kerb.jpg",
+   "pos": "50% 50%",
+   "d": "A Lisbon sneaker shop: the season’s pairs on a ring that turns as you scroll, shoes shot on real streets, and a Friday drop list.",
+   "f": [
+    "3D ring of pairs",
+    "Shop the wall",
+    "Friday drop sign-up"
+   ],
+   "ar": "720 / 496"
+  },
+  {
+   "slug": "verdant",
+   "n": "VERDANT",
+   "c": "Architecture and landscape studio",
+   "sectors": [
+    "architecture"
+   ],
+   "type": "concept",
+   "acc": "#8CC97A",
+   "v": "assets/video/verdant.mp4",
+   "img": "assets/img/verdant.jpg",
+   "pos": "50% 60%",
+   "d": "A regenerative architecture and landscape studio: painted valleys instead of renders, projects named for the places they left better, and field notes on how the studio thinks.",
+   "f": [
+    "Painted-landscape hero",
+    "Six-places project index",
+    "Field-notes journal"
+   ],
+   "ar": "1152 / 720"
+  },
+  {
+   "slug": "crosta",
+   "n": "CROSTA",
+   "c": "Pie bakery",
+   "sectors": [
+    "food-brands"
+   ],
+   "type": "concept",
+   "acc": "#5B46D6",
+   "v": "assets/video/crosta.mp4",
+   "img": "assets/img/crosta.jpg",
+   "pos": "50% 50%",
+   "d": "A pie bakery that sells out by noon. Four pies on a dial: turn it and the pie, its colour and its price change together, and the next pie sweeps in slice by slice.",
+   "f": [
+    "Pie dial",
+    "Whole pie or one slice",
+    "Order by the box"
+   ],
+   "ar": "720 / 496"
+  },
+  {
+   "slug": "colour-drop",
+   "n": "COLOUR DROP",
+   "c": "Puffer jacket store",
+   "sectors": [
+    "fashion-retail"
+   ],
+   "type": "concept",
+   "platform": "Shopify theme concept",
+   "acc": "#3F6DEE",
+   "v": "assets/video/colour-drop.mp4",
+   "img": "assets/img/colour-drop.jpg",
+   "pos": "50% 50%",
+   "d": "One puffer jacket in five colours. The page takes the colour you pick, the jacket turns around, and a split screen lets you hold two colours side by side before you buy.",
+   "f": [
+    "5-colour switcher",
+    "Side-by-side compare",
+    "Turn-it-around view"
+   ],
+   "ar": "720 / 496"
+  },
+  {
+   "slug": "froth",
+   "n": "FROTH",
+   "c": "Iced drinks bar",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#FFB547",
+   "v": "assets/video/froth.mp4",
+   "img": "assets/img/froth.jpg",
+   "pos": "50% 50%",
+   "d": "An iced-drinks bar where every drink repaints the shop. Pick a drink, then build it (size, milk, sweetness, ice and add-ons) before you queue.",
+   "f": [
+    "Drink builder",
+    "Colour per drink",
+    "Menu filters"
+   ],
+   "ar": "1152 / 720"
+  },
+  {
+   "slug": "vitrine",
+   "n": "VITRINE",
+   "c": "3D clothing boutique",
+   "sectors": [
+    "fashion-retail"
+   ],
+   "type": "concept",
+   "platform": "Shopify theme concept",
+   "acc": "#D8C29E",
+   "v": "assets/video/vitrine.mp4",
+   "img": "assets/img/vitrine.jpg",
+   "pos": "50% 50%",
+   "d": "A small clothing shop you can walk through online: a rail of jackets, a cap wall, a bag shelf and a shoe wall in one 3D room. Tap anything to buy it.",
+   "f": [
+    "Walkable 3D store",
+    "5 zones",
+    "Quick-view product card"
+   ],
+   "ar": "1120 / 770"
   },
   {
    "slug": "little-big-habits",
@@ -263,88 +346,18 @@ window.PORTFOLIO = {
    "sectors": [
     "education"
    ],
+   "type": "concept",
    "acc": "#2DBE6C",
    "v": "assets/video/little-big-habits.mp4",
    "img": "assets/img/little-big-habits.jpg",
    "pos": "50% 50%",
-   "d": "A picture book on screen: pages turn in 3D between chapters like Wonder and Kindness, each with its own colour.",
+   "d": "A children’s picture book about small habits, built as a book you can flip: one big word per spread (WONDER, KINDNESS) with small drawings around it.",
    "f": [
-    "3D page turn",
-    "Chapter colours",
-    "Chapter dots"
-   ]
-  },
-  {
-   "slug": "fit",
-   "n": "FIT",
-   "c": "Virtual try-on",
-   "sectors": [
-    "fashion-retail"
+    "Page-flip book",
+    "One habit per spread",
+    "Colour per habit"
    ],
-   "acc": "#E8E3DA",
-   "v": "",
-   "img": "assets/img/fit.jpg",
-   "pos": "50% 45%",
-   "d": "Garments float around the model in glass cards. Pick one to try it on, then choose the size and colour.",
-   "f": [
-    "Garment carousel",
-    "Try-on",
-    "Size and colour picker"
-   ]
-  },
-  {
-   "slug": "offcut",
-   "n": "OFFCUT",
-   "c": "Streetwear drop",
-   "sectors": [
-    "fashion-retail"
-   ],
-   "acc": "#D7261E",
-   "v": "",
-   "img": "assets/img/offcut.jpg",
-   "pos": "50% 40%",
-   "d": "A limited run hung on a chrome rail. Hover a piece to bring it forward with its name and price.",
-   "f": [
-    "Hanging rack",
-    "Hover to pull forward",
-    "Drop marquee"
-   ]
-  },
-  {
-   "slug": "talus",
-   "n": "TALUS",
-   "c": "Outdoor virtual store",
-   "sectors": [
-    "fashion-retail"
-   ],
-   "acc": "#9FB4C9",
-   "v": "",
-   "img": "assets/img/talus.jpg",
-   "pos": "62% 50%",
-   "d": "A walk-in 3D store: shoes sit on the wall shelves and the bottom bar moves between clothing, caps, bags and shoes.",
-   "f": [
-    "Walk-in 3D store",
-    "Wall shelves",
-    "Category bar"
-   ]
-  },
-  {
-   "slug": "fizz",
-   "n": "FIZZ",
-   "c": "Sparkling drinks",
-   "sectors": [
-    "food-brands"
-   ],
-   "acc": "#CCDF7C",
-   "v": "",
-   "img": "assets/img/fizz.jpg",
-   "pos": "50% 50%",
-   "d": "The 3D can holds centre stage while each flavour’s name splits around it — five flavours in a row.",
-   "f": [
-    "Flavour flip",
-    "3D can",
-    "Split type"
-   ]
+   "ar": "1080 / 678"
   }
  ]
 };

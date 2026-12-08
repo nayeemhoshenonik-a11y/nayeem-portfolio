@@ -573,191 +573,896 @@
         "Scroll-driven story",
         "Live cutaway",
         "Shade matching"
-      ]
+      ],
+      "cs": {
+        "line": "A dental implant clinic that explains the treatment by building the implant in front of you.",
+        "brief": "Implant patients are nervous, and they do their homework: they compare clinics for weeks, and most of what they find is stock smiles and jargon. This clinic needs a site that explains a three-part treatment in plain words, shows what each visit involves, and makes booking a consultation the obvious next step.",
+        "idea": "Swap the stock photos for the thing itself. A real-time 3D implant assembles as you scroll: the titanium fixture, the abutment, then the zirconia crown, each part arriving with the sentence that explains it. The visit, the fit and the shade matching follow the same rule: show it, then say it.",
+        "moments": [
+          {
+            "h": "The promise",
+            "p": "The hero labels every part with its material and size: a zirconia crown, an anodised titanium abutment and a grade 5 titanium fixture, Ø 4.1 by 11.5 mm."
+          },
+          {
+            "h": "Three parts",
+            "p": "“Three parts. One natural tooth.” The implant comes apart and each part gets one plain paragraph."
+          },
+          {
+            "h": "From scan to smile",
+            "p": "The visit as digital steps, starting with a 3D scan of teeth, gums and bite instead of putty impressions."
+          },
+          {
+            "h": "Shade matching",
+            "p": "Crown shades shown on the VITA classical guide that dentists actually use, with a note that colours on screen are approximate."
+          }
+        ],
+        "type": "A clean grotesk with one word per headline in clinic blue; small capitals for labels and measurements.",
+        "built": [
+          "Real-time 3D implant driven by scroll",
+          "Part-by-part anatomy",
+          "Scan, plan and mill steps",
+          "Live cutaway of the fit",
+          "Shade picker on the VITA guide",
+          "Consultation booking"
+        ],
+        "next": "For a real clinic: the dentists’ own photos and registration details, before-and-after cases shared with patient consent, price ranges per treatment, and booking that goes straight to the clinic’s calendar or WhatsApp.",
+        "palette": [
+          "#EDEEF4",
+          "#AFB4BC",
+          "#181D25",
+          "#4261E4",
+          "#76787B"
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "mr-wala",
+      "n": "MR. WALA",
+      "c": "Four restaurant brands, one site system",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#E9A831",
+      "v": "assets/video/mr-wala.mp4",
+      "img": "assets/img/mr-wala.jpg",
+      "pos": "50% 50%",
+      "d": "Four desi kitchens (biryani, Indo-Chinese, smash burgers and health bowls) built on one restaurant system. Same bones, four different personalities.",
+      "f": [
+        "4 kitchens, 1 system",
+        "Dish carousel",
+        "Heat-level picker",
+        "Full menus"
+      ],
+      "cs": {
+        "line": "Four desi kitchens, one restaurant system: the same bones, dressed four different ways.",
+        "brief": "In South Asia a seller is named for what they sell: the chaiwala, the biriyaniwala. These four kitchens lean on that habit: Mr. Biriyaniwala, Mr. Chinesewala, Mr. Burgerwala and Mr. Bowlwala. Same naming, different food, different crowd, different mood. The brief: four sites that feel like four places, without four times the build.",
+        "idea": "Design the system once, then dress it. Every kitchen gets the same bones: a numbered dish carousel with the dish name set huge behind the plate, a story band, a full menu and a closing call to come in. Each kitchen gets its own palette, type and voice, so a customer only ever sees one restaurant.",
+        "kitchens": [
+          {
+            "slug": "mr-biriyaniwala",
+            "n": "Mr. Biriyaniwala",
+            "c": "Dum biryani and tandoor",
+            "p": "Gold on soot-brown, a serif with weight, and patience in the copy: no handi leaves the kitchen until it has rested ten minutes off the fire.",
+            "v": "assets/video/mr-biriyaniwala.mp4",
+            "img": "assets/work/mr-wala/mr-biriyaniwala.jpg",
+            "palette": [
+              "#110D0B",
+              "#C39C70",
+              "#8B6C4E",
+              "#3B2C21"
+            ],
+            "ar": "1152 / 720"
+          },
+          {
+            "slug": "mr-chinesewala",
+            "n": "Mr. Chinesewala",
+            "c": "Indo-Chinese, wok-fired",
+            "p": "Neon on midnight blue. Every plate goes through the same five moves on the burner, in about ninety seconds.",
+            "v": "assets/video/mr-chinesewala.mp4",
+            "img": "assets/work/mr-wala/mr-chinesewala.jpg",
+            "palette": [
+              "#0E1322",
+              "#C9713C",
+              "#895036",
+              "#56362B"
+            ],
+            "ar": "1152 / 720"
+          },
+          {
+            "slug": "mr-burgerwala",
+            "n": "Mr. Burgerwala",
+            "c": "Smash burgers and fried chicken",
+            "p": "Black and fire-orange, condensed capitals, and a five-step heat picker from Mild to Dare. The copy sets it in Footscray, Melbourne.",
+            "v": "assets/video/mr-burgerwala.mp4",
+            "img": "assets/work/mr-wala/mr-burgerwala.jpg",
+            "palette": [
+              "#030303",
+              "#E9A831",
+              "#C17621",
+              "#A34215"
+            ],
+            "ar": "1152 / 720"
+          },
+          {
+            "slug": "mr-bowlwala",
+            "n": "Mr. Bowlwala",
+            "c": "Desi health bowls",
+            "p": "The light one: mint and leaf green, a soft serif, and bowls built in front of you from nine ingredients your nani already knew.",
+            "v": "assets/video/mr-bowlwala.mp4",
+            "img": "assets/work/mr-wala/mr-bowlwala.jpg",
+            "palette": [
+              "#E8FAF2",
+              "#0A291B",
+              "#CF872D",
+              "#314932"
+            ],
+            "ar": "1152 / 720"
+          }
+        ],
+        "moments": [
+          {
+            "h": "Menu as a list",
+            "p": "Mr. Biriyaniwala. A full menu that reads like a printed card: dish, one line on how it is cooked, price, and tabs for biryani, tandoor, curries, breads, sides and drinks."
+          },
+          {
+            "h": "Story band",
+            "p": "Mr. Chinesewala. “One wok. Full flame. No shortcuts.” A sideways scroll along the burner, with Bangla labels next to the English."
+          },
+          {
+            "h": "Heat picker",
+            "p": "Mr. Burgerwala. “How hot can you go?” Five levels from Mild to Dare. Tap one and the page tells you what to order at that heat."
+          },
+          {
+            "h": "Ingredients by name",
+            "p": "Mr. Bowlwala. “Nine supers your nani already knew.” Quinoa, moong sprouts, ragi, amla, paneer: each with its local name and what it does in the bowl."
+          }
+        ],
+        "type": "One grid, four type pairings: a weighty serif for Biriyaniwala, neon condensed capitals for Chinesewala, heavy condensed capitals for Burgerwala, and a soft serif with green italics for Bowlwala.",
+        "built": [
+          "Numbered dish carousel with price and add to order",
+          "Five-level heat picker",
+          "Full menu with category tabs",
+          "Story bands and numbers",
+          "Visit and order call to action",
+          "One system, four themes"
+        ],
+        "next": "For a real restaurant group: one admin for all four menus, prices in taka with bKash or Nagad at checkout or orders sent straight to WhatsApp, and links to the delivery apps each kitchen already uses. The sample prices in the recordings are in dollars; the system takes any currency.",
+        "palette": [
+          "#C39C70",
+          "#0E1322",
+          "#E9A831",
+          "#E8FAF2",
+          "#0A291B"
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "volta",
+      "n": "VOLTA",
+      "c": "Pasta restaurant",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#E2552E",
+      "v": "assets/video/volta.mp4",
+      "img": "assets/img/volta.jpg",
+      "pos": "50% 50%",
+      "d": "A pasta house whose menu turns like the lazy Susan on a family table. Six plates on one wooden board; every turn renames the page and repaints it in that sauce’s colour.",
+      "f": [
+        "Turning-board menu",
+        "6 dishes, 6 colours",
+        "Table booking"
+      ],
+      "cs": {
+        "line": "A pasta house whose menu turns like the lazy Susan on a family table.",
+        "brief": "Pasta restaurants compete on the same handful of dishes. What sets one apart is the room and the ritual: plates in the middle, everyone reaching across. The site has to sell that feeling and still answer the basics fast: what’s on, how much, where, and can I book.",
+        "idea": "Put the whole menu on one object. Six plates sit on a wooden lazy Susan; drag or scroll and the board turns. Each turn brings a plate to the front, sets its name in huge letters (POMODORO, TARTUFO, CARBONARA) and repaints the page in that sauce’s colour.",
+        "moments": [
+          {
+            "h": "Pomodoro",
+            "p": "“Sunday sauce, every day.” Tomato red, the price, the ingredients (San Marzano tomato, Genovese basil, 24-month Parmigiano) and a book-a-table button, all on the first screen."
+          },
+          {
+            "h": "Tartufo",
+            "p": "One turn later the page goes truffle-brown: “Earth, butter and a little luck.”"
+          },
+          {
+            "h": "Six plates, six worlds",
+            "p": "The menu as a collection: Pomodoro, Basilico, Limone, Tartufo, Nero and Carbonara, each with its own colour and its own story."
+          },
+          {
+            "h": "Pull up a chair",
+            "p": "The board from above with every plate on it, and where to find the place underneath."
+          }
+        ],
+        "type": "Tall condensed capitals for the dish names, a warm serif for the stories, mono for ingredients and prices.",
+        "built": [
+          "Drag-to-turn menu board",
+          "Colour, story and price per dish",
+          "Ingredient lists",
+          "Six-dish collection",
+          "Dining room section",
+          "Reservations"
+        ],
+        "next": "For a real restaurant: their own plates shot from above to fit the board, a booking tool, specials the staff can change themselves, and a plain menu for people who just want the list.",
+        "palette": [
+          "#48341F",
+          "#C67A1F",
+          "#91381B",
+          "#DFBE4C",
+          "#5E652F"
+        ]
+      },
+      "ar": "1152 / 720"
     },
     {
       "slug": "strata",
       "n": "STRATA",
-      "c": "Sneaker store",
+      "c": "Sneaker label",
       "sectors": [
         "fashion-retail"
       ],
+      "type": "concept",
       "acc": "#D4F534",
       "v": "assets/video/strata.mp4",
       "img": "assets/img/strata.jpg",
       "pos": "55% 50%",
-      "d": "Every colourway restyles the whole page. A pick-your-pair panel handles size, width and add-ons, then the scroll shows how the shoe is built, layer by layer.",
+      "d": "A sneaker label that sells one idea: every layer has to earn its place. Each colourway restyles the whole page, a pick-your-pair panel handles size, width and insole, and the scroll takes the shoe apart.",
       "f": [
         "6 colourways",
         "Pick-your-pair configurator",
         "Build-story scroll"
-      ]
-    },
-    {
-      "slug": "br-ice",
-      "n": "BR-ICE",
-      "c": "Ice cream brand",
-      "sectors": [
-        "food-brands"
       ],
-      "acc": "#FF8FB8",
-      "v": "assets/video/br-ice.mp4",
-      "img": "assets/img/br-ice.jpg",
-      "pos": "50% 50%",
-      "d": "The tub opens and the ice cream bursts apart into its ingredients. Each flavour gets its own colour, and you can stack, spin and snap your own cone.",
-      "f": [
-        "Exploded product",
-        "Flavour colour themes",
-        "Build-a-cone",
-        "Story chapters"
-      ]
+      "cs": {
+        "line": "A sneaker label that sells one idea: every layer has to earn its place.",
+        "brief": "Premium sneakers sit on a crowded shelf, and a $185 price only makes sense if people understand what they are paying for. The site has to sell six very different shoes (a road racer, a court shoe, a luxury low) and tell a construction story without turning into a spec sheet.",
+        "idea": "Let each shoe own the page. Pick a colourway and the background, the name and the accent change with it, so browsing feels like walking past six shop windows. Then the scroll takes the shoe apart (foam, plate, rubber) and ends on the label’s one rule: four layers, nothing wasted.",
+        "moments": [
+          {
+            "h": "Volt Racer",
+            "p": "The road racer on lime: weight, drop and stack up front (228 g, 8 mm, 38 mm), and the pick-your-pair panel beside it with UK size, width, insole and add-ons."
+          },
+          {
+            "h": "Onyx Gold",
+            "p": "Same layout, different shoe, different world: black leather and gold for the luxury low. “After dark, in gold.”"
+          },
+          {
+            "h": "The drop",
+            "p": "All six pairs in one grid, each in its own colour, each with a quick add."
+          },
+          {
+            "h": "Four layers",
+            "p": "“Four layers. Nothing wasted.” The build story stacks foam, plate and rubber, then hands over to a size guide."
+          }
+        ],
+        "type": "Heavy, extended italic capitals for the shoe names; a plain grotesk for everything you need to read.",
+        "built": [
+          "Six colourways that restyle the page",
+          "Configurator: size, width, insole, add-ons",
+          "Weight, drop and stack per shoe",
+          "Drop grid with quick add",
+          "Build-story scroll",
+          "Size guide"
+        ],
+        "next": "For a real label: stock per size, a foot-length size guide, delivery and returns shown at the point of purchase, and product photos from the label’s own shoot.",
+        "palette": [
+          "#0F120E",
+          "#E6DEE5",
+          "#312462",
+          "#592410",
+          "#C2E133"
+        ]
+      },
+      "ar": "1152 / 720"
     },
     {
-      "slug": "mr-chinesewala",
-      "n": "Mr. CHINESEWALA",
-      "c": "Indo-Chinese restaurant",
-      "sectors": [
-        "restaurants"
-      ],
-      "acc": "#FF4438",
-      "v": "assets/video/mr-chinesewala.mp4",
-      "img": "assets/img/mr-chinesewala.jpg",
-      "pos": "50% 50%",
-      "d": "A street-wok menu in neon: every dish lights up its own outlined name, a “Kitna teekha?” picker sets the heat, and the story burns in with fire.",
-      "f": [
-        "Neon dish names",
-        "Spice-level picker",
-        "Fire scroll story",
-        "Dry or gravy menu"
-      ]
-    },
-    {
-      "slug": "bm-shell",
-      "n": "BM-SHELL",
-      "c": "Shopify theme · phone cases",
+      "slug": "hale",
+      "n": "HALE",
+      "c": "Menswear label",
       "sectors": [
         "fashion-retail"
       ],
-      "acc": "#7C5CFF",
-      "v": "assets/video/bm-shell.mp4",
-      "img": "assets/img/bm-shell.jpg",
+      "type": "concept",
+      "platform": "Shopify theme concept",
+      "acc": "#CDBBA4",
+      "v": "assets/video/hale.mp4",
+      "img": "assets/img/hale.jpg",
       "pos": "50% 50%",
-      "d": "Built to be dropped: the case falls, spins and lands as you scroll, then five finishes and a product page with live colour picks.",
+      "d": "A quiet menswear label: eight pieces on one rail, each with plain notes on fabric and fit, and a lookbook that follows one man through an ordinary day.",
       "f": [
-        "Drop-test scroll",
-        "5 finishes",
-        "Shopify theme",
-        "Product page"
-      ]
-    },
-    {
-      "slug": "velvetspoon",
-      "n": "VELVETSPOON",
-      "c": "Dessert cans",
-      "sectors": [
-        "food-brands"
+        "Rail browser",
+        "Try-it-on scroll",
+        "Repairs and returns up front"
       ],
-      "acc": "#F5A524",
-      "v": "assets/video/velvetspoon.mp4",
-      "img": "assets/img/velvetspoon.jpg",
-      "pos": "50% 50%",
-      "d": "Dessert in a can: the can tilts and swaps flavour — Mango, Chocolate, Cheesecake — while the giant name and the background change with it.",
-      "f": [
-        "Flavour flip",
-        "3 flavours",
-        "Giant split type"
-      ]
-    },
-    {
-      "slug": "verdant",
-      "n": "VERDANT",
-      "c": "Architecture & landscape studio",
-      "sectors": [
-        "architecture"
-      ],
-      "acc": "#8CC97A",
-      "v": "assets/video/verdant.mp4",
-      "img": "assets/img/verdant.jpg",
-      "pos": "50% 60%",
-      "d": "A calm site for a regenerative architecture studio: a valley hero, a carousel of six places, impact numbers and notes from the field.",
-      "f": [
-        "Project carousel",
-        "Impact numbers",
-        "Field-notes journal"
-      ]
-    },
-    {
-      "slug": "froth",
-      "n": "FROTH",
-      "c": "Drinks shop",
-      "sectors": [
-        "restaurants"
-      ],
-      "acc": "#FFB547",
-      "v": "assets/video/froth.mp4",
-      "img": "assets/img/froth.jpg",
-      "pos": "50% 50%",
-      "d": "Each flavour floods the page with its own colour, a make-it-yours panel sets size, sweetness and extras, and the menu cards carry their flavour’s colour.",
-      "f": [
-        "6 flavours",
-        "Colour shift per flavour",
-        "Make-it-yours panel",
-        "Menu cards"
-      ]
+      "cs": {
+        "line": "A quiet menswear label: eight pieces on one rail, made to be worn every day.",
+        "brief": "Men who want fewer, better clothes are wary of hype. The site has to feel calm and trustworthy, show each piece clearly, and answer the practical questions (fabric, fit, repairs, returns) before anyone has to ask.",
+        "idea": "The whole shop is one rail. Eight pieces hang on it, and the arrows slide each one forward with a short, honest note: loopback cotton, 480 gsm, boxy fit. A try-on scroll dresses one man piece by piece, and the promises are stated as plain facts: made in small runs, repairs for life, returns in 30 days.",
+        "moments": [
+          {
+            "h": "The Autumn Rail",
+            "p": "Hoodie in Oat, first of eight: “No drawcord, no logo, nothing to fiddle with.” Material, fit, sizes and price, nothing else."
+          },
+          {
+            "h": "One man, eight pieces",
+            "p": "Scroll and the next piece comes off the rail and onto him. Same trousers, same trainers; only the top layer changes."
+          },
+          {
+            "h": "Out the door by eight",
+            "p": "The lookbook follows him through an ordinary day, each look tagged with the piece and its price."
+          },
+          {
+            "h": "Plain promises",
+            "p": "Made in small runs. Repairs for life. Returns in 30 days. Three sentences instead of a policy page."
+          }
+        ],
+        "type": "A light serif with italics for the pieces (Hoodie in Oat); small, spaced capitals for the interface.",
+        "built": [
+          "Rail browser for eight pieces",
+          "Fabric, fit and size notes",
+          "Try-on scroll",
+          "Shoppable lookbook",
+          "Brand promises",
+          "Email list for rail changes"
+        ],
+        "next": "As a live Shopify store: garment measurements per size, a repair request form, back-in-stock alerts, and every lookbook photo linked to the pieces in it.",
+        "palette": [
+          "#E4E2DA",
+          "#1A1919",
+          "#544235",
+          "#A5998B",
+          "#7D6F62"
+        ]
+      },
+      "ar": "720 / 496"
     },
     {
       "slug": "wok-wave",
       "n": "WOK WAVE",
-      "c": "Dumpling bar",
+      "c": "Dumpling and noodle bar",
       "sectors": [
         "restaurants"
       ],
+      "type": "concept",
       "acc": "#FF3B5C",
       "v": "assets/video/wok-wave.mp4",
       "img": "assets/img/wok-wave.jpg",
       "pos": "50% 50%",
-      "d": "Spill the soup: the steamer lid lifts and a soup dumpling comes apart into wrapper, filling and golden broth.",
+      "d": "A late-night dumpling bar in Brooklyn. Every dish takes over the screen in its own colour with its Chinese name huge behind it, then says it plainly: “Spill the soup.”",
       "f": [
-        "Exploded dumpling",
-        "Steam motion",
-        "Add to order"
-      ]
-    },
-    {
-      "slug": "mr-bowlwala",
-      "n": "Mr. BOWLWALA",
-      "c": "Healthy bowls restaurant",
-      "sectors": [
-        "restaurants"
+        "One dish per screen",
+        "Chilli levels",
+        "Late-night hours",
+        "Table booking"
       ],
-      "acc": "#2FB37A",
-      "v": "assets/video/mr-bowlwala.mp4",
-      "img": "assets/img/mr-bowlwala.jpg",
-      "pos": "45% 50%",
-      "d": "Scroll to serve the next bowl. Each one arrives with its price, a protein ring and the list of today’s bowls beside it.",
-      "f": [
-        "Scroll to next bowl",
-        "Protein ring",
-        "Today’s bowls menu"
-      ]
+      "cs": {
+        "line": "A late-night dumpling bar in Brooklyn, loud on purpose.",
+        "where": "Brooklyn, New York",
+        "brief": "Late-night spots get picked in seconds, usually on a phone, usually by someone hungry. The site has to feel like the room (loud, fast, a bit cheeky) and still show the price, the heat, the hours and where it is.",
+        "idea": "One dish per screen. Each one takes over with its own colour and its Chinese name set huge behind it, while the ingredients burst apart around the plate. Then the line underneath says it plainly: “Spill the soup.” “Duck, but make it a bao.” “Heat check.”",
+        "moments": [
+          {
+            "h": "No. 01, soup dumplings",
+            "p": "“Eighteen folds, one pork meatball and a hot bath of golden broth.” Price, chilli level and add to order sit along the bottom."
+          },
+          {
+            "h": "No. 03, the crowd pleaser",
+            "p": "“Duck, but make it a bao.” A pink page, lacquered duck, the price in a sticker."
+          },
+          {
+            "h": "No. 04, wok-fired",
+            "p": "“Heat check.” An orange page, sticky chicken, the chilli meter turned up."
+          },
+          {
+            "h": "Pull up",
+            "p": "88 Neon Alley, Brooklyn. Open until 3 am at the weekend, walk-ins welcome, and a big pink book-a-table button."
+          }
+        ],
+        "type": "A chunky, rounded grotesk like a sticker sheet, with Chinese characters as giant background type.",
+        "built": [
+          "One dish per screen",
+          "Exploding-ingredient visuals",
+          "Price, chilli level and add to order",
+          "Full menu",
+          "Hours and map link",
+          "Table booking"
+        ],
+        "next": "For a real bar: their dishes shot on colour, online ordering through the delivery partner they already use, a booking tool, and opening hours pulled from their Google listing so they are never out of date.",
+        "palette": [
+          "#EE9BA6",
+          "#EC720E",
+          "#F3C116",
+          "#DE233C",
+          "#AE0C1B"
+        ]
+      },
+      "ar": "1152 / 720"
     },
     {
-      "slug": "sunburn-state",
-      "n": "SUNBURN STATE",
-      "c": "Streetwear shop",
+      "slug": "bm-shell",
+      "n": "BM-SHELL",
+      "c": "Phone case brand",
       "sectors": [
         "fashion-retail"
       ],
-      "acc": "#FF6A4D",
-      "v": "assets/video/sunburn-state.mp4",
-      "img": "assets/img/sunburn-state.jpg",
-      "pos": "40% 50%",
-      "d": "A sunset shop with a 3D clothing rack: hover the pieces, pull one off the rail and try it on, under a neon Sunburn Supply sign.",
+      "type": "concept",
+      "platform": "Shopify theme concept",
+      "acc": "#7C5CFF",
+      "v": "assets/video/bm-shell.mp4",
+      "img": "assets/img/bm-shell.jpg",
+      "pos": "50% 50%",
+      "d": "A phone-case brand that shows protection instead of claiming it: the case comes apart into six layers, then the phone falls as you scroll and lands on its back.",
       "f": [
-        "3D clothing rack",
-        "Pull and try on",
-        "Neon shop scene"
-      ]
+        "Exploded 6-layer view",
+        "Scroll drop test",
+        "Make-it-yours builder"
+      ],
+      "cs": {
+        "line": "A phone-case brand that shows the drop instead of claiming it.",
+        "brief": "Every case says it is protective, so nobody believes it. The site has to show protection rather than claim it, then sell the personal part on top: size, finish and a name on the back.",
+        "idea": "Make the scroll the drop test. The case comes apart into its six layers, from the TPU bumper to the polycarbonate back, then the phone falls as you scroll and lands on its back: “The case takes the hit.” A meter along the bottom walks through fall, hit, absorb, fine.",
+        "moments": [
+          {
+            "h": "Built to be dropped",
+            "p": "Air-pocket corners, a raised lip and 36 magnets, with finishes to pick on the first screen."
+          },
+          {
+            "h": "Six layers deep",
+            "p": "The case exploded into its layers, each labelled with what it does."
+          },
+          {
+            "h": "The case takes the hit",
+            "p": "Scroll to drop the phone. The meter goes fall, hit, absorb, fine."
+          },
+          {
+            "h": "Make it yours",
+            "p": "“Your size. Your finish. Your name on the back.”"
+          }
+        ],
+        "type": "A wide, heavy geometric sans in lower case with violet for the words that matter; mono for specs.",
+        "built": [
+          "Exploded layer view with labels",
+          "Scroll-driven drop",
+          "Drop meter",
+          "Finish picker",
+          "Case builder: size, finish, name",
+          "Accessories"
+        ],
+        "next": "As a live Shopify store: a phone-model picker first, drop-test results from the manufacturer, an engraving preview, and stock per model.",
+        "palette": [
+          "#636F7C",
+          "#EAEDF1",
+          "#191B26",
+          "#414659",
+          "#8E8BB2"
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "tumble",
+      "n": "TUMBLE",
+      "c": "Coffee roaster",
+      "sectors": [
+        "food-brands"
+      ],
+      "type": "concept",
+      "acc": "#C9773F",
+      "v": "assets/video/tumble.mp4",
+      "img": "assets/img/tumble.jpg",
+      "pos": "50% 50%",
+      "d": "A coffee roaster that tells the trip from bean to cup in four scrolls (Fresh, Ground, Pulled, Yours), with the real numbers of a good espresso along the way.",
+      "f": [
+        "Bean-to-cup scroll",
+        "Brew numbers",
+        "Subscriptions"
+      ],
+      "cs": {
+        "line": "A coffee roaster that tells the trip from bean to cup in four scrolls.",
+        "brief": "Specialty roasters sell process (origin, roast date, grind, extraction), but most of their sites bury it in paragraphs. The site has to make a first-time buyer feel the difference from supermarket coffee in a few seconds, and then sell a subscription.",
+        "idea": "Follow one handful of beans down the page. Each scroll is a stage with its own colour and one word set huge behind the product: Fresh for the beans, Ground for the portafilter, Pulled for the shot, Yours for the cup. Every stage carries real numbers instead of adjectives.",
+        "moments": [
+          {
+            "h": "Good things fall into place",
+            "p": "Roasted on Tuesdays, gone by Friday. The opening invites you to follow one handful of beans all the way to the cup."
+          },
+          {
+            "h": "Fresh",
+            "p": "Beans from Huila and Sidama, roasted in 10 kg batches, never more than a week old when they arrive."
+          },
+          {
+            "h": "Pulled",
+            "p": "“Twenty-eight seconds.” 18 g in, 36 g out, 9 bars of pressure: the recipe for a classic espresso, said plainly."
+          },
+          {
+            "h": "Yours",
+            "p": "Served at 65 °C, notes of cocoa and toffee, best right now."
+          }
+        ],
+        "type": "A classic serif with italic emphasis, and big outlined italic words behind each stage.",
+        "built": [
+          "Four-stage scroll story",
+          "Origin, roast and brew details",
+          "Colour per stage",
+          "Subscribe call to action"
+        ],
+        "next": "For a real roaster: a subscription checkout with grind and delivery-frequency options, roast dates per batch, and brew guides for filter as well as espresso.",
+        "palette": [
+          "#1B140D",
+          "#9B4C25",
+          "#693415",
+          "#2C4238",
+          "#DCCFBD"
+        ]
+      },
+      "ar": "720 / 496"
+    },
+    {
+      "slug": "kerb",
+      "n": "KERB",
+      "c": "Street sneaker shop",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "type": "concept",
+      "acc": "#F26B2A",
+      "v": "assets/video/kerb.mp4",
+      "img": "assets/img/kerb.jpg",
+      "pos": "50% 50%",
+      "d": "A Lisbon sneaker shop: the season’s pairs on a ring that turns as you scroll, shoes shot on real streets, and a Friday drop list.",
+      "f": [
+        "3D ring of pairs",
+        "Shop the wall",
+        "Friday drop sign-up"
+      ],
+      "cs": {
+        "line": "A street sneaker shop in Lisbon: the season on a ring, new pairs every Friday.",
+        "where": "Lisbon, Portugal",
+        "brief": "Sneaker shops live on drops: new pairs on a schedule that sell out fast. The site has to make each Friday feel like an event, show a lot of shoes quickly, and get people on the list for the next one.",
+        "idea": "Put the collection on a turntable. The SS26 pairs stand on a ring of cards in front of a giant KERB, and the ring turns to bring each one forward with its name and price. Then the page goes outside, with shoes worn on real pavement, and ends with the pairs standing on the letters of KERB as if it were the kerb itself.",
+        "moments": [
+          {
+            "h": "The ring",
+            "p": "Eight pairs, one ring. Ember Run comes to the front with its price and a shop-this-pair button; the header keeps Lisbon’s time and coordinates."
+          },
+          {
+            "h": "Worn, not posed",
+            "p": "“Out there”: the shoes shot on the street, not on a white background."
+          },
+          {
+            "h": "Shop the wall",
+            "p": "Every pair on one wall, filtered by run, court, trail and skate."
+          },
+          {
+            "h": "First on the wall",
+            "p": "“New pairs land on Fridays.” An email sign-up, and the shoes standing on the KERB letters."
+          }
+        ],
+        "type": "Tall condensed capitals for shoe names; monospace in brackets for the interface, like price tags.",
+        "built": [
+          "3D ring of the season’s pairs",
+          "Name and price per pair",
+          "Street photography section",
+          "Filterable shoe wall",
+          "Friday drop email list",
+          "Live local clock"
+        ],
+        "next": "For a real shop: stock and sizes synced with the till, a raffle or queue for limited pairs, size alerts, and pick-up in store.",
+        "palette": [
+          "#080D20",
+          "#25235C",
+          "#57483D",
+          "#BB3C28",
+          "#C3A73B"
+        ]
+      },
+      "ar": "720 / 496"
+    },
+    {
+      "slug": "verdant",
+      "n": "VERDANT",
+      "c": "Architecture and landscape studio",
+      "sectors": [
+        "architecture"
+      ],
+      "type": "concept",
+      "acc": "#8CC97A",
+      "v": "assets/video/verdant.mp4",
+      "img": "assets/img/verdant.jpg",
+      "pos": "50% 60%",
+      "d": "A regenerative architecture and landscape studio: painted valleys instead of renders, projects named for the places they left better, and field notes on how the studio thinks.",
+      "f": [
+        "Painted-landscape hero",
+        "Six-places project index",
+        "Field-notes journal"
+      ],
+      "cs": {
+        "line": "A landscape-led architecture studio whose site reads like a walk through the valley.",
+        "where": "Lake District, England",
+        "brief": "Studios that build lightly on the land have a problem online: glossy renders make them look like every developer. The site has to show restraint (what they left alone as much as what they built) and speak to people who own land and want it treated with care.",
+        "idea": "Paint it, don’t render it. The page opens on a painted valley with a cottage, a stream and a meadow, and one line: “Architecture that gives back to the land.” The work is “Six places, left better”, each named for the place and what changed there, and the journal reads like notes from the field.",
+        "moments": [
+          {
+            "h": "The valley",
+            "p": "One sentence, one painting, two buttons: start a project, or see the work."
+          },
+          {
+            "h": "Six places, left better",
+            "p": "Projects named for where they are: a flood meadow and reedbed at Grasmere, five cabins on stilts at Ullswater with no ground cut. A card asks who has land that needs listening to."
+          },
+          {
+            "h": "Notes from the field",
+            "p": "Short essays: why they specify lime, not cement; a field guide to designing for hedgehogs; what a stream taught them about drainage."
+          },
+          {
+            "h": "Leave it better",
+            "p": "“Let’s leave the valley better than we found it.” A start-a-project button and a promise to reply within three working days."
+          }
+        ],
+        "type": "A light, elegant serif with italic phrases, and a lot of white space.",
+        "built": [
+          "Painted-landscape hero",
+          "Project index of six places",
+          "Landowner enquiry card",
+          "Field-notes journal",
+          "Start-a-project call to action"
+        ],
+        "next": "For a real studio: project pages with drawings, site photos and a planning timeline, and an enquiry form that asks about the land: size, location and what is there now.",
+        "palette": [
+          "#FBFAF5",
+          "#BAB653",
+          "#1B2A1E",
+          "#7D8352",
+          "#555D30"
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "crosta",
+      "n": "CROSTA",
+      "c": "Pie bakery",
+      "sectors": [
+        "food-brands"
+      ],
+      "type": "concept",
+      "acc": "#5B46D6",
+      "v": "assets/video/crosta.mp4",
+      "img": "assets/img/crosta.jpg",
+      "pos": "50% 50%",
+      "d": "A pie bakery that sells out by noon. Four pies on a dial: turn it and the pie, its colour and its price change together, and the next pie sweeps in slice by slice.",
+      "f": [
+        "Pie dial",
+        "Whole pie or one slice",
+        "Order by the box"
+      ],
+      "cs": {
+        "line": "A neighbourhood pie bakery that sells out by noon, with the whole shop on a dial.",
+        "where": "Portugal",
+        "brief": "A small bakery that is sold out by lunchtime needs one thing from its site: let people claim a pie, or a slice, before it is gone, without a long shop to scroll through.",
+        "idea": "Four pies on a dial. Turn it and the pie, its name, its colour and its price change together, and the next pie sweeps in slice by slice like a clock hand. The flavour word is split around the pie, so the pie itself becomes part of the lettering.",
+        "moments": [
+          {
+            "h": "Strawberry",
+            "p": "Three hundred Sintra strawberries, halved by hand. €42, serves eight. Whole pie or one slice, then add to box."
+          },
+          {
+            "h": "Blueberry",
+            "p": "An indigo page, wild blueberries, and flavour tags: lemon zest, icing sugar, not too sweet."
+          },
+          {
+            "h": "Mid-turn",
+            "p": "The dial halfway round: Algarve lemon tart sweeping over the last slice of blueberry."
+          },
+          {
+            "h": "Chocolate",
+            "p": "Seventy per cent ganache, Piedmont hazelnuts and a pinch of sea salt. €46."
+          }
+        ],
+        "type": "A soft, heavy serif in lower case for the flavours, an italic serif for the logo, small mono numbers.",
+        "built": [
+          "Four-pie dial",
+          "Slice-by-slice transition",
+          "Whole pie or one slice",
+          "Price and servings",
+          "Order box",
+          "Deliveries page"
+        ],
+        "next": "For a real bakery: an order cut-off for next-morning pies, delivery zones, a sold-out state that updates itself, and a daily bake list the baker can change from a phone.",
+        "palette": [
+          "#F4B218",
+          "#D31E2F",
+          "#4E38C4",
+          "#693619",
+          "#352393"
+        ]
+      },
+      "ar": "720 / 496"
+    },
+    {
+      "slug": "colour-drop",
+      "n": "COLOUR DROP",
+      "c": "Puffer jacket store",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "type": "concept",
+      "platform": "Shopify theme concept",
+      "acc": "#3F6DEE",
+      "v": "assets/video/colour-drop.mp4",
+      "img": "assets/img/colour-drop.jpg",
+      "pos": "50% 50%",
+      "d": "One puffer jacket in five colours. The page takes the colour you pick, the jacket turns around, and a split screen lets you hold two colours side by side before you buy.",
+      "f": [
+        "5-colour switcher",
+        "Side-by-side compare",
+        "Turn-it-around view"
+      ],
+      "cs": {
+        "line": "One puffer jacket in five colours, sold like a colour drop.",
+        "brief": "A one-product store has one job: make a single jacket feel like enough. With five colours the hard part is choosing, so the site has to help people decide (see it from every side, compare colours) and then let them buy in two taps.",
+        "idea": "Colour is the product, so colour runs the page. Pick Berry, Cobalt, Tangerine, Plum or Butter and the whole page takes it on, with the name set huge behind the jacket. “Turn it around” spins it, the details arrive as you scroll, and if you can’t decide you drag a line to split the screen between two colours.",
+        "moments": [
+          {
+            "h": "Berry",
+            "p": "The first screen does the whole job: colour, sizes S to XL, quantity, sale price and add to bag."
+          },
+          {
+            "h": "Built for the cold",
+            "p": "“Four things we would not ship it without.” Scroll and the jacket shows you each one."
+          },
+          {
+            "h": "Can’t decide?",
+            "p": "Drag the line and pick a colour for each side: Tangerine on the left, Cobalt on the right, with prices under each."
+          },
+          {
+            "h": "Five colours, one list",
+            "p": "The page ends on a plain list of all five, with fabric and price, for people who just want to buy."
+          }
+        ],
+        "type": "A clean geometric sans set very large for the colour names; small, quiet text for everything else.",
+        "built": [
+          "Five-colour switcher that repaints the page",
+          "Size, quantity and add to bag",
+          "Turn-it-around view",
+          "Detail scroll",
+          "Split-screen colour compare",
+          "All-colours list"
+        ],
+        "next": "As a live Shopify store: product photos per colour, stock per size, reviews, and the colour compare linked straight to the cart.",
+        "palette": [
+          "#3F6DEE",
+          "#D34959",
+          "#F18A2F",
+          "#1C47B8",
+          "#092C90"
+        ]
+      },
+      "ar": "720 / 496"
+    },
+    {
+      "slug": "froth",
+      "n": "FROTH",
+      "c": "Iced drinks bar",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#FFB547",
+      "v": "assets/video/froth.mp4",
+      "img": "assets/img/froth.jpg",
+      "pos": "50% 50%",
+      "d": "An iced-drinks bar where every drink repaints the shop. Pick a drink, then build it (size, milk, sweetness, ice and add-ons) before you queue.",
+      "f": [
+        "Drink builder",
+        "Colour per drink",
+        "Menu filters"
+      ],
+      "cs": {
+        "line": "An iced-drinks bar where every drink repaints the shop, and you build your cup before you order.",
+        "brief": "Drinks bars sell on two things: how the drink looks, and how much of it you can make your own. The site has to do both: a cup good enough to screenshot, and a builder quicker than the queue.",
+        "idea": "Give each drink the whole screen: its name huge behind the cup, the page in its colour, flavour notes in tags. Beside it sits a “Make it yours” panel (size, milk, sweetness, ice, add-ons) and the price updates as you go. Switch drinks and the cup, colour and price change together.",
+        "moments": [
+          {
+            "h": "Matcha Ritual",
+            "p": "Matcha green, the cup mid-splash, and the builder: three sizes, four milks, sweetness from 0 to 100%, ice and add-ons like brown-sugar pearls."
+          },
+          {
+            "h": "Berry Dream",
+            "p": "Same layout, now blueberry-lavender purple: “Sip into something dreamy.”"
+          },
+          {
+            "h": "The menu",
+            "p": "Every drink as a card, filtered by coffee, matcha, fruity or cream, each with a quick add."
+          },
+          {
+            "h": "The story",
+            "p": "Made behind the bar each morning, with numbers on what that means: six signature cups, four milks, ninety seconds from order to first sip."
+          }
+        ],
+        "type": "An italic script for drink names, condensed capitals for the flavour words, a clean sans for the builder.",
+        "built": [
+          "Drink builder: size, milk, sweetness, ice, add-ons",
+          "Live price",
+          "Colour per drink",
+          "Filterable menu",
+          "Quick add",
+          "Story and numbers"
+        ],
+        "next": "For a real bar: pick-up ordering with a ready time, a stamp-card loyalty programme, and a menu the staff can update when a drink sells out.",
+        "palette": [
+          "#1B130C",
+          "#F0C062",
+          "#48612C",
+          "#E8B4BB",
+          "#423586"
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "vitrine",
+      "n": "VITRINE",
+      "c": "3D clothing boutique",
+      "sectors": [
+        "fashion-retail"
+      ],
+      "type": "concept",
+      "platform": "Shopify theme concept",
+      "acc": "#D8C29E",
+      "v": "assets/video/vitrine.mp4",
+      "img": "assets/img/vitrine.jpg",
+      "pos": "50% 50%",
+      "d": "A small clothing shop you can walk through online: a rail of jackets, a cap wall, a bag shelf and a shoe wall in one 3D room. Tap anything to buy it.",
+      "f": [
+        "Walkable 3D store",
+        "5 zones",
+        "Quick-view product card"
+      ],
+      "cs": {
+        "line": "A clothing boutique you walk through: rails, a cap wall, bags and shoes in one 3D room.",
+        "brief": "Small boutiques lose their best asset online: the shop itself. On a grid of product photos they look like everyone else. The site has to keep the feeling of walking in and still work like a normal shop: tap, pick a size, add to cart.",
+        "idea": "Build the shop as one room and let the camera walk it. A tab bar (Store, Clothing, Caps, Bags, Shoes) moves you between corners: the rail, a pegboard of caps, a shelf of bags, a wall of trainers. Tap anything and a product card opens over the room with colours, sizes and add to cart.",
+        "moments": [
+          {
+            "h": "Walk in",
+            "p": "The room on arrival: the VITRINE sign, a full rail, and a hint to drag to look around or pick a section below."
+          },
+          {
+            "h": "Tap to buy",
+            "p": "A heavyweight hoodie opens as a card over the room: colours, sizes XS to XL, quantity, add to cart."
+          },
+          {
+            "h": "The cap wall",
+            "p": "Caps on a pegboard, lit like a real shop wall."
+          },
+          {
+            "h": "The bag shelf",
+            "p": "Day pack, canvas tote, forest sling, weekend duffel, crescent bag and market tote, each priced on the shelf edge."
+          }
+        ],
+        "type": "Wide italic capitals for the shop sign; small, spaced capitals and a quiet sans for the interface.",
+        "built": [
+          "Walkable 3D room",
+          "Store, clothing, caps, bags and shoes zones",
+          "Product quick view with colour and size",
+          "Prices on the shelves",
+          "Add to cart"
+        ],
+        "next": "As a live Shopify store: products and stock from Shopify placed on the shelves, a plain grid for older phones, and the room’s light matched to the real shop.",
+        "palette": [
+          "#2A2A20",
+          "#A19179",
+          "#58533E",
+          "#D0BB9B",
+          "#D9D5CC"
+        ]
+      },
+      "ar": "1120 / 770"
     },
     {
       "slug": "little-big-habits",
@@ -766,88 +1471,53 @@
       "sectors": [
         "education"
       ],
+      "type": "concept",
       "acc": "#2DBE6C",
       "v": "assets/video/little-big-habits.mp4",
       "img": "assets/img/little-big-habits.jpg",
       "pos": "50% 50%",
-      "d": "A picture book on screen: pages turn in 3D between chapters like Wonder and Kindness, each with its own colour.",
+      "d": "A children’s picture book about small habits, built as a book you can flip: one big word per spread (WONDER, KINDNESS) with small drawings around it.",
       "f": [
-        "3D page turn",
-        "Chapter colours",
-        "Chapter dots"
-      ]
-    },
-    {
-      "slug": "fit",
-      "n": "FIT",
-      "c": "Virtual try-on",
-      "sectors": [
-        "fashion-retail"
+        "Page-flip book",
+        "One habit per spread",
+        "Colour per habit"
       ],
-      "acc": "#E8E3DA",
-      "v": "",
-      "img": "assets/img/fit.jpg",
-      "pos": "50% 45%",
-      "d": "Garments float around the model in glass cards. Pick one to try it on, then choose the size and colour.",
-      "f": [
-        "Garment carousel",
-        "Try-on",
-        "Size and colour picker"
-      ]
-    },
-    {
-      "slug": "offcut",
-      "n": "OFFCUT",
-      "c": "Streetwear drop",
-      "sectors": [
-        "fashion-retail"
-      ],
-      "acc": "#D7261E",
-      "v": "",
-      "img": "assets/img/offcut.jpg",
-      "pos": "50% 40%",
-      "d": "A limited run hung on a chrome rail. Hover a piece to bring it forward with its name and price.",
-      "f": [
-        "Hanging rack",
-        "Hover to pull forward",
-        "Drop marquee"
-      ]
-    },
-    {
-      "slug": "talus",
-      "n": "TALUS",
-      "c": "Outdoor virtual store",
-      "sectors": [
-        "fashion-retail"
-      ],
-      "acc": "#9FB4C9",
-      "v": "",
-      "img": "assets/img/talus.jpg",
-      "pos": "62% 50%",
-      "d": "A walk-in 3D store: shoes sit on the wall shelves and the bottom bar moves between clothing, caps, bags and shoes.",
-      "f": [
-        "Walk-in 3D store",
-        "Wall shelves",
-        "Category bar"
-      ]
-    },
-    {
-      "slug": "fizz",
-      "n": "FIZZ",
-      "c": "Sparkling drinks",
-      "sectors": [
-        "food-brands"
-      ],
-      "acc": "#CCDF7C",
-      "v": "",
-      "img": "assets/img/fizz.jpg",
-      "pos": "50% 50%",
-      "d": "The 3D can holds centre stage while each flavour’s name splits around it — five flavours in a row.",
-      "f": [
-        "Flavour flip",
-        "3D can",
-        "Split type"
-      ]
+      "cs": {
+        "line": "A picture book about small habits, where each page is one big word a child can hold onto.",
+        "brief": "A children’s book site has two readers: the parent deciding whether to buy, and the child who just wants to turn the pages. It has to preview the book honestly and be fun to flip.",
+        "idea": "The site is the book. Each spread is one habit, set as a single big word in chunky rounded letters (WONDER, KINDNESS) with small hand-drawn things around it: a planet and a paper plane for wonder, a ladder and hearts for kindness. Drag the page or tap a side, and it turns like paper.",
+        "moments": [
+          {
+            "h": "Wonder",
+            "p": "“Let’s talk about WONDER.” A coral spread with a planet, a moon and a paper plane."
+          },
+          {
+            "h": "The turn",
+            "p": "Drag the page or tap a side; it curls over like a real one."
+          },
+          {
+            "h": "Kindness",
+            "p": "“Practise small KINDNESS.” A green spread with a ladder, leaves and hearts."
+          }
+        ],
+        "type": "Chunky, rounded 3D letters for the habit word; a handwritten script for the line above it.",
+        "built": [
+          "Page-flip book viewer",
+          "Drag or tap to turn",
+          "One habit per spread",
+          "Colour per habit",
+          "Page counter"
+        ],
+        "next": "For a real book: a read-aloud button on every page, a printable activity sheet per habit, and a way to order the printed book.",
+        "palette": [
+          "#0A0A0C",
+          "#E96C4E",
+          "#36A771",
+          "#CEC7B3",
+          "#764640"
+        ]
+      },
+      "ar": "1080 / 678"
     }
   ]
 }

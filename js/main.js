@@ -61,6 +61,7 @@
     $('#roomName').textContent = p.n;
     $('#roomCat').textContent = p.c + (p.type === 'concept' ? ' · Concept' : '');
     var rl = $('#roomLive'); if (p.live) { rl.href = p.live; rl.hidden = false; } else rl.hidden = true;
+    $('#roomCase').href = 'work/' + p.slug + '/';
     var sc = secOf(p), rs = $('#roomSector');
     if (sc) { rs.href = 'sectors/' + sc.slug + '/'; rs.textContent = sc.name + ' ↗'; rs.hidden = false; } else rs.hidden = true;
     $('#roomDesc').textContent = p.d;
@@ -133,6 +134,7 @@
     var sc = secOf(p), sl = $('#spSector');
     if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase() + ' work ↗'; sl.style.color = sc.acc; sl.hidden = false; } else sl.hidden = true;
     var lv = $('#spLive'); if (p.live) { lv.href = p.live; lv.hidden = false; } else lv.hidden = true;
+    $('#spCase').href = 'work/' + p.slug + '/';
     $('#spFeat').innerHTML = p.f.map(function (f) { return '<span style="padding: 6px 11px; border-radius: 999px; border: 1px solid #FFFFFF2E; font-size: 12px; color: #E4E5EA">' + esc(f) + '</span>'; }).join('');
     $('#spGlow').style.background = 'radial-gradient(closest-side, ' + p.acc + '33, transparent)';
     var info = $('#spInfo');

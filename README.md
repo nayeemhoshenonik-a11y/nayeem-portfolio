@@ -80,11 +80,14 @@ demos/dentex/         live Dentex demo
 data/portfolio.json   projects and sectors: edit this
 tools/build.py        builds sector pages, case studies, js/data.js, sitemap.xml and robots.txt
 css/style.css         animations and responsive rules
+css/hero.css          home page first screen (everything prefixed hx-)
 css/sector.css        sector pages and sector cards
 css/work.css          case study pages
 js/main.js            3D showroom ring with sector filter, service flip, rack, shelf, hero WebGL
+js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
 assets/img            project stills and portrait
 assets/video          project screen recordings
+assets/fonts          Fraunces for the first screen, self-hosted (SIL Open Font License)
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
 ```

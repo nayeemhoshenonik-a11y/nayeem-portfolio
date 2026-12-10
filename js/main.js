@@ -54,13 +54,21 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), prepVideo);
 
+  // the second way in, next to the case study: the live demo (new tab), or the recorded walkthrough
+  var KIND = { concept: 'Concept', unofficial: 'Unofficial concept' };
+  function goLink(a, p, liveLabel) {
+    if (p.live) { a.href = p.live; a.target = '_blank'; a.rel = 'noopener'; a.textContent = liveLabel; a.hidden = false; }
+    else if (p.x) { a.href = p.x; a.removeAttribute('target'); a.textContent = 'Explore the site ↗'; a.hidden = false; }
+    else a.hidden = true;
+  }
+
   // ---------------------------------------------------------------- project viewer
   var room = $('#room'), roomMedia = $('#roomMedia');
   function openRoom(p) {
     if (!p) return;
     $('#roomName').textContent = p.n;
-    $('#roomCat').textContent = p.c + (p.type === 'concept' ? ' · Concept' : '');
-    var rl = $('#roomLive'); if (p.live) { rl.href = p.live; rl.hidden = false; } else rl.hidden = true;
+    $('#roomCat').textContent = p.c + (KIND[p.type] ? ' · ' + KIND[p.type] : '');
+    goLink($('#roomLive'), p, 'Open live site ↗');
     $('#roomCase').href = 'work/' + p.slug + '/';
     var sc = secOf(p), rs = $('#roomSector');
     if (sc) { rs.href = 'sectors/' + sc.slug + '/'; rs.textContent = sc.name + ' ↗'; rs.hidden = false; } else rs.hidden = true;
@@ -85,9 +93,9 @@
   var step = 360 / N, ang = 0, vel = 0, target = null, drag = false, hover = false, hold = 0, front = -1, suppress = false, ringVis = true;
   var cards = [];
   // Small sectors repeat their projects around the ring so every filter fills the stage;
-  // the ring is pushed forward so the front card always sits at the same size.
+  // the ring is moved in depth so the front card always sits at the same size, however many projects there are.
   var slots = 0, dz = 0, ringR = function (k) { return k < 2 ? 0 : Math.max(0.6, 0.53 / Math.sin(Math.PI / k)); };
-  var RMAX = ringR(Math.max(10, ALL.length));
+  var RMAX = 2.72; // depth of the front card, in card widths
   function buildRing(list) {
     P = list; N = P.length;
     slots = N < 2 || N >= 10 ? N : N * Math.ceil(10 / N);
@@ -130,10 +138,10 @@
     $('#spName').textContent = p.n;
     $('#spCat').textContent = p.c;
     $('#spDesc').textContent = p.d;
-    $('#spType').hidden = p.type !== 'concept';
+    var tp = $('#spType'); tp.hidden = !KIND[p.type]; tp.textContent = KIND[p.type] || '';
     var sc = secOf(p), sl = $('#spSector');
     if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase() + ' work ↗'; sl.style.color = sc.acc; sl.hidden = false; } else sl.hidden = true;
-    var lv = $('#spLive'); if (p.live) { lv.href = p.live; lv.hidden = false; } else lv.hidden = true;
+    goLink($('#spLive'), p, 'Live site ↗');
     $('#spCase').href = 'work/' + p.slug + '/';
     $('#spFeat').innerHTML = p.f.map(function (f) { return '<span style="padding: 6px 11px; border-radius: 999px; border: 1px solid #FFFFFF2E; font-size: 12px; color: #E4E5EA">' + esc(f) + '</span>'; }).join('');
     $('#spGlow').style.background = 'radial-gradient(closest-side, ' + p.acc + '33, transparent)';

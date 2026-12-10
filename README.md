@@ -7,10 +7,11 @@ Personal portfolio of Mohammad Nayeem Hoshen, 3D web designer & developer.
 Serve the folder (sector pages use folder URLs, so open it through a server):
 
 ```
-python3 -m http.server 8000
+python3 tools/serve.py 8000
 ```
 
-then visit http://localhost:8000
+then visit http://localhost:8000. `python3 -m http.server` works too, but it can't serve part of a
+file, so videos can't jump around and the walkthrough pages won't scrub.
 
 ## Publish with GitHub Pages
 
@@ -32,6 +33,9 @@ questions and a WhatsApp link that already says which sector the visitor is from
 | Food & Drink Brands | `sectors/food-brands/` |
 | Architecture & Interiors | `sectors/architecture/` |
 | Education & Kids | `sectors/education/` |
+| Tech & SaaS | `sectors/tech/` |
+| Automotive & Motorsport | `sectors/automotive/` |
+| Luxury & Real Estate | `sectors/luxury/` |
 
 Everything comes from one file: `data/portfolio.json`.
 
@@ -40,8 +44,13 @@ Everything comes from one file: `data/portfolio.json`.
 Every project gets a case study page at `work/<slug>/`: the brief, the idea, key moments
 (stills from the recording), colour and type, what the site does, and what a real launch needs.
 
-1. Put the screen recording (MP4, H.264, no audio, about 1152 px wide) in `assets/video/`
-   and a still for the card (JPG, about 1152×720) in `assets/img/`.
+1. Put the screen recording (MP4, H.264, no audio, about 1152 px wide, a keyframe every second so the
+   walkthrough can scrub smoothly) in `assets/video/` and a still for the card (JPG, about 1152×720)
+   in `assets/img/`:
+   ```
+   ffmpeg -i in.mp4 -an -vf scale=1152:-2 -c:v libx264 -preset veryfast -crf 24 -g 30 -keyint_min 30 \
+     -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/video/my-project.mp4
+   ```
 2. Put 3–4 stills from the recording in `assets/work/<slug>/1.jpg`, `2.jpg`, … in the order they appear.
 3. Add an entry to `projects` in `data/portfolio.json`:
    ```json
@@ -55,12 +64,28 @@ Every project gets a case study page at `work/<slug>/`: the brief, the idea, key
            "type": "How the type and colour work.", "palette": ["#111111", "#FF5A3C"],
            "built": ["Feature you can see in the recording"], "next": "What a real launch would add."}}
    ```
-   `"type": "concept"` marks self-initiated work (shown as a Concept label, and the case study says
-   the brand is fictional). Optional: `"where"` inside `cs` (the setting named in the site's copy),
-   `"platform"` (e.g. "Shopify theme concept"), and `"live"` (e.g. `"demos/my-project/"`) for an
-   "Open live site" button. `ar` is the recording's width / height.
+   `"type"` says what kind of work it is:
+   - `"concept"`: self-initiated, with a fictional brand (Concept label; the case study says so).
+   - `"unofficial"`: my own take on a real brand or person, not commissioned. Shows an
+     "Unofficial concept" label; put the disclaimer in `cs.note`, e.g.
+     `"note": "Unofficial concept. Not made for, or endorsed by, Porsche."`
+   - anything else (e.g. `"client"`): client work.
+
+   Optional: `"where"` inside `cs` (the setting named in the site's copy), `"mt"` inside `cs`
+   (the second in the recording where each still appears, `null` if a still isn't from it; these
+   become the chapters of the walkthrough), `"platform"` (e.g. "Shopify theme concept"), and
+   `"live"` (e.g. `"demos/my-project/"`) for an "Open live site" button. `ar` is the recording's
+   width / height.
 4. Run `python3 tools/build.py` and commit the result. Removing a project from the data also
    removes its case study page on the next build.
+
+### Walkthroughs
+
+A project with a recording and no live demo gets a walkthrough page at `work/<slug>/explore/`,
+linked as "Explore the site" wherever a live demo would be. It shows the recording in a browser
+window: it plays on its own, and scrolling, swiping, the arrow keys or dragging the bar move through
+it like scrolling the real page. The chapters come from `cs.mt`. These pages are kept out of the
+sitemap and point search engines to the case study.
 
 Only describe what the recording shows. No invented clients, reviews or results.
 
@@ -75,17 +100,20 @@ word read as duplicates to visitors and to Google. Then run `python3 tools/build
 ```
 index.html            home page (sector hub between the SECTORS markers is generated)
 sectors/              sector pages (generated)
-work/                 one case study per project (generated)
-demos/dentex/         live Dentex demo
+work/                 one case study per project, plus work/<slug>/explore/ walkthroughs (generated)
+demos/                live demos (Dentex, BUBBA)
 data/portfolio.json   projects and sectors: edit this
-tools/build.py        builds sector pages, case studies, js/data.js, sitemap.xml and robots.txt
+tools/build.py        builds sector pages, case studies, walkthroughs, js/data.js, sitemap.xml and robots.txt
+tools/serve.py        local preview server that lets videos seek
 css/style.css         animations and responsive rules
 css/hero.css          home page first screen (everything prefixed hx-)
 css/sector.css        sector pages and sector cards
 css/work.css          case study pages
+css/explore.css       walkthrough pages
 js/main.js            3D showroom ring with sector filter, service flip, rack, shelf, hero WebGL
 js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
+js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording
 assets/img            project stills and portrait
 assets/video          project screen recordings
 assets/fonts          Fraunces for the first screen, self-hosted (SIL Open Font License)

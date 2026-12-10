@@ -55,15 +55,18 @@
   });
 
   // ------------------------------------------------------------ project viewer
+  var KIND = { concept: 'Concept', unofficial: 'Unofficial concept' };
   var room = $('#room'), lastFocus = null;
   function openRoom(p) {
     if (!room || !p) return;
     lastFocus = document.activeElement;
     $('#rName').textContent = p.n;
-    $('#rCat').textContent = p.c + (p.type === 'concept' ? ' · Concept' : '');
+    $('#rCat').textContent = p.c + (KIND[p.type] ? ' · ' + KIND[p.type] : '');
     $('#rDesc').textContent = p.d;
     var live = $('#rLive');
-    if (p.live) { live.href = url(p.live); live.hidden = false; } else live.hidden = true;
+    if (p.live) { live.href = url(p.live); live.target = '_blank'; live.textContent = 'Open live site ↗'; live.hidden = false; }
+    else if (p.x) { live.href = url(p.x); live.removeAttribute('target'); live.textContent = 'Explore the site ↗'; live.hidden = false; }
+    else live.hidden = true;
     var m = $('#rMedia'); m.innerHTML = '';
     if (p.v) {
       var v = document.createElement('video');

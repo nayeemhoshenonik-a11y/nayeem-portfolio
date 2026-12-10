@@ -551,6 +551,270 @@
       "noun": "school",
       "owners": "schools and teachers",
       "customer": "student"
+    },
+    {
+      "slug": "tech",
+      "name": "Tech & SaaS",
+      "short": "Tech & SaaS",
+      "acc": "#5B8CFF",
+      "word": "SOFTWARE",
+      "tagline": "Products explained in one scroll",
+      "for": "SaaS startups, software teams, apps and consumer tech products",
+      "headline": [
+        "Sites that make software",
+        "feel simple."
+      ],
+      "lead": "People decide in seconds whether a product is for them. I build product sites that show what it does before anyone has to read, with clear plans, straight answers and motion that makes a technical product feel calm and easy.",
+      "needsTitle": "What a product site has to do.",
+      "needs": [
+        {
+          "t": "Show it working",
+          "d": "The product in motion, not just a headline: screens, flows and the one feature that sells it."
+        },
+        {
+          "t": "Plans that add up",
+          "d": "Pricing anyone can compare in ten seconds, with what each plan includes and a trial or demo right next to it."
+        },
+        {
+          "t": "Answers before they ask",
+          "d": "Security, integrations, switching over and support covered on the page, so sales calls start further along."
+        },
+        {
+          "t": "Fast everywhere",
+          "d": "Quick on a phone and in every browser, because a slow site makes software look slow."
+        }
+      ],
+      "includes": [
+        "Product hero with real screens or a 3D product",
+        "Feature sections with motion that explains each one",
+        "Pricing table with plan comparison",
+        "Free trial, demo or waitlist sign-up",
+        "Integrations and security sections",
+        "Questions and answers",
+        "Blog or changelog for updates",
+        "Analytics and sign-up tracking"
+      ],
+      "addons": [
+        "Interactive product demo",
+        "Docs or help centre",
+        "Bangla and English",
+        "Launch page for each new feature"
+      ],
+      "steps": [
+        {
+          "t": "Product and buyers",
+          "d": "What the product does, who buys it and the doubts that stop them signing up."
+        },
+        {
+          "t": "Structure",
+          "d": "Features, plans and the questions every page has to answer."
+        },
+        {
+          "t": "Design",
+          "d": "A look that fits the product, with motion that explains instead of decorating."
+        },
+        {
+          "t": "Launch",
+          "d": "Sign-up connected, tracking set and the site checked on every screen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can you show the product before we have final screens?",
+          "a": "Yes. I can use a 3D object, illustrated screens or a walkthrough first, then swap in real screens when they are ready."
+        },
+        {
+          "q": "Can we change pricing ourselves?",
+          "a": "Yes. Plans and features are editable, so a price change takes minutes, not a redesign."
+        },
+        {
+          "q": "Will it connect to our sign-up?",
+          "a": "Yes. Buttons go to your app's sign-up, a waitlist form or a booking link for demos."
+        }
+      ],
+      "ctaTitle": "Got a product to launch? Let's make it click.",
+      "wa": "Hi Nayeem, I have a software product and I'd like a website for it.",
+      "seoTitle": "SaaS & Tech Product Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for SaaS and tech products: features shown in motion, clear pricing, answers to buyer questions and sign-up flows that work.",
+      "noun": "product",
+      "owners": "founders and product teams",
+      "customer": "user"
+    },
+    {
+      "slug": "automotive",
+      "name": "Automotive & Motorsport",
+      "short": "Automotive",
+      "acc": "#FF3D5E",
+      "word": "SPEED",
+      "tagline": "Machines that move on screen",
+      "for": "Car brands and dealers, tuning and detailing shops, drivers and race teams",
+      "headline": [
+        "Sites that feel",
+        "fast."
+      ],
+      "lead": "Cars and racing sell on feeling first and numbers second. I build automotive sites where the machine turns, the specs land hard and booking a test drive or following a season is one tap away.",
+      "needsTitle": "What an automotive site has to do.",
+      "needs": [
+        {
+          "t": "The machine, up close",
+          "d": "Turning models, close-ups and details that let people inspect a car the way they would in a showroom."
+        },
+        {
+          "t": "Numbers that hit",
+          "d": "Power, speed and weight shown big and clear, with comparisons between models."
+        },
+        {
+          "t": "One step to the next move",
+          "d": "Test drive, enquiry, booking or store, always within reach."
+        },
+        {
+          "t": "A season, a story",
+          "d": "For drivers and teams: results, calendar, partners and the person behind the helmet."
+        }
+      ],
+      "includes": [
+        "Model or driver pages with galleries",
+        "3D or 360° view where it adds something",
+        "Spec and comparison sections",
+        "Test drive, booking or enquiry forms",
+        "Race calendar and results",
+        "Partner and sponsor section",
+        "Store or merch links",
+        "Fast loading for heavy images and video"
+      ],
+      "addons": [
+        "Car configurator",
+        "Results that update after each race",
+        "Bangla and English",
+        "Social feed"
+      ],
+      "steps": [
+        {
+          "t": "Brand and audience",
+          "d": "What you sell or race, who follows you and what they come to the site to do."
+        },
+        {
+          "t": "Structure",
+          "d": "Models or seasons, specs, galleries and the actions that matter."
+        },
+        {
+          "t": "Design",
+          "d": "A look with speed in it: motion, drama and numbers you can read from across the room."
+        },
+        {
+          "t": "Launch",
+          "d": "Forms connected, media optimised and everything checked on phones."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can you show a car in 3D?",
+          "a": "Yes, if a 3D model is available. Otherwise a 360° photo turn or a scroll-driven video does the same job."
+        },
+        {
+          "q": "We are a dealer, not a maker. Does this fit?",
+          "a": "Yes. Stock, test drives, finance enquiries and service booking all fit the same approach."
+        },
+        {
+          "q": "Can a driver site keep results up to date?",
+          "a": "Yes. You update the calendar and results after each race in a simple form."
+        }
+      ],
+      "ctaTitle": "Got something fast to show? Let's build the track.",
+      "wa": "Hi Nayeem, I work in cars or motorsport and I'd like a website.",
+      "seoTitle": "Automotive & Motorsport Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for car brands, dealers, drivers and race teams: 3D and close-up views, specs that hit, booking forms, calendars and partner pages.",
+      "noun": "motoring",
+      "owners": "car brands, dealers and drivers",
+      "customer": "buyer or fan"
+    },
+    {
+      "slug": "luxury",
+      "name": "Luxury & Real Estate",
+      "short": "Luxury",
+      "acc": "#E3C896",
+      "word": "LUXURY",
+      "tagline": "Calm, slow and worth the price",
+      "for": "Watch and jewellery houses, premium brands, real estate agencies and developers",
+      "headline": [
+        "Sites that feel",
+        "worth the price."
+      ],
+      "lead": "Luxury buyers judge the site the way they judge the product. I build premium brand and property sites with room to breathe, unhurried motion and a private, personal way to get in touch.",
+      "needsTitle": "What a luxury site has to do.",
+      "needs": [
+        {
+          "t": "Restraint",
+          "d": "Space, quiet type and slow motion. Nothing that looks like a sale."
+        },
+        {
+          "t": "Detail you can study",
+          "d": "Close-ups, materials and craftsmanship shown properly, so the price makes sense."
+        },
+        {
+          "t": "Listings that sell the life",
+          "d": "For property: film, light and location first, then rooms, plans and price."
+        },
+        {
+          "t": "A private way in",
+          "d": "Appointments, viewings and enquiries that feel personal, not like a contact form."
+        }
+      ],
+      "includes": [
+        "Product or property pages with full-screen media",
+        "Collections or listings with filters",
+        "Craft, story and heritage sections",
+        "Appointment, viewing or fitting requests",
+        "Location and contact details",
+        "Listed prices or price on request",
+        "Fast loading for heavy photos and film",
+        "Search-ready pages for each product or home"
+      ],
+      "addons": [
+        "Virtual tour or 3D product view",
+        "Multilingual site",
+        "Private client area",
+        "Listing updates you can make yourself"
+      ],
+      "steps": [
+        {
+          "t": "Brand and buyer",
+          "d": "What makes it worth the price, and who the buyer is."
+        },
+        {
+          "t": "Structure",
+          "d": "Collections or listings, the story and the private ways to get in touch."
+        },
+        {
+          "t": "Design",
+          "d": "Space, type and motion that feel considered, never busy."
+        },
+        {
+          "t": "Launch",
+          "d": "Media optimised, enquiries routed to the right person and every page checked."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can we hide prices?",
+          "a": "Yes. Each product or home can show a price, a starting price or ‘on request’."
+        },
+        {
+          "q": "Can buyers book a viewing or fitting?",
+          "a": "Yes. Requests go straight to your team by email or WhatsApp, with the time and details they chose."
+        },
+        {
+          "q": "Our films are heavy. Will the site stay fast?",
+          "a": "Video is compressed and loaded only when needed, so pages open quickly even with full-screen film."
+        }
+      ],
+      "ctaTitle": "Selling something special? Let's give it room.",
+      "wa": "Hi Nayeem, I have a luxury brand or property business and I'd like a website.",
+      "seoTitle": "Luxury Brand & Real Estate Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for luxury brands and real estate: full-screen media, collections and listings, craft and story, and private appointment and viewing requests.",
+      "noun": "luxury",
+      "owners": "luxury brands and agencies",
+      "customer": "buyer"
     }
   ],
   "projects": [
@@ -613,7 +877,676 @@
           "Sideways photo gallery driven by scroll",
           "Wordmark that fills like a bottle"
         ],
-        "next": "For launch: a real flavour name for each colour, product facts such as size and ingredients once BUBBA confirms them, and the shops and cafés where it is sold."
+        "next": "For launch: a real flavour name for each colour, product facts such as size and ingredients once BUBBA confirms them, and the shops and cafés where it is sold.",
+        "mt": [
+          5.4,
+          8.6,
+          24.1,
+          28.2
+        ]
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "vauclair",
+      "n": "Vauclair",
+      "c": "Swiss watch maison",
+      "sectors": [
+        "luxury"
+      ],
+      "type": "concept",
+      "acc": "#CFCFCF",
+      "v": "assets/video/vauclair.mp4",
+      "img": "assets/img/vauclair.jpg",
+      "pos": "50% 50%",
+      "d": "A watch maison site in brushed steel tones. One watch stays at the centre and turns, opens and settles as you scroll past the calibre, the valley, the movement and the prices.",
+      "f": [
+        "Watch that turns on scroll",
+        "Exploded movement",
+        "Book a fitting"
+      ],
+      "cs": {
+        "line": "One watch, always centre stage, and type as quiet as a closed case back.",
+        "brief": "A watch maison sells patience and precision. Its site has to slow people down: one calibre, the story of where it is made, the movement inside, prices in francs and a personal way to book a fitting.",
+        "where": "Le Brassus, Vallée de Joux",
+        "idea": "Keep one watch in the middle of every screen. It turns, comes apart to show the movement and settles back as the page moves on, while giant thin type and brushed grey do the rest.",
+        "moments": [
+          {
+            "h": "VC-42",
+            "p": "The calibre's name fills the screen behind the watch, with the case material noted in the corner."
+          },
+          {
+            "h": "In the Vallée de Joux",
+            "p": "The story sets the valley's name in giant letters while the watch turns on its side."
+          },
+          {
+            "h": "Power reserve",
+            "p": "The watch opens to show the movement, across a screen split into silver and black."
+          },
+          {
+            "h": "CHF 14,200",
+            "p": "Prices sit either side of the watch, each with its own button to reserve or book a visit."
+          }
+        ],
+        "mt": [
+          2.0,
+          5.5,
+          7.3,
+          9.0
+        ],
+        "type": "A thin, wide sans in black, very large, on brushed silver-grey; the only colour comes from the steel itself.",
+        "palette": [
+          "#E9E9E9",
+          "#BEBEBE",
+          "#545454",
+          "#0B0B0B",
+          "#FFFFFF"
+        ],
+        "built": [
+          "Watch that turns and opens with the scroll",
+          "Giant type behind the product",
+          "Exploded view of the movement",
+          "Prices with reserve and visit buttons",
+          "Visit us details and Book a fitting"
+        ],
+        "next": "For a real maison: photography of the actual watches, a page per reference, stock per model and fittings booked straight into the boutique's calendar."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "stack-shack",
+      "n": "Stack Shack",
+      "c": "Smash burger joint",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#E3051B",
+      "v": "assets/video/stack-shack.mp4",
+      "img": "assets/img/stack-shack.jpg",
+      "pos": "50% 50%",
+      "d": "A burger joint site with the volume up: red and cream, tall condensed type, food photos stuck on like stickers, and a loader that smashes the patties first.",
+      "f": [
+        "Patty-smash loader",
+        "Sticker food photos",
+        "Order Now everywhere"
+      ],
+      "cs": {
+        "line": "Smash burgers, loud on purpose: red, cream and a loader that smashes the patties before you see a thing.",
+        "brief": "A burger joint wins on appetite and speed. The site has to make people hungry in two seconds and keep Order Now within reach, while saying what makes the burger different: fresh beef, never frozen, hand-cut fries.",
+        "where": "Austin",
+        "idea": "Make it loud like the griddle: red and cream, tall condensed capitals, wavy section edges and food photos that land as round stickers and tilted cards. Even the loader is on brand: the patties get smashed first.",
+        "moments": [
+          {
+            "h": "Smashed. Stacked. Dripping.",
+            "p": "The Double sits in the middle of the hero with fries, a shake and Order Now around it."
+          },
+          {
+            "h": "Every bite",
+            "p": "A red band lists the promises, from 100% Texas beef ground fresh daily to never frozen and hand-cut fries, above patties on the griddle."
+          },
+          {
+            "h": "Loaded with cheese and attitude",
+            "p": "Round food photos gather around the headline as you scroll."
+          },
+          {
+            "h": "Get it while it's hot",
+            "p": "The close: a hand lifts a stacked burger next to the last call to order."
+          }
+        ],
+        "mt": [
+          2.2,
+          5.9,
+          7.8,
+          11.6
+        ],
+        "type": "Tall condensed capitals in red, a chunky rounded logo, and red, cream and mustard yellow throughout.",
+        "palette": [
+          "#E3051B",
+          "#F3E1C9",
+          "#F7D988",
+          "#94120F",
+          "#1A1A1A"
+        ],
+        "built": [
+          "Loader that smashes the patties",
+          "Sticker and card food photos",
+          "Wavy section edges",
+          "Order Now buttons throughout",
+          "Promise band",
+          "Wordmark footer"
+        ],
+        "next": "For a real joint: the full menu with prices, online ordering through the shop's own system or delivery apps, opening hours and a map."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "weeby",
+      "n": "Weeby",
+      "c": "Prebiotic soda",
+      "sectors": [
+        "food-brands"
+      ],
+      "type": "concept",
+      "acc": "#E2156B",
+      "v": "assets/video/weeby.mp4",
+      "img": "assets/img/weeby.jpg",
+      "pos": "50% 50%",
+      "d": "A prebiotic soda that changes flavour as you scroll: the can stays put while the colour, the fruit and the name switch around it, from Red Berry to Guava Kiwi to Lemon Lime.",
+      "f": [
+        "Flavour switch on scroll",
+        "Flying fruit",
+        "Monthly delivery shop"
+      ],
+      "cs": {
+        "line": "One can, three worlds: the page changes flavour as you scroll.",
+        "brief": "A better-for-you soda has to look like a treat, not a supplement. The site has to make each flavour feel different, show what is in the can, and make a monthly delivery feel like the easy choice.",
+        "idea": "Keep the can in the middle and change everything around it. As you scroll, the background, the fruit and the headline swap to the next flavour while the can turns, then the shop and a pour shot take over.",
+        "moments": [
+          {
+            "h": "Sip happy. Stay Weeby.",
+            "p": "The opening headline with the can rising into it and paper notes flying past."
+          },
+          {
+            "h": "Red Berry",
+            "p": "The first flavour fills the screen in deep red, with berries flying around the can."
+          },
+          {
+            "h": "Guava Kiwi",
+            "p": "Scroll on and everything turns pink, the fruit switching to guava and kiwi."
+          },
+          {
+            "h": "Fresh fizz delivered monthly",
+            "p": "A shop grid shows each can in its own photo with size and price."
+          }
+        ],
+        "mt": [
+          2.4,
+          4.5,
+          6.6,
+          10.8
+        ],
+        "type": "A heavy serif in capitals for headlines, a plain sans for details, and one colour per flavour: berry red, guava pink, lime green.",
+        "palette": [
+          "#BB1A36",
+          "#3C0108",
+          "#E2156B",
+          "#3FA535",
+          "#F6F3E5"
+        ],
+        "built": [
+          "Flavour switch driven by scroll",
+          "Flying fruit around the can",
+          "Flavour picker",
+          "Monthly delivery shop grid",
+          "Pour shot section",
+          "Reviews section"
+        ],
+        "next": "For a real launch: nutrition facts and ingredients, a subscription checkout, delivery areas and reviews from real customers."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "keel",
+      "n": "Keel",
+      "c": "Customer support software",
+      "sectors": [
+        "tech"
+      ],
+      "type": "concept",
+      "acc": "#4A5BFF",
+      "v": "assets/video/keel.mp4",
+      "img": "assets/img/keel.jpg",
+      "pos": "50% 50%",
+      "d": "A site for support software that puts email, chat and calls in one inbox. A glossy blue ring turns through the dark while each feature slides past in giant type.",
+      "f": [
+        "3D ring on scroll",
+        "Sliding feature words",
+        "Pricing and questions"
+      ],
+      "cs": {
+        "line": "Support software sold on calm: one inbox, one blue ring, and features that slide past in giant type.",
+        "brief": "Support tools all promise the same thing, so the site has to feel different and explain fast: what lands in the inbox, how tickets reach the right person, what it costs, and the questions buyers ask before switching.",
+        "idea": "Make calm look premium. Deep navy, one glossy blue ring that turns as you scroll, and each feature as a single word sliding across the screen with a short line and a photo of people at work.",
+        "moments": [
+          {
+            "h": "Calm, fast support from one inbox",
+            "p": "The hero: one sentence, a free-trial button and the blue ring turning in the dark."
+          },
+          {
+            "h": "Replies · Replies",
+            "p": "Features slide past one word at a time, Inbox, Routing, Replies and Reports, each with a line of copy and a photo."
+          },
+          {
+            "h": "Simple plans.",
+            "p": "Three plans side by side, with monthly prices and what each one includes."
+          },
+          {
+            "h": "Keel",
+            "p": "The page ends on the name, set as large as the screen allows."
+          }
+        ],
+        "mt": [
+          2.3,
+          6.2,
+          10.2,
+          14.1
+        ],
+        "type": "A light grotesque for headlines in white on deep navy, small mono labels for section numbers, one royal blue for the ring and highlights.",
+        "palette": [
+          "#000000",
+          "#0B1230",
+          "#2F45F5",
+          "#AFB2BF",
+          "#FFFFFF"
+        ],
+        "built": [
+          "3D ring that turns with the scroll",
+          "Sliding feature words with photos",
+          "Numbers panel",
+          "Three-plan pricing",
+          "Questions and answers",
+          "Full-width wordmark footer"
+        ],
+        "next": "For a real launch: real product screenshots, a working free-trial sign-up, customer logos once there are customers, and a help centre."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "two-300",
+      "n": "TWO/300",
+      "c": "Sports car showroom",
+      "sectors": [
+        "automotive"
+      ],
+      "type": "unofficial",
+      "acc": "#C8143C",
+      "v": "assets/video/two-300.mp4",
+      "img": "assets/img/two-300.jpg",
+      "pos": "50% 50%",
+      "d": "A showroom for two cars, the 911 Turbo S and the 918 Spyder. Switch between them at the bottom while the page turns the car, lines up the figures and shows where the air hits.",
+      "f": [
+        "Car that turns on scroll",
+        "Two-car switch",
+        "Airflow map"
+      ],
+      "cs": {
+        "line": "Two cars, one pale stage: a showroom you scroll through instead of walking around.",
+        "brief": "Car pages usually stack photos and spec tables. This unofficial concept asks what a model page can do when the car itself moves: turning as you scroll, showing its airflow and letting you swap to a second car at any moment.",
+        "idea": "Let the car do the talking: one silver car on a pale stage that turns as you scroll, thin wide type behind it, and a pill switch at the bottom to swap between the 911 Turbo S and the 918 Spyder.",
+        "note": "Unofficial concept. Not made for, or endorsed by, Porsche.",
+        "moments": [
+          {
+            "h": "Born at 330 km/h",
+            "p": "The 911 arrives in front of its own name, with its top speed set in big thin type."
+          },
+          {
+            "h": "By the numbers",
+            "p": "The car turns to face you while the key figures tick into place underneath."
+          },
+          {
+            "h": "Where the air hits",
+            "p": "Seen from above, the 918 Spyder shows a pressure map across its body, with notes on how the air moves."
+          },
+          {
+            "h": "Wheels in acid green",
+            "p": "The camera comes in close on the Spyder's wheels and acid-green brake callipers."
+          }
+        ],
+        "mt": [
+          2.1,
+          4.0,
+          7.6,
+          9.4
+        ],
+        "type": "A wide, thin technical sans for names and numbers, silver and white, with one hot red for the airflow and acid green for the Spyder.",
+        "palette": [
+          "#E4E4E3",
+          "#9E9E9F",
+          "#1A191A",
+          "#C8143C",
+          "#9BD60F"
+        ],
+        "built": [
+          "Car that turns with the scroll",
+          "Switch between two cars",
+          "Animated spec figures",
+          "Airflow pressure map",
+          "Close-up detail scenes"
+        ],
+        "next": "Made for a real maker, it would need licensed models and photos, a configurator, dealer search and test-drive booking."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "le-cercle",
+      "n": "Le Cercle",
+      "c": "Luxury real estate",
+      "sectors": [
+        "luxury"
+      ],
+      "type": "concept",
+      "acc": "#C9A27A",
+      "v": "assets/video/le-cercle.mp4",
+      "img": "assets/img/le-cercle.jpg",
+      "pos": "50% 50%",
+      "d": "A site for beachfront villas on the Costa del Sol. Full-screen film moves through a villa at golden hour, then the page settles into handpicked homes and a quiet enquiry form.",
+      "f": [
+        "Full-screen film hero",
+        "Villa listings",
+        "Enquiry over video"
+      ],
+      "cs": {
+        "line": "Villas on the Costa del Sol, sold on light before price.",
+        "brief": "People buying a villa abroad buy the feeling first. The site has to put them on the terrace at sunset before showing a single listing, then make asking for a viewing feel personal.",
+        "where": "Marbella, Costa del Sol",
+        "idea": "Let the homes play like a film. The hero moves from the terrace into the house and out to the infinity pool, the listings stay white and airy, and the enquiry form sits over video of the agency's reception.",
+        "moments": [
+          {
+            "h": "Live where the sun meets the sea",
+            "p": "The headline sits over film of a villa terrace at golden hour."
+          },
+          {
+            "h": "Inside",
+            "p": "The film carries on through the house, from the terrace into a long wooden kitchen."
+          },
+          {
+            "h": "Our Villas",
+            "p": "Handpicked homes in Marbella, each with a name and one line about what makes it special."
+          },
+          {
+            "h": "Get in touch",
+            "p": "The enquiry form floats over video of the reception, with a private-tour option beside it."
+          }
+        ],
+        "mt": [
+          2.4,
+          4.5,
+          10.8,
+          12.9
+        ],
+        "type": "A light modern sans, warm whites and sand, with the photography carrying the colour.",
+        "palette": [
+          "#F6F5F3",
+          "#DFD5C9",
+          "#9F7C5D",
+          "#61442B",
+          "#1F1107"
+        ],
+        "built": [
+          "Full-screen film hero",
+          "Villa cards with short stories",
+          "Enquiry form over video",
+          "Private tour option",
+          "Areas and services footer"
+        ],
+        "next": "For a real agency: live listings with prices, floor plans and galleries, a map of the areas, and enquiries sent straight to the right agent."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "aria-max",
+      "n": "Aria Max",
+      "c": "Headphones launch page",
+      "sectors": [
+        "tech"
+      ],
+      "type": "concept",
+      "acc": "#B9A9F2",
+      "v": "assets/video/aria-max.mp4",
+      "img": "assets/img/aria-max.jpg",
+      "pos": "50% 50%",
+      "d": "A launch page for over-ear headphones. The name gathers out of particles above the product, then every feature gets a full black screen of its own.",
+      "f": [
+        "Particle title",
+        "Colour change on scroll",
+        "Full-screen feature scenes"
+      ],
+      "cs": {
+        "line": "Over-ear headphones launched like a flagship: one idea per screen, on black.",
+        "brief": "Premium audio sells on feeling before specs. A launch page for headphones has to show the product from every side, explain noise cancelling and battery in plain words, and make picking a colour feel like the last easy step.",
+        "idea": "Treat it like a product film. The name gathers out of particles over the headphones, the product changes finish as you scroll, and each feature gets a black stage and one short paragraph. A full store bar sits on top, so the page feels part of a bigger brand.",
+        "moments": [
+          {
+            "h": "Aria Max",
+            "p": "The name forms out of particles above the headphones, with a single Buy button and the price line underneath."
+          },
+          {
+            "h": "In colour",
+            "p": "The headphones turn and change finish as you scroll, from space grey to silver and lilac."
+          },
+          {
+            "h": "The world, turned down.",
+            "p": "Active noise cancellation gets a ring of light and one plain paragraph about how the microphones work."
+          },
+          {
+            "h": "Pick your colour.",
+            "p": "Swipeable cards cover battery, comfort, fit and the case before the colour picker."
+          }
+        ],
+        "mt": [
+          0.9,
+          3.6,
+          8.5,
+          10.1
+        ],
+        "type": "A clean sans in white on black, very large for the name and quiet everywhere else; the only colour comes from the headphones and the blue Buy button.",
+        "palette": [
+          "#000000",
+          "#F5F5F7",
+          "#A89EA0",
+          "#C6B9E3",
+          "#2997FF"
+        ],
+        "built": [
+          "Particle title that forms on scroll",
+          "Product that changes finish as you scroll",
+          "Full-screen feature scenes",
+          "Swipeable spec cards",
+          "Store navigation bar",
+          "Delivery and returns strip"
+        ],
+        "next": "For a real launch: product photos or a 3D model you can turn, prices per colour, stock by store and a buy flow that remembers the colour you picked."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "joes-coffee",
+      "n": "Joe's Coffee",
+      "c": "Coffee shop",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#C69C6D",
+      "v": "assets/video/joes-coffee.mp4",
+      "img": "assets/img/joes-coffee.jpg",
+      "pos": "50% 50%",
+      "d": "A warm coffee shop site with hand-drawn type. Photos float in on soft rounded cards, the menu filters by hot drinks, cold drinks and pastries, and events and catering get their own space.",
+      "f": [
+        "Hand-drawn headings",
+        "Filterable menu",
+        "Events and catering"
+      ],
+      "cs": {
+        "line": "A neighbourhood coffee shop that feels like walking in: cream paper, dark roast and handwriting.",
+        "brief": "People check a café's site for three things: the feel of the place, the menu and how to get in touch. This one also has to sell private events and catering without turning a cosy shop into a corporate page.",
+        "idea": "Cream paper, dark roast brown and hand-drawn headings. Photos sit in soft rounded cards that drift and stack like a pinboard, and the menu is a grid you can filter in one tap.",
+        "moments": [
+          {
+            "h": "Joe's Coffee",
+            "p": "The name in hand-drawn letters over the shop front, with Order Now and View Menu."
+          },
+          {
+            "h": "What are you in the mood for?",
+            "p": "Photo cards fan out under the question before the menu opens up."
+          },
+          {
+            "h": "On the menu",
+            "p": "Drinks and pastries in a grid, each photographed in its own rounded card."
+          },
+          {
+            "h": "Private events and catering",
+            "p": "Two cards offer the shop for birthdays and meetings, and catering for events elsewhere."
+          }
+        ],
+        "mt": [
+          2.4,
+          6.6,
+          8.7,
+          10.8
+        ],
+        "type": "A hand-drawn marker face for headings, a plain sans for reading, cream and dark roast brown.",
+        "palette": [
+          "#F3EFE6",
+          "#DBCEC0",
+          "#93765A",
+          "#4B331F",
+          "#2A1A12"
+        ],
+        "built": [
+          "Reveal on arrival",
+          "Hand-drawn headings",
+          "Menu with category filters",
+          "Events and catering cards",
+          "WhatsApp, email and phone contact",
+          "Wordmark footer"
+        ],
+        "next": "For a real café: prices and opening hours, a map, pickup ordering and the shop's own photos."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "hamilton-44",
+      "n": "Lewis Hamilton",
+      "c": "Racing driver site",
+      "sectors": [
+        "automotive"
+      ],
+      "type": "unofficial",
+      "acc": "#E10600",
+      "v": "assets/video/hamilton-44.mp4",
+      "img": "assets/img/hamilton-44.jpg",
+      "pos": "50% 50%",
+      "d": "An unofficial concept for a racing driver's site in black and red: the helmet comes down over the portrait, a signature writes itself, and the car, the collabs and the socials follow.",
+      "f": [
+        "Portrait to helmet",
+        "Self-writing signature",
+        "Car and aero section"
+      ],
+      "cs": {
+        "line": "A driver's site that starts with the face and then puts the helmet on.",
+        "brief": "A driver's site has to hold racing, the car, partners, fashion, a store and socials, and still feel like one person. This unofficial concept asks how far motion can carry all of that in a single scroll.",
+        "idea": "Start with the face, then put the helmet on: the page opens on a portrait, the visor comes down, and from there it is black, red and fast, with a handwritten signature as the human touch.",
+        "note": "Unofficial concept. Not made for, or endorsed by, Lewis Hamilton, Scuderia Ferrari or any brand shown.",
+        "moments": [
+          {
+            "h": "Helmet on",
+            "p": "The opening portrait gets its helmet as you scroll."
+          },
+          {
+            "h": "Signed",
+            "p": "Words run across the screen in a band while a signature writes itself over a black-and-white portrait."
+          },
+          {
+            "h": "SF-26 Forty-Four",
+            "p": "The car gets its own screen, with the number 44 behind it."
+          },
+          {
+            "h": "Collabs",
+            "p": "Partner brands line up under a red handwritten heading, then the socials."
+          }
+        ],
+        "mt": [
+          2.4,
+          4.6,
+          6.7,
+          13.1
+        ],
+        "type": "A wide sans in capitals, a high-contrast serif for quotes and a red handwritten script, on black and off-white.",
+        "palette": [
+          "#030303",
+          "#EDEAE3",
+          "#E10600",
+          "#532A29",
+          "#FFFFFF"
+        ],
+        "built": [
+          "Portrait to helmet transition",
+          "Self-writing signature",
+          "Scrolling name bands",
+          "Car and aero section",
+          "Photo gallery",
+          "Collabs and socials",
+          "Store link in the header"
+        ],
+        "next": "A real version would need the driver's and the team's approval, licensed photos, a live race calendar and the store connected to the official shop."
+      },
+      "ar": "1152 / 720"
+    },
+    {
+      "slug": "flowbase",
+      "n": "Flowbase",
+      "c": "Developer platform",
+      "sectors": [
+        "tech"
+      ],
+      "type": "concept",
+      "acc": "#B491DF",
+      "v": "assets/video/flowbase.mp4",
+      "img": "assets/img/flowbase.jpg",
+      "pos": "50% 50%",
+      "d": "A landing page for a developer platform in violet and black: light beams behind the hero, feature cards with small widgets, and three clear price tiers.",
+      "f": [
+        "Light-beam hero",
+        "Widget feature cards",
+        "Three-tier pricing"
+      ],
+      "cs": {
+        "line": "A developer platform pitched in violet light: what it does, why it is fast, what it costs.",
+        "brief": "Developer tools are bought by people who distrust marketing. The page has to be clear first and pretty second: the promise in one line, the features shown rather than claimed, and pricing with no hunting.",
+        "idea": "Keep it dark and quiet, then let violet light do the work: beams behind the hero, cards that carry small widgets instead of icons, and a lilac footer to close.",
+        "moments": [
+          {
+            "h": "Build beautiful products",
+            "p": "The hero sits under violet light beams, with a strip of tool logos scrolling underneath."
+          },
+          {
+            "h": "Everything you need to scale",
+            "p": "Feature cards arrive with small widgets: a bar chart, uptime and latency figures, a security orb."
+          },
+          {
+            "h": "Simple, transparent pricing",
+            "p": "Three plans with a free-trial note above them."
+          },
+          {
+            "h": "The close",
+            "p": "A last call to start a trial, then a lilac footer with the full link map."
+          }
+        ],
+        "mt": [
+          2.3,
+          4.3,
+          10.2,
+          14.1
+        ],
+        "type": "A neat sans in white on near-black, violet for buttons and light, lilac for the footer.",
+        "palette": [
+          "#05010F",
+          "#1B0B2E",
+          "#2D1F44",
+          "#B491DF",
+          "#C9A7FF"
+        ],
+        "built": [
+          "Light-beam hero",
+          "Scrolling logo strip",
+          "Feature cards with widgets",
+          "Built-for-developers section",
+          "Three-tier pricing",
+          "Closing call to action and link footer"
+        ],
+        "next": "For a real launch: real product screens, documentation, sign-up and login, and customer stories used with permission."
       },
       "ar": "1152 / 720"
     },
@@ -675,6 +1608,12 @@
           "#181D25",
           "#4261E4",
           "#76787B"
+        ],
+        "mt": [
+          1.2,
+          4.0,
+          7.5,
+          11.5
         ]
       },
       "ar": "1152 / 720"
@@ -858,6 +1797,12 @@
           "#91381B",
           "#DFBE4C",
           "#5E652F"
+        ],
+        "mt": [
+          1.9,
+          9.7,
+          null,
+          null
         ]
       },
       "ar": "1152 / 720"
@@ -918,6 +1863,12 @@
           "#312462",
           "#592410",
           "#C2E133"
+        ],
+        "mt": [
+          2.2,
+          15.7,
+          null,
+          29.2
         ]
       },
       "ar": "1152 / 720"
@@ -979,6 +1930,12 @@
           "#544235",
           "#A5998B",
           "#7D6F62"
+        ],
+        "mt": [
+          0.3,
+          null,
+          null,
+          null
         ]
       },
       "ar": "720 / 496"
@@ -1041,6 +1998,12 @@
           "#F3C116",
           "#DE233C",
           "#AE0C1B"
+        ],
+        "mt": [
+          1.5,
+          10.5,
+          16.5,
+          null
         ]
       },
       "ar": "1152 / 720"
@@ -1102,6 +2065,12 @@
           "#191B26",
           "#414659",
           "#8E8BB2"
+        ],
+        "mt": [
+          2.6,
+          7.9,
+          18.4,
+          null
         ]
       },
       "ar": "1152 / 720"
@@ -1160,6 +2129,12 @@
           "#693415",
           "#2C4238",
           "#DCCFBD"
+        ],
+        "mt": [
+          1.5,
+          3.5,
+          5.5,
+          7.5
         ]
       },
       "ar": "720 / 496"
@@ -1221,6 +2196,12 @@
           "#57483D",
           "#BB3C28",
           "#C3A73B"
+        ],
+        "mt": [
+          0.1,
+          null,
+          null,
+          null
         ]
       },
       "ar": "720 / 496"
@@ -1281,6 +2262,12 @@
           "#1B2A1E",
           "#7D8352",
           "#555D30"
+        ],
+        "mt": [
+          1.0,
+          null,
+          null,
+          null
         ]
       },
       "ar": "1152 / 720"
@@ -1342,6 +2329,12 @@
           "#4E38C4",
           "#693619",
           "#352393"
+        ],
+        "mt": [
+          0.5,
+          2.5,
+          null,
+          7.5
         ]
       },
       "ar": "720 / 496"
@@ -1403,6 +2396,12 @@
           "#F18A2F",
           "#1C47B8",
           "#092C90"
+        ],
+        "mt": [
+          null,
+          2.6,
+          null,
+          7.5
         ]
       },
       "ar": "720 / 496"
@@ -1463,6 +2462,12 @@
           "#48612C",
           "#E8B4BB",
           "#423586"
+        ],
+        "mt": [
+          2.2,
+          11.0,
+          null,
+          null
         ]
       },
       "ar": "1152 / 720"
@@ -1523,6 +2528,12 @@
           "#58533E",
           "#D0BB9B",
           "#D9D5CC"
+        ],
+        "mt": [
+          30.7,
+          13.9,
+          null,
+          null
         ]
       },
       "ar": "1120 / 770"
@@ -1578,6 +2589,11 @@
           "#36A771",
           "#CEC7B3",
           "#764640"
+        ],
+        "mt": [
+          0.3,
+          null,
+          2.5
         ]
       },
       "ar": "1080 / 678"

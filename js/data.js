@@ -7,7 +7,7 @@ window.PORTFOLIO = {
    "short": "Restaurants",
    "acc": "#FF5A3C",
    "tagline": "Menus that make people hungry",
-   "count": 4
+   "count": 6
   },
   {
    "slug": "healthcare",
@@ -31,7 +31,7 @@ window.PORTFOLIO = {
    "short": "Food brands",
    "acc": "#FFB547",
    "tagline": "Product sites you can almost taste",
-   "count": 3
+   "count": 4
   },
   {
    "slug": "architecture",
@@ -48,6 +48,30 @@ window.PORTFOLIO = {
    "acc": "#B28CFF",
    "tagline": "Learning that feels like play",
    "count": 1
+  },
+  {
+   "slug": "tech",
+   "name": "Tech & SaaS",
+   "short": "Tech & SaaS",
+   "acc": "#5B8CFF",
+   "tagline": "Products explained in one scroll",
+   "count": 3
+  },
+  {
+   "slug": "automotive",
+   "name": "Automotive & Motorsport",
+   "short": "Automotive",
+   "acc": "#FF3D5E",
+   "tagline": "Machines that move on screen",
+   "count": 2
+  },
+  {
+   "slug": "luxury",
+   "name": "Luxury & Real Estate",
+   "short": "Luxury",
+   "acc": "#E3C896",
+   "tagline": "Calm, slow and worth the price",
+   "count": 2
   }
  ],
  "projects": [
@@ -71,7 +95,218 @@ window.PORTFOLIO = {
     "Scroll-driven bottle scene",
     "Wordmark that fills up"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": ""
+  },
+  {
+   "slug": "vauclair",
+   "n": "Vauclair",
+   "c": "Swiss watch maison",
+   "sectors": [
+    "luxury"
+   ],
+   "type": "concept",
+   "acc": "#CFCFCF",
+   "v": "assets/video/vauclair.mp4",
+   "img": "assets/img/vauclair.jpg",
+   "pos": "50% 50%",
+   "d": "A watch maison site in brushed steel tones. One watch stays at the centre and turns, opens and settles as you scroll past the calibre, the valley, the movement and the prices.",
+   "f": [
+    "Watch that turns on scroll",
+    "Exploded movement",
+    "Book a fitting"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/vauclair/explore/"
+  },
+  {
+   "slug": "stack-shack",
+   "n": "Stack Shack",
+   "c": "Smash burger joint",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#E3051B",
+   "v": "assets/video/stack-shack.mp4",
+   "img": "assets/img/stack-shack.jpg",
+   "pos": "50% 50%",
+   "d": "A burger joint site with the volume up: red and cream, tall condensed type, food photos stuck on like stickers, and a loader that smashes the patties first.",
+   "f": [
+    "Patty-smash loader",
+    "Sticker food photos",
+    "Order Now everywhere"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/stack-shack/explore/"
+  },
+  {
+   "slug": "weeby",
+   "n": "Weeby",
+   "c": "Prebiotic soda",
+   "sectors": [
+    "food-brands"
+   ],
+   "type": "concept",
+   "acc": "#E2156B",
+   "v": "assets/video/weeby.mp4",
+   "img": "assets/img/weeby.jpg",
+   "pos": "50% 50%",
+   "d": "A prebiotic soda that changes flavour as you scroll: the can stays put while the colour, the fruit and the name switch around it, from Red Berry to Guava Kiwi to Lemon Lime.",
+   "f": [
+    "Flavour switch on scroll",
+    "Flying fruit",
+    "Monthly delivery shop"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/weeby/explore/"
+  },
+  {
+   "slug": "keel",
+   "n": "Keel",
+   "c": "Customer support software",
+   "sectors": [
+    "tech"
+   ],
+   "type": "concept",
+   "acc": "#4A5BFF",
+   "v": "assets/video/keel.mp4",
+   "img": "assets/img/keel.jpg",
+   "pos": "50% 50%",
+   "d": "A site for support software that puts email, chat and calls in one inbox. A glossy blue ring turns through the dark while each feature slides past in giant type.",
+   "f": [
+    "3D ring on scroll",
+    "Sliding feature words",
+    "Pricing and questions"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/keel/explore/"
+  },
+  {
+   "slug": "two-300",
+   "n": "TWO/300",
+   "c": "Sports car showroom",
+   "sectors": [
+    "automotive"
+   ],
+   "type": "unofficial",
+   "acc": "#C8143C",
+   "v": "assets/video/two-300.mp4",
+   "img": "assets/img/two-300.jpg",
+   "pos": "50% 50%",
+   "d": "A showroom for two cars, the 911 Turbo S and the 918 Spyder. Switch between them at the bottom while the page turns the car, lines up the figures and shows where the air hits.",
+   "f": [
+    "Car that turns on scroll",
+    "Two-car switch",
+    "Airflow map"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/two-300/explore/"
+  },
+  {
+   "slug": "le-cercle",
+   "n": "Le Cercle",
+   "c": "Luxury real estate",
+   "sectors": [
+    "luxury"
+   ],
+   "type": "concept",
+   "acc": "#C9A27A",
+   "v": "assets/video/le-cercle.mp4",
+   "img": "assets/img/le-cercle.jpg",
+   "pos": "50% 50%",
+   "d": "A site for beachfront villas on the Costa del Sol. Full-screen film moves through a villa at golden hour, then the page settles into handpicked homes and a quiet enquiry form.",
+   "f": [
+    "Full-screen film hero",
+    "Villa listings",
+    "Enquiry over video"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/le-cercle/explore/"
+  },
+  {
+   "slug": "aria-max",
+   "n": "Aria Max",
+   "c": "Headphones launch page",
+   "sectors": [
+    "tech"
+   ],
+   "type": "concept",
+   "acc": "#B9A9F2",
+   "v": "assets/video/aria-max.mp4",
+   "img": "assets/img/aria-max.jpg",
+   "pos": "50% 50%",
+   "d": "A launch page for over-ear headphones. The name gathers out of particles above the product, then every feature gets a full black screen of its own.",
+   "f": [
+    "Particle title",
+    "Colour change on scroll",
+    "Full-screen feature scenes"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/aria-max/explore/"
+  },
+  {
+   "slug": "joes-coffee",
+   "n": "Joe's Coffee",
+   "c": "Coffee shop",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#C69C6D",
+   "v": "assets/video/joes-coffee.mp4",
+   "img": "assets/img/joes-coffee.jpg",
+   "pos": "50% 50%",
+   "d": "A warm coffee shop site with hand-drawn type. Photos float in on soft rounded cards, the menu filters by hot drinks, cold drinks and pastries, and events and catering get their own space.",
+   "f": [
+    "Hand-drawn headings",
+    "Filterable menu",
+    "Events and catering"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/joes-coffee/explore/"
+  },
+  {
+   "slug": "hamilton-44",
+   "n": "Lewis Hamilton",
+   "c": "Racing driver site",
+   "sectors": [
+    "automotive"
+   ],
+   "type": "unofficial",
+   "acc": "#E10600",
+   "v": "assets/video/hamilton-44.mp4",
+   "img": "assets/img/hamilton-44.jpg",
+   "pos": "50% 50%",
+   "d": "An unofficial concept for a racing driver's site in black and red: the helmet comes down over the portrait, a signature writes itself, and the car, the collabs and the socials follow.",
+   "f": [
+    "Portrait to helmet",
+    "Self-writing signature",
+    "Car and aero section"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/hamilton-44/explore/"
+  },
+  {
+   "slug": "flowbase",
+   "n": "Flowbase",
+   "c": "Developer platform",
+   "sectors": [
+    "tech"
+   ],
+   "type": "concept",
+   "acc": "#B491DF",
+   "v": "assets/video/flowbase.mp4",
+   "img": "assets/img/flowbase.jpg",
+   "pos": "50% 50%",
+   "d": "A landing page for a developer platform in violet and black: light beams behind the hero, feature cards with small widgets, and three clear price tiers.",
+   "f": [
+    "Light-beam hero",
+    "Widget feature cards",
+    "Three-tier pricing"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/flowbase/explore/"
   },
   {
    "slug": "dentex",
@@ -93,7 +328,8 @@ window.PORTFOLIO = {
     "Live cutaway",
     "Shade matching"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": ""
   },
   {
    "slug": "mr-wala",
@@ -114,7 +350,8 @@ window.PORTFOLIO = {
     "Heat-level picker",
     "Full menus"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/mr-wala/explore/"
   },
   {
    "slug": "volta",
@@ -134,7 +371,8 @@ window.PORTFOLIO = {
     "6 dishes, 6 colours",
     "Table booking"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/volta/explore/"
   },
   {
    "slug": "strata",
@@ -154,7 +392,8 @@ window.PORTFOLIO = {
     "Pick-your-pair configurator",
     "Build-story scroll"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/strata/explore/"
   },
   {
    "slug": "hale",
@@ -175,7 +414,8 @@ window.PORTFOLIO = {
     "Try-it-on scroll",
     "Repairs and returns up front"
    ],
-   "ar": "720 / 496"
+   "ar": "720 / 496",
+   "x": "work/hale/explore/"
   },
   {
    "slug": "wok-wave",
@@ -196,7 +436,8 @@ window.PORTFOLIO = {
     "Late-night hours",
     "Table booking"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/wok-wave/explore/"
   },
   {
    "slug": "bm-shell",
@@ -217,7 +458,8 @@ window.PORTFOLIO = {
     "Scroll drop test",
     "Make-it-yours builder"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/bm-shell/explore/"
   },
   {
    "slug": "tumble",
@@ -237,7 +479,8 @@ window.PORTFOLIO = {
     "Brew numbers",
     "Subscriptions"
    ],
-   "ar": "720 / 496"
+   "ar": "720 / 496",
+   "x": "work/tumble/explore/"
   },
   {
    "slug": "kerb",
@@ -257,7 +500,8 @@ window.PORTFOLIO = {
     "Shop the wall",
     "Friday drop sign-up"
    ],
-   "ar": "720 / 496"
+   "ar": "720 / 496",
+   "x": "work/kerb/explore/"
   },
   {
    "slug": "verdant",
@@ -277,7 +521,8 @@ window.PORTFOLIO = {
     "Six-places project index",
     "Field-notes journal"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/verdant/explore/"
   },
   {
    "slug": "crosta",
@@ -297,7 +542,8 @@ window.PORTFOLIO = {
     "Whole pie or one slice",
     "Order by the box"
    ],
-   "ar": "720 / 496"
+   "ar": "720 / 496",
+   "x": "work/crosta/explore/"
   },
   {
    "slug": "colour-drop",
@@ -318,7 +564,8 @@ window.PORTFOLIO = {
     "Side-by-side compare",
     "Turn-it-around view"
    ],
-   "ar": "720 / 496"
+   "ar": "720 / 496",
+   "x": "work/colour-drop/explore/"
   },
   {
    "slug": "froth",
@@ -338,7 +585,8 @@ window.PORTFOLIO = {
     "Colour per drink",
     "Menu filters"
    ],
-   "ar": "1152 / 720"
+   "ar": "1152 / 720",
+   "x": "work/froth/explore/"
   },
   {
    "slug": "vitrine",
@@ -359,7 +607,8 @@ window.PORTFOLIO = {
     "5 zones",
     "Quick-view product card"
    ],
-   "ar": "1120 / 770"
+   "ar": "1120 / 770",
+   "x": "work/vitrine/explore/"
   },
   {
    "slug": "little-big-habits",
@@ -379,7 +628,8 @@ window.PORTFOLIO = {
     "One habit per spread",
     "Colour per habit"
    ],
-   "ar": "1080 / 678"
+   "ar": "1080 / 678",
+   "x": "work/little-big-habits/explore/"
   }
  ]
 };

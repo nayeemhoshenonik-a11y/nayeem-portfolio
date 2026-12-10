@@ -2,14 +2,16 @@
 """Builds the sector system from data/portfolio.json.
 
 Writes: js/data.js, sectors/index.html, sectors/<slug>/index.html, work/<slug>/index.html
-(one case study per project), sitemap.xml, robots.txt, and the sector hub + project counts
-inside index.html.
+(one case study per project), work/<slug>/explore/index.html (a walkthrough you scroll through,
+for recorded projects without a live demo), sitemap.xml, robots.txt, and the sector hub,
+project and sector counts inside index.html.
 
 Run from the repository root:  python3 tools/build.py
 """
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 from urllib.parse import quote
 
@@ -36,8 +38,57 @@ def wa_link(text):
     return f"https://wa.me/{SITE['whatsapp']}?text={quote(text)}"
 
 
+def wa_intro(intro, sec):
+    """'Hi Nayeem, I saw X. I run a ...', greeting once."""
+    rest = re.sub(r"^Hi Nayeem,\s*", "", sec["wa"])
+    return f"Hi Nayeem, {intro} {rest[:1].upper()}{rest[1:]}"
+
+
 def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+# "concept": my own brand, fictional. "unofficial": my take on a real brand or person, not commissioned.
+# Anything else is client work.
+KIND = {"concept": "Concept", "unofficial": "Unofficial concept"}
+STATUS = {"concept": "Self-initiated concept", "unofficial": "Unofficial concept", "": "Client project"}
+
+
+def kind(p):
+    return p.get("type") if p.get("type") in KIND else ""
+
+
+def explore_path(p):
+    """Recorded projects without a live demo get a walkthrough page you scroll through."""
+    return f"work/{p['slug']}/explore/" if p.get("v") and not p.get("live") else ""
+
+
+def go_button(p, root, cls, live_label):
+    """The second way in, next to the case study: the live demo, or the recorded walkthrough."""
+    if p.get("live"):
+        return f'<a class="{cls}" href="{root}{e(p["live"])}" target="_blank" rel="noopener">{live_label} ↗</a>'
+    if explore_path(p):
+        return f'<a class="{cls}" href="{root}{explore_path(p)}">Explore the site ↗</a>'
+    return ""
+
+
+def chapters(p):
+    """Points in the recording where each key moment appears (cs.mt holds seconds, null if the still isn't from it)."""
+    cs = p["cs"]
+    out = [{"t": t, "h": cs["moments"][j]["h"]} for j, t in enumerate(cs.get("mt") or [])
+           if t is not None and j < len(cs["moments"])]
+    return sorted(out, key=lambda c: c["t"])
+
+
+def recording_note(p):
+    k, cs = kind(p), p["cs"]
+    if k == "concept":
+        return (f"Screen recording of the working site. {e(p['n'])} is a self-initiated concept: the brand, products and "
+                "prices are fictional; the design, motion and build are mine.")
+    if k == "unofficial":
+        note = cs.get("note") or "Unofficial concept. Not made for, or endorsed by, the brand shown."
+        return f"Screen recording of the working site. {e(note)} The design, motion and build are mine."
+    return "Screen recording of the working site."
 
 
 def jpeg_size(rel):
@@ -199,9 +250,8 @@ def sector_page(s, idx):
                     for i, n in enumerate(s["needs"]))
     rows = []
     for i, p in enumerate(ps):
-        badge = '<span class="badge">Concept</span>' if p.get("type") == "concept" else ""
-        live = (f'<a class="btn light sm" href="{root}{e(p["live"])}" target="_blank" rel="noopener">Open live site ↗</a>'
-                if p.get("live") else "")
+        badge = f'<span class="badge">{KIND[kind(p)]}</span>' if kind(p) else ""
+        live = go_button(p, root, "btn light sm", "Open live site")
         chips = "".join(f'<span class="chip">{e(f)}</span>' for f in p["f"])
         watch = "Watch it move" if p.get("v") else "View it big"
         rows.append(f"""<article class="proj reveal" id="{p['slug']}" style="--pa:{p['acc']}">
@@ -213,17 +263,24 @@ def sector_page(s, idx):
 <p>{e(p['d'])}</p><div class="chips">{chips}</div>
 <div class="pact"><a class="btn light sm" href="{root}work/{p['slug']}/">Case study {ARROW}</a><button type="button" class="btn sm" data-open="{p['slug']}">{watch} ↗</button>{live}</div></div>
 </article>""")
-    concept_note = ""
-    if any(p.get("type") == "concept" for p in ps):
-        concept_note = '<p class="forl" style="margin-top:36px">Projects marked <b>Concept</b> are self-initiated: the brand is fictional, the design, motion and build are mine. Each one has a case study with the brief, the idea and stills from the recording.</p>'
+    notes = []
+    if any(kind(p) == "concept" for p in ps):
+        notes.append("Projects marked <b>Concept</b> are self-initiated: the brand is fictional, the design, motion and build are mine.")
+    if any(kind(p) == "unofficial" for p in ps):
+        notes.append("<b>Unofficial concept</b> means my own take on a real brand or person, not commissioned or endorsed by them.")
+    if notes:
+        notes.append("Each one has a case study with the brief, the idea and stills from the recording.")
+    if any(explore_path(p) for p in ps):
+        notes.append("No live link? <b>Explore the site</b> lets you scroll through the recording at your own pace, like the real page.")
+    concept_note = f'<p class="forl" style="margin-top:36px">{" ".join(notes)}</p>' if notes else ""
     incs = "".join(f"<li><i>{CHECK}</i><span>{e(t)}</span></li>" for t in s["includes"])
     addons = "".join(f'<span class="chip">+ {e(a)}</span>' for a in s["addons"])
     steps = "".join(f"""<div class="step"><span class="n">{i+1:02d}</span><h3>{e(st['t'])}</h3><p>{e(st['d'])}</p></div>"""
                     for i, st in enumerate(s["steps"]))
     faq = "".join(f"<details><summary>{e(q['q'])}</summary><p>{e(q['a'])}</p></details>" for q in s["faq"])
     others = "".join(sector_card(o, root, j + 1) for j, o in enumerate(SECTORS) if o["slug"] != s["slug"])
-    sdata = json.dumps([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "type", "live")} for p in ps],
-                       ensure_ascii=False).replace("</", "<\\/")
+    sdata = json.dumps([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "type", "live")}
+                        | {"x": explore_path(p)} for p in ps], ensure_ascii=False).replace("</", "<\\/")
     count = plural(len(ps), "project")
     return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra)}
 <body class="sp" data-root="{root}" style="--s:{s['acc']}">
@@ -313,16 +370,17 @@ def work_page(p, idx):
     sec = next(s for s in SECTORS if s["slug"] == p["sectors"][0])
     n_all = len(PROJECTS)
     prev_p, next_p = PROJECTS[(idx - 1) % n_all], PROJECTS[(idx + 1) % n_all]
-    concept = p.get("type") == "concept"
+    kd = kind(p)
     title = f"{p['n']}: {p['c']} website case study · {SITE['name']}"
-    desc = cs["line"] + (" A self-initiated concept, designed and built by Nayeem Hoshen." if concept else "")
+    desc = cs["line"] + {"concept": " A self-initiated concept, designed and built by Nayeem Hoshen.",
+                         "unofficial": " An unofficial concept, designed and built by Nayeem Hoshen.", "": ""}[kd]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": sec["name"], "item": BASE + f"sectors/{sec['slug']}/"},
         {"@type": "ListItem", "position": 3, "name": p["n"], "item": BASE + path}]}
     work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["n"], "headline": cs["line"],
             "description": p["d"], "url": BASE + path, "image": BASE + p["img"], "genre": sec["name"],
-            "creativeWorkStatus": "Concept" if concept else "Published", "inLanguage": "en",
+            "creativeWorkStatus": "Concept" if kd else "Published", "inLanguage": "en",
             "creator": {"@type": "Person", "name": SITE["person"], "url": BASE},
             "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": BASE}}
     if p.get("v"):
@@ -336,12 +394,11 @@ def work_page(p, idx):
     meta.append(("Role", "Concept, design and build"))
     if p.get("platform"):
         meta.append(("Platform", e(p["platform"])))
-    meta.append(("Status", "Self-initiated concept" if concept else "Client project"))
-    meta_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
-    live = (f'<a class="btn light" href="{root}{e(p["live"])}" target="_blank" rel="noopener">Open the live demo ↗</a>'
-            if p.get("live") else "")
-    note = (f"Screen recording of the working site. {e(p['n'])} is a self-initiated concept: the brand, products and prices are "
-            "fictional; the design, motion and build are mine." if concept else "Screen recording of the working site.")
+    meta.append(("Status", STATUS[kd]))
+    meta_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in meta)
+    live = go_button(p, root, "btn light", "Open the live demo")
+    xp = explore_path(p)
+    note = recording_note(p) + (f' <a href="{root}{xp}">Scroll through it yourself ↗</a>' if xp else "")
 
     num = iter(range(1, 20))
     sections = []
@@ -353,12 +410,12 @@ def work_page(p, idx):
 </section>""")
 
     sdata = [{"slug": p["slug"], "n": p["n"], "c": p["c"], "acc": p["acc"], "v": p.get("v", ""), "img": p["img"],
-              "pos": p["pos"], "d": p["d"], "type": p.get("type", ""), "live": p.get("live", "")}]
+              "pos": p["pos"], "d": p["d"], "type": p.get("type", ""), "live": p.get("live", ""), "x": xp}]
     if cs.get("kitchens"):
         cards = []
         for j, k in enumerate(cs["kitchens"]):
             sdata.append({"slug": k["slug"], "n": k["n"], "c": k["c"], "acc": k["palette"][1], "v": k["v"], "img": k["img"],
-                          "pos": "50% 50%", "d": k["p"], "type": p.get("type", ""), "live": ""})
+                          "pos": "50% 50%", "d": k["p"], "type": p.get("type", ""), "live": "", "x": ""})
             dots = "".join(f'<i style="background:{c}" title="{c}"></i>' for c in k["palette"])
             cards.append(f"""<article class="kit reveal" data-d="{j*90}" style="--pa:{k['palette'][1]}">
 <div class="pm"><div class="bar"><i></i><i></i><i></i><span>{e(k['n'].lower())}</span></div>
@@ -407,7 +464,7 @@ def work_page(p, idx):
 </div>
 </section>""")
 
-    wa = f"Hi Nayeem, I saw the {p['n']} case study. " + sec["wa"]
+    wa = wa_intro(f"I saw the {p['n']} case study.", sec)
     sections.append(f"""<section class="sec" id="live">
 <div class="wrap duo">
 <div class="reveal"><p class="eyebrow">{next(num):02d} / Taking it live</p><h2>What a real launch needs.</h2></div>
@@ -462,6 +519,81 @@ def work_page(p, idx):
 """
 
 
+# ---------------------------------------------------------------- recorded walkthroughs
+BACK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>')
+MOUSE = ('<svg class="t-mouse" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
+         '<rect x="1" y="1" width="14" height="20" rx="7"/><circle class="dot" cx="8" cy="6.5" r="1.7" fill="currentColor" stroke="none"/></svg>')
+FINGER = ('<svg class="t-touch" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">'
+          '<path d="M8 19V5M4.5 8.5 8 5l3.5 3.5" opacity=".45"/><circle class="tip" cx="8" cy="16" r="3" fill="currentColor" stroke="none"/></svg>')
+PLAYPAUSE = ('<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/>'
+             '<rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>'
+             '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.3-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z"/></svg>')
+
+
+def clock(t):
+    t = int(t)
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def explore_page(p):
+    """The recording in a browser window that follows your scroll, for projects that can't be shown live."""
+    root = "../../../"
+    sec = next(s for s in SECTORS if s["slug"] == p["sectors"][0])
+    w, h = (float(x) for x in p["ar"].split("/"))
+    chs = chapters(p)
+    chs = chs if len(chs) > 1 else []
+    title = f"{p['n']}: scroll through the site · {SITE['name']}"
+    desc = f"A recorded walkthrough of the {p['n']} website. Scroll, swipe or drag to move through it at your own pace."
+    wa = e(wa_link(wa_intro(f"I explored the {p['n']} walkthrough.", sec)))
+    chips = "".join(f'<button type="button" class="xc" title="{e(c['h'])}"><span>{i+1:02d}</span><b>{e(c["h"])}</b><em>{clock(c["t"])}</em></button>'
+                    for i, c in enumerate(chs))
+    xdata = json.dumps({"chapters": chs}, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{e(BASE + 'work/' + p['slug'] + '/')}">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="{root}assets/img/favicon.png">
+{FONTS}
+<link rel="stylesheet" href="{root}css/explore.css">
+</head>
+<body class="paused" style="--pa:{p['acc']};--arn:{w / h:.4f}">
+<header class="xbar">
+<a class="xback" href="../">{BACK}<span>Case study</span></a>
+<h1 class="xid"><b>{e(p['n'])}</b><span>Recorded walkthrough<i> · {e(p['c'])}</i></span></h1>
+<a class="xgo" href="{wa}">Build one like this ↗</a>
+</header>
+<main class="xmain">
+<div class="xwin" id="win">
+<div class="xchrome" aria-hidden="true"><i></i><i></i><i></i><span>{e(p['n'].lower())}</span></div>
+<div class="xview" style="aspect-ratio:{p['ar']}">
+<video id="v" src="{root}{e(p['v'])}" poster="{root}{e(p['img'])}" muted playsinline loop preload="auto" disablepictureinpicture aria-label="Screen recording of the {e(p['n'])} website"></video>
+<div class="xsb" id="sb" aria-hidden="true"><i></i></div>
+<p class="xhint" id="hint" aria-hidden="true">{MOUSE}{FINGER}<span class="t-mouse">Scroll to explore</span><span class="t-touch">Swipe up to explore</span></p>
+</div>
+</div>
+<div class="xctl">
+<button type="button" class="xplay" id="play" aria-label="Play">{PLAYPAUSE}</button>
+<div class="xtl" id="tl" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="xfill"></span></div>
+<span class="xtime" id="time">0:00 / 0:00</span>
+</div>
+{f'<div class="xchs" role="group" aria-label="Jump to a moment">{chips}</div>' if chips else ''}
+<p class="xfine">{recording_note(p)}</p>
+<div class="xacts"><a class="xbtn pri" href="{wa}">Build one like this ↗</a><a class="xbtn" href="../">Read the case study</a></div>
+</main>
+<script type="application/json" id="xdata">{xdata}</script>
+<script src="{root}js/explore.js"></script>
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- sectors index
 def sectors_index():
     root = "../"
@@ -474,8 +606,8 @@ def sectors_index():
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": BASE + f"sectors/{s['slug']}/"}
                                for i, s in enumerate(SECTORS)]}
     title = "Web Design by Industry | Nayeem Hoshen"
-    desc = ("Websites for restaurants, clinics, fashion stores, food and drink brands, architects and schools. "
-            "Pick your industry to see the work and what's included.")
+    desc = ("Websites for restaurants, clinics, fashion stores, food and drink brands, architects, schools, "
+            "software products, car brands and luxury houses. Pick your industry to see the work.")
     return f"""{head(title, desc, 'sectors/', 'assets/img/strata.jpg', root, jsonld(crumbs) + jsonld(lst))}
 <body class="sp" data-root="{root}" style="--s:#3B5BFF">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
@@ -525,6 +657,7 @@ def inject_home():
     s, n = re.subn(r"<!-- SECTORS:START.*?<!-- SECTORS:END -->", home_hub(), s, flags=re.S)
     assert n == 1, "sector markers missing in index.html"
     s = re.sub(r"(<span data-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(PROJECTS)}{m.group(2)}", s)
+    s = re.sub(r"(<span data-sector-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(SECTORS)}{m.group(2)}", s)
     p.write_text(s, encoding="utf-8")
 
 
@@ -534,7 +667,8 @@ def main():
     for p in PROJECTS:
         for k in p["sectors"]:
             assert k in slugs, f"{p['n']}: unknown sector {k}"
-    lite = [{k: v for k, v in p.items() if k != "cs"} for p in PROJECTS]  # the home page doesn't need case-study text
+    # the home page doesn't need case-study text; x is the walkthrough page, if the project has one
+    lite = [{k: v for k, v in p.items() if k != "cs"} | {"x": explore_path(p)} for p in PROJECTS]
     data = {"sectors": [{k: s[k] for k in ("slug", "name", "short", "acc", "tagline")} | {"count": len(in_sector(s["slug"]))}
                         for s in SECTORS], "projects": lite}
     (ROOT / "js/data.js").write_text("/* Generated by tools/build.py from data/portfolio.json */\nwindow.PORTFOLIO = "
@@ -549,12 +683,16 @@ def main():
         d = ROOT / "work" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(work_page(p, i), encoding="utf-8")
+        x = d / "explore"
+        if explore_path(p):
+            x.mkdir(exist_ok=True)
+            (x / "index.html").write_text(explore_page(p), encoding="utf-8")
+        elif x.exists():  # it has a live demo now
+            shutil.rmtree(x)
     keep = {p["slug"] for p in PROJECTS}
     for d in (ROOT / "work").iterdir():  # drop pages of projects that were removed from the data
         if d.is_dir() and d.name not in keep:
-            for f in d.iterdir():
-                f.unlink()
-            d.rmdir()
+            shutil.rmtree(d)
     inject_home()
     urls = [BASE, BASE + "sectors/"] + [BASE + f"sectors/{s['slug']}/" for s in SECTORS] + \
            [BASE + f"work/{p['slug']}/" for p in PROJECTS] + \
@@ -564,7 +702,8 @@ def main():
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
-    print(f"built {len(SECTORS)} sector pages, {len(PROJECTS)} case studies, {len(urls)} sitemap urls")
+    walks = sum(1 for p in PROJECTS if explore_path(p))
+    print(f"built {len(SECTORS)} sector pages, {len(PROJECTS)} case studies, {walks} walkthroughs, {len(urls)} sitemap urls")
 
 
 if __name__ == "__main__":

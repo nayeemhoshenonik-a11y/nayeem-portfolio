@@ -217,85 +217,12 @@
 <div class="ly-stage" aria-hidden="true">
 <div class="ly-stack">
 <div class="ly-floor"></div>
-
-<div class="ly-l" style="--i:0;--c:#9DBB1F">
-<div class="ly-face fc">
-<div class="fc-gauge"><svg viewBox="0 0 160 90"><path d="M12 82a68 68 0 0 1 136 0" fill="none" stroke="#CFE07A33" stroke-width="10" stroke-linecap="round"/><path d="M12 82a68 68 0 0 1 120-44" fill="none" stroke="#CFE07A" stroke-width="10" stroke-linecap="round"/><path d="M80 82 128 44" stroke="#F2F0EB" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="82" r="8" fill="#F2F0EB"/></svg><span>Speed</span></div>
-<div class="fc-ico fc-shield"><svg viewBox="0 0 48 56"><path d="M24 3 44 10v16c0 13-8.5 22-20 27C12.5 48 4 39 4 26V10z" fill="#CFE07A1F" stroke="#CFE07A" stroke-width="3" stroke-linejoin="round"/><path d="m15 28 6.5 6.5L34 22" fill="none" stroke="#CFE07A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Security</span></div>
-<div class="fc-ico fc-sync"><svg viewBox="0 0 52 52"><path d="M43 21A18 18 0 0 0 10 16M9 31a18 18 0 0 0 33 5" fill="none" stroke="#CFE07A" stroke-width="3.5" stroke-linecap="round"/><path d="M44 8v13H31M8 44V31h13" fill="none" stroke="#CFE07A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Updates</span></div>
-<svg class="fc-beat" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 30h120l10-18 12 34 12-40 10 24h60l8-10 9 16 8-6h151" fill="none" stroke="#CFE07A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
-<div class="fc-row"><span>SSL</span><span>Backups</span><span>Uptime</span></div>
-</div>
-<i class="ly-tag"><b>06</b><span>Care</span></i>
-</div>
-
-<div class="ly-l" style="--i:1;--c:#1FAF7A">
-<div class="ly-face fo">
-<div class="fo-side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-<b class="fo-h">Today</b><span class="fo-pill">Daily</span>
-<div class="fo-kpis"><div><span>Orders</span><svg viewBox="0 0 100 30"><path d="M0 24 18 18 34 21 52 10 70 14 86 5 100 8" fill="none" stroke="#1FAF7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Due</span><svg viewBox="0 0 100 30"><path d="M0 8 20 12 38 9 56 18 72 15 88 22 100 20" fill="none" stroke="#F0A12A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Stock</span><svg viewBox="0 0 100 30"><path d="M0 16 16 14 32 19 50 12 66 15 84 10 100 13" fill="none" stroke="#3B5BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-<div class="fo-chart"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:51%"></i><i style="--h:80%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:70%"></i><span>S M T W T F S</span></div>
-<div class="fo-table"><p><i></i><b class="ok">Paid</b></p><p><i></i><b class="due">Due</b></p><p><i></i><b class="ok">Paid</b></p><p><i></i><b class="sent">Sent</b></p></div>
-</div>
-<i class="ly-tag"><b>05</b><span>Business tools</span></i>
-</div>
-
-<div class="ly-l" style="--i:2;--c:#7B5CFF">
-<div class="ly-face fs">
-<div class="fs-bar"><i></i><i></i><i></i><span>OrderController.php</span></div>
-<pre class="fs-code"><span class="g">1</span><span class="k">class</span> <span class="t">OrderController</span> <span class="k">extends</span> <span class="t">Controller</span>
-<span class="g">2</span>{
-<span class="g">3</span>  <span class="k">public function</span> <span class="f">store</span>(<span class="t">Request</span> <span class="v">$request</span>)
-<span class="g">4</span>  {
-<span class="g">5</span>    <span class="v">$order</span> = <span class="t">Order</span>::<span class="f">create</span>(<span class="v">$request</span>-><span class="f">validated</span>());
-<span class="g">6</span>    <span class="f">event</span>(<span class="k">new</span> <span class="t">OrderPlaced</span>(<span class="v">$order</span>));
-<span class="g">7</span>    <span class="k">return new</span> <span class="t">OrderResource</span>(<span class="v">$order</span>);
-<span class="g">8</span>  }
-<span class="g">9</span>}</pre>
-<div class="fs-db"><i></i><i></i><i></i></div>
-<div class="fs-chips"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
-</div>
-<i class="ly-tag"><b>04</b><span>Software</span></i>
-</div>
-
-<div class="ly-l" style="--i:3;--c:#F5B800">
-<div class="ly-face fe">
-<div class="fe-top"><b></b><span></span><i>2</i></div>
-<div class="fe-cards">
-<div style="--bg:#FFF1C9"><span class="fe-bottle"></span><b></b><s></s><em>+ Add</em></div>
-<div style="--bg:#E4ECFF"><span class="fe-can"></span><b></b><s></s><em>+ Add</em></div>
-<div style="--bg:#FFE3DA"><span class="fe-bag"></span><b></b><s></s><em>+ Add</em></div>
-</div>
-<div class="fe-steps"><i class="on"></i><i class="on"></i><i></i></div>
-<span class="fe-go">Checkout →</span>
-</div>
-<i class="ly-tag"><b>03</b><span>Online store</span></i>
-</div>
-
-<div class="ly-l" style="--i:4;--c:#FF6B4A">
-<div class="ly-face fd">
-<b class="fd-aa">Aa</b>
-<span class="fd-font">Bricolage · 800</span>
-<div class="fd-scale"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="fd-img"><i></i><i></i><i></i><i></i></div>
-<span class="fd-gap">24</span>
-<div class="fd-sw"><i></i><i></i><i></i><i></i><i></i></div>
-<span class="fd-cur"><svg viewBox="0 0 24 24"><path d="M3 2 20 11l-7.5 2L9 21z" fill="#15171C" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Nayeem</b></span>
-</div>
-<i class="ly-tag"><b>02</b><span>Design</span></i>
-</div>
-
-<div class="ly-l" style="--i:5;--c:#3B5BFF">
-<div class="ly-face ft">
-<div class="ft-bar"><i></i><i></i><i></i><span></span></div>
-<b class="ft-h">Made<br>to move.</b>
-<span class="ft-p"></span>
-<span class="ft-btn">Explore ↗</span>
-<span class="ft-orb"><i class="back"></i><b></b><i class="front"></i></span>
-<span class="ft-dust"></span>
-</div>
-<i class="ly-tag"><b>01</b><span>3D motion</span></i>
-</div>
+<div class="ly-l" style="--i:0;--c:#9DBB1F"><div class="ly-face"><img src="assets/work/flowbase/2.jpg" alt="" loading="lazy" decoding="async"></div><i class="ly-tag"><b>06</b><span>Care</span></i></div>
+<div class="ly-l" style="--i:1;--c:#1FAF7A"><div class="ly-face"><img src="assets/work/dentex/3.jpg" alt="" loading="lazy" decoding="async"></div><i class="ly-tag"><b>05</b><span>Business tools</span></i></div>
+<div class="ly-l" style="--i:2;--c:#7B5CFF"><div class="ly-face"><img src="assets/work/keel/1.jpg" alt="" loading="lazy" decoding="async"></div><i class="ly-tag"><b>04</b><span>Software</span></i></div>
+<div class="ly-l" style="--i:3;--c:#F5B800"><div class="ly-face"><img src="assets/work/colour-drop/1.jpg" alt="" loading="lazy" decoding="async"></div><i class="ly-tag"><b>03</b><span>Online store</span></i></div>
+<div class="ly-l" style="--i:4;--c:#FF6B4A"><div class="ly-face"><img src="assets/work/verdant/1.jpg" alt="" loading="lazy" decoding="async"></div><i class="ly-tag"><b>02</b><span>Design</span></i></div>
+<div class="ly-l" style="--i:5;--c:#3B5BFF"><div class="ly-face"><img src="assets/work/strata/1.jpg" alt="" decoding="async"><video data-src="assets/video/strata-loop.mp4" muted playsinline loop preload="none"></video></div><i class="ly-tag"><b>01</b><span>3D motion</span></i></div>
 </div>
 <p class="ly-hint">Scroll to pull it apart <span>↓</span></p>
 </div>

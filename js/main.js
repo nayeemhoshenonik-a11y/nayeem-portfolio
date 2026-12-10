@@ -246,8 +246,15 @@
     var A = 0.04, B = 0.27, C = 0.94; // apart between A and B; six services between B and C
     var vis = false, shown = -1, cur = -1, focus = null, gap = layers.map(function () { return -0.5; });
     sec.classList.add('live');
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: '240px 0px' }).observe(sec);
-    else vis = true;
+    // the top layer is a real site in motion: its loop loads when the section comes near, and only plays while it's on screen
+    var loop = $('video[data-src]', sec);
+    function playLoop(on) {
+      if (!loop) return;
+      if (on && !loop.getAttribute('src')) { loop.muted = true; loop.src = loop.getAttribute('data-src'); }
+      if (on) { var pr = loop.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!loop.paused) loop.pause();
+    }
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; playLoop(vis); }, { rootMargin: '240px 0px' }).observe(sec);
+    else { vis = true; playLoop(true); }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
       return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;

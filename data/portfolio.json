@@ -2,7 +2,7 @@
   "site": {
     "name": "Nayeem Hoshen",
     "person": "Mohammad Nayeem Hoshen",
-    "base": "https://nayeemhoshenonik-a11y.github.io/nayeem-portfolio/",
+    "base": "https://nayeem3d.xyz/",
     "email": "nayeemhoshenonik@gmail.com",
     "phone": "+8801950648154",
     "phoneLabel": "01950648154",
@@ -888,6 +888,77 @@
       "ar": "1152 / 720"
     },
     {
+      "slug": "solune",
+      "n": "Solune",
+      "c": "Gold and silver jewellery maison",
+      "sectors": [
+        "luxury",
+        "fashion-retail"
+      ],
+      "type": "concept",
+      "acc": "#B08D45",
+      "v": "assets/video/solune.mp4",
+      "img": "assets/img/solune.jpg",
+      "pos": "50% 50%",
+      "d": "A jewellery house that follows one ring from a drop of molten gold to the moment the box opens, in eight chapters. The ring pulls apart to show how it is made, and one switch turns it from gold to silver.",
+      "f": [
+        "Molten-gold hero",
+        "Ring that pulls apart",
+        "Gold or silver switch",
+        "Engraving preview"
+      ],
+      "ar": "1152 / 720",
+      "cs": {
+        "line": "One ring, eight chapters: from a drop of molten gold to the click of the box.",
+        "brief": "Solune makes rings and lockets in gold and silver; the name joins Sol, the gold line, and Lune, the silver one. People buy a piece like this once and keep it for life, so the site has to be slow, careful and personal, and end with an appointment rather than a cart.",
+        "where": "Bandra West, Mumbai",
+        "idea": "Tell the life of a single ring. A drop of gold hangs over the first screen; as you scroll it becomes a ring, the ring opens into its parts, and a rail of Roman numerals counts the chapters down to the gift box, the engraving and the hand it ends up in.",
+        "moments": [
+          {
+            "h": "Made by fire",
+            "p": "One drop of 18K gold hangs on a thin rod over “Made by fire. Kept for life.”, with Sol, Lune and the Journey in a quiet bar above."
+          },
+          {
+            "h": "Pulled apart",
+            "p": "The ring opens up into labelled parts: the round brilliant, the six-prong crown, the sunburst gallery and the 18K yellow-gold band."
+          },
+          {
+            "h": "Sol or Lune",
+            "p": "“Gold for your days.” One switch between Sol and Lune turns the ring from yellow gold to silver."
+          },
+          {
+            "h": "Say it inside the band",
+            "p": "“Say it where only they will know.” The words in the field, here “always, A.”, show engraved inside a gold band, up to 22 characters."
+          }
+        ],
+        "type": "A sharp, high-contrast display serif with gold italics on warm ivory, small spaced capitals for labels and a light sans for the reading text.",
+        "palette": [
+          "#EDE3D6",
+          "#D5C7B4",
+          "#B08D45",
+          "#D0D1D3",
+          "#22201D"
+        ],
+        "built": [
+          "Molten-gold drop that turns into a ring",
+          "Ring and locket that pull apart into labelled parts",
+          "Gold and silver switch",
+          "Eight-chapter rail with Roman numerals",
+          "Engraving field shown on the band",
+          "Sol and Lune collections",
+          "Care, hallmark and buy-back list",
+          "Book a private viewing, with visiting hours in the footer"
+        ],
+        "next": "For a real jeweller: product pages with weight, purity and a price that follows the day's gold rate, bookings for private viewings, and a page to check a piece's hallmark.",
+        "mt": [
+          0.1,
+          3.4,
+          5.1,
+          20.9
+        ]
+      }
+    },
+    {
       "slug": "vauclair",
       "n": "Vauclair",
       "c": "Swiss watch maison",
@@ -952,6 +1023,73 @@
         "next": "For a real maison: photography of the actual watches, a page per reference, stock per model and fittings booked straight into the boutique's calendar."
       },
       "ar": "1152 / 720"
+    },
+    {
+      "slug": "chai-theory",
+      "n": "Chai Theory",
+      "c": "Chai and South Indian café",
+      "sectors": [
+        "restaurants"
+      ],
+      "type": "concept",
+      "acc": "#B4694F",
+      "v": "assets/video/chai-theory.mp4",
+      "img": "assets/img/chai-theory.jpg",
+      "pos": "50% 50%",
+      "d": "A café site that starts inside a clay cup. Chai pours in, the name rises behind the steam, and the scroll dives through the tea into filter coffee, a thali that lays itself out and street food set down piece by piece.",
+      "f": [
+        "Pour-in hero",
+        "Dive through the cup",
+        "Thali that assembles",
+        "Warm serif type"
+      ],
+      "ar": "1152 / 720",
+      "cs": {
+        "line": "A chai and filter-coffee café told as one long pour: the cup fills, the page dives in, and the menu comes out the other side.",
+        "brief": "Chai Theory serves masala chai, South Indian filter coffee and a thali. The site has to feel like the first sip: warm and unhurried, about the drink before anything else, with the food arriving after it.",
+        "idea": "Make the scroll a pour. The first screen is a clay kulhad on cardamom, cinnamon and saffron; chai streams in, the name forms behind the steam, and scrolling pushes the camera into the cup and out into the rest of the café.",
+        "moments": [
+          {
+            "h": "The first pour",
+            "p": "A clay cup on a scatter of spices, labelled masala chai, since 1974. Chai streams in and the name rises behind the steam."
+          },
+          {
+            "h": "Four ingredients",
+            "p": "Through the tea and into a chai-brown band: cardamom, ginger, masala and tea leaves as four cards over “Four ingredients. Ten minutes.”"
+          },
+          {
+            "h": "Filter coffee",
+            "p": "“Filter Coffee, slow & certain.” Coffee pulled high between two steel tumblers, then four quick facts: slow, south, 1974 and 80:20 coffee to chicory."
+          },
+          {
+            "h": "The thali, assembled",
+            "p": "Masala dosa, sambar, medu vada, coconut chutney and filter coffee land on one steel plate, with the menu listed beside it."
+          }
+        ],
+        "type": "A high-contrast serif for the big lines with terracotta for emphasis, small spaced capitals for labels, all on warm cream with one band of chai brown.",
+        "palette": [
+          "#F4ECE1",
+          "#CEB6A2",
+          "#AF675B",
+          "#6E3B21",
+          "#2E2119"
+        ],
+        "built": [
+          "Hero where the chai pours in and the name forms behind the steam",
+          "Scroll that dives through the cup into the next section",
+          "Ingredient cards",
+          "Filter-coffee story with four quick facts",
+          "Thali that assembles dish by dish, with its menu",
+          "Street-food plate with its parts floating into place"
+        ],
+        "next": "For a real café: the full menu with prices in taka, opening hours and a map, table booking or orders sent straight to WhatsApp, and links to the delivery apps it already uses.",
+        "mt": [
+          1.5,
+          3.6,
+          4.12,
+          6.95
+        ]
+      }
     },
     {
       "slug": "stack-shack",
@@ -1621,7 +1759,7 @@
     {
       "slug": "mr-wala",
       "n": "MR. WALA",
-      "c": "Four restaurant brands, one site system",
+      "c": "Five restaurant brands, one site system",
       "sectors": [
         "restaurants"
       ],
@@ -1630,16 +1768,16 @@
       "v": "assets/video/mr-wala.mp4",
       "img": "assets/img/mr-wala.jpg",
       "pos": "50% 50%",
-      "d": "Four desi kitchens (biryani, Indo-Chinese, smash burgers and health bowls) built on one restaurant system. Same bones, four different personalities.",
+      "d": "Five kitchens (biryani, Indo-Chinese, smash burgers, health bowls and a chai café) built on one restaurant system. Same bones, five different personalities.",
       "f": [
-        "4 kitchens, 1 system",
+        "5 kitchens, 1 system",
         "Dish carousel",
         "Heat-level picker",
         "Full menus"
       ],
       "cs": {
-        "line": "Four desi kitchens, one restaurant system: the same bones, dressed four different ways.",
-        "brief": "In South Asia a seller is named for what they sell: the chaiwala, the biriyaniwala. These four kitchens lean on that habit: Mr. Biriyaniwala, Mr. Chinesewala, Mr. Burgerwala and Mr. Bowlwala. Same naming, different food, different crowd, different mood. The brief: four sites that feel like four places, without four times the build.",
+        "line": "Five kitchens, one restaurant system: the same bones, dressed five different ways.",
+        "brief": "In South Asia a seller is named for what they sell: the chaiwala, the biriyaniwala. These five kitchens lean on that habit: Mr. Biriyaniwala, Mr. Chinesewala, Mr. Burgerwala, Mr. Bowlwala and Mr. Cafewala. Same naming, different food, different crowd, different mood. The brief: five sites that feel like five places, without five times the build.",
         "idea": "Design the system once, then dress it. Every kitchen gets the same bones: a numbered dish carousel with the dish name set huge behind the plate, a story band, a full menu and a closing call to come in. Each kitchen gets its own palette, type and voice, so a customer only ever sees one restaurant.",
         "kitchens": [
           {
@@ -1701,6 +1839,21 @@
               "#314932"
             ],
             "ar": "1152 / 720"
+          },
+          {
+            "slug": "mr-cafewala",
+            "n": "Mr. Cafewala",
+            "c": "Chai café with a world menu",
+            "p": "Chai gold on near-black, heavy capitals over a gold script, and a menu that travels: masala chai from Mumbai, a double smash from New York, har gow from Guangzhou, each dish bursting into its ingredients. The copy sets it on Church Street, Parramatta, and signs off “Ek chai, phir duniya.”",
+            "v": "assets/video/mr-cafewala.mp4",
+            "img": "assets/work/mr-wala/mr-cafewala.jpg",
+            "palette": [
+              "#130C0B",
+              "#E4B452",
+              "#9A7C38",
+              "#7E5E3C"
+            ],
+            "ar": "1152 / 720"
           }
         ],
         "moments": [
@@ -1719,24 +1872,30 @@
           {
             "h": "Ingredients by name",
             "p": "Mr. Bowlwala. “Nine supers your nani already knew.” Quinoa, moong sprouts, ragi, amla, paneer: each with its local name and what it does in the bowl."
+          },
+          {
+            "h": "Dishes that burst",
+            "p": "Mr. Cafewala. Seven dishes from India, America and China in one carousel, each tagged with its city and coordinates. As a dish lands it bursts into its ingredients, like these hakka noodles from Tangra, Kolkata."
           }
         ],
-        "type": "One grid, four type pairings: a weighty serif for Biriyaniwala, neon condensed capitals for Chinesewala, heavy condensed capitals for Burgerwala, and a soft serif with green italics for Bowlwala.",
+        "type": "One grid, five type pairings: a weighty serif for Biriyaniwala, neon condensed capitals for Chinesewala, heavy condensed capitals for Burgerwala, a soft serif with green italics for Bowlwala, and heavy capitals over a gold script for Cafewala.",
         "built": [
           "Numbered dish carousel with price and add to order",
           "Five-level heat picker",
           "Full menu with category tabs",
           "Story bands and numbers",
+          "Dishes that burst into their ingredients",
           "Visit and order call to action",
-          "One system, four themes"
+          "One system, five themes"
         ],
-        "next": "For a real restaurant group: one admin for all four menus, prices in taka with bKash or Nagad at checkout or orders sent straight to WhatsApp, and links to the delivery apps each kitchen already uses. The sample prices in the recordings are in dollars; the system takes any currency.",
+        "next": "For a real restaurant group: one admin for all five menus, prices in taka with bKash or Nagad at checkout or orders sent straight to WhatsApp, and links to the delivery apps each kitchen already uses. The sample prices in the recordings are in dollars; the system takes any currency.",
         "palette": [
           "#C39C70",
           "#0E1322",
           "#E9A831",
           "#E8FAF2",
-          "#0A291B"
+          "#0A291B",
+          "#E4B452"
         ]
       },
       "ar": "1152 / 720"

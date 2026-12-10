@@ -7,7 +7,7 @@ window.PORTFOLIO = {
    "short": "Restaurants",
    "acc": "#FF5A3C",
    "tagline": "Menus that make people hungry",
-   "count": 6
+   "count": 7
   },
   {
    "slug": "healthcare",
@@ -23,7 +23,7 @@ window.PORTFOLIO = {
    "short": "Fashion",
    "acc": "#D4F534",
    "tagline": "Stores with a walk-in feeling",
-   "count": 6
+   "count": 7
   },
   {
    "slug": "food-brands",
@@ -71,7 +71,7 @@ window.PORTFOLIO = {
    "short": "Luxury",
    "acc": "#E3C896",
    "tagline": "Calm, slow and worth the price",
-   "count": 2
+   "count": 3
   }
  ],
  "projects": [
@@ -99,6 +99,29 @@ window.PORTFOLIO = {
    "x": ""
   },
   {
+   "slug": "solune",
+   "n": "Solune",
+   "c": "Gold and silver jewellery maison",
+   "sectors": [
+    "luxury",
+    "fashion-retail"
+   ],
+   "type": "concept",
+   "acc": "#B08D45",
+   "v": "assets/video/solune.mp4",
+   "img": "assets/img/solune.jpg",
+   "pos": "50% 50%",
+   "d": "A jewellery house that follows one ring from a drop of molten gold to the moment the box opens, in eight chapters. The ring pulls apart to show how it is made, and one switch turns it from gold to silver.",
+   "f": [
+    "Molten-gold hero",
+    "Ring that pulls apart",
+    "Gold or silver switch",
+    "Engraving preview"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/solune/explore/"
+  },
+  {
    "slug": "vauclair",
    "n": "Vauclair",
    "c": "Swiss watch maison",
@@ -118,6 +141,28 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/vauclair/explore/"
+  },
+  {
+   "slug": "chai-theory",
+   "n": "Chai Theory",
+   "c": "Chai and South Indian café",
+   "sectors": [
+    "restaurants"
+   ],
+   "type": "concept",
+   "acc": "#B4694F",
+   "v": "assets/video/chai-theory.mp4",
+   "img": "assets/img/chai-theory.jpg",
+   "pos": "50% 50%",
+   "d": "A café site that starts inside a clay cup. Chai pours in, the name rises behind the steam, and the scroll dives through the tea into filter coffee, a thali that lays itself out and street food set down piece by piece.",
+   "f": [
+    "Pour-in hero",
+    "Dive through the cup",
+    "Thali that assembles",
+    "Warm serif type"
+   ],
+   "ar": "1152 / 720",
+   "x": "work/chai-theory/explore/"
   },
   {
    "slug": "stack-shack",
@@ -334,7 +379,7 @@ window.PORTFOLIO = {
   {
    "slug": "mr-wala",
    "n": "MR. WALA",
-   "c": "Four restaurant brands, one site system",
+   "c": "Five restaurant brands, one site system",
    "sectors": [
     "restaurants"
    ],
@@ -343,9 +388,9 @@ window.PORTFOLIO = {
    "v": "assets/video/mr-wala.mp4",
    "img": "assets/img/mr-wala.jpg",
    "pos": "50% 50%",
-   "d": "Four desi kitchens (biryani, Indo-Chinese, smash burgers and health bowls) built on one restaurant system. Same bones, four different personalities.",
+   "d": "Five kitchens (biryani, Indo-Chinese, smash burgers, health bowls and a chai café) built on one restaurant system. Same bones, five different personalities.",
    "f": [
-    "4 kitchens, 1 system",
+    "5 kitchens, 1 system",
     "Dish carousel",
     "Heat-level picker",
     "Full menus"

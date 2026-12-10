@@ -54,6 +54,9 @@ KIND = {"concept": "Concept", "unofficial": "Unofficial concept"}
 STATUS = {"concept": "Self-initiated concept", "unofficial": "Unofficial concept", "": "Client project"}
 
 
+COUNT = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+
+
 def kind(p):
     return p.get("type") if p.get("type") in KIND else ""
 
@@ -425,7 +428,7 @@ def work_page(p, idx):
 </article>""")
         sections.append(f"""<section class="sec" id="kitchens" style="background:#07080B">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">{next(num):02d} / The kitchens</p><h2>Four restaurants, one build.</h2></div>
+<div class="shead reveal"><div><p class="eyebrow">{next(num):02d} / The kitchens</p><h2>{COUNT.get(len(cs["kitchens"]), len(cs["kitchens"]))} restaurants, one build.</h2></div>
 <p>Each kitchen is a full site of its own. Tap a screen to watch it.</p></div>
 <div class="kits">{''.join(cards)}</div>
 </div>

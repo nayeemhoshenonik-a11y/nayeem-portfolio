@@ -21,6 +21,8 @@
 .duo h2+.say{margin-top:22px}
 
 .kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
+/* an odd one out sits centred under the rest */
+.kits>:last-child:nth-child(odd),.moms>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(10px,1.5vw,20px))}
 .kit .pm{box-shadow:0 60px 110px -70px var(--pa)}
 .kin{padding:18px 4px 0}
 .kin h3{margin:10px 0 4px;font:800 clamp(24px,2.4vw,34px)/1 var(--hd);letter-spacing:-.03em}
@@ -57,6 +59,7 @@
 
 @media (max-width:900px){
   .duo,.kits,.moms{grid-template-columns:minmax(0,1fr)}
+  .kits>:last-child:nth-child(odd),.moms>:last-child:nth-child(odd){width:auto;justify-self:stretch}
   .sws{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .wnext{grid-template-columns:minmax(0,1fr)}
   .wn+.wn{border-left:0;border-top:1px solid var(--line)}

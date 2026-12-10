@@ -19,6 +19,22 @@ file, so videos can't jump around and the walkthrough pages won't scrub.
 2. Repository → Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)`.
 3. The site goes live at `https://<username>.github.io/<repository>/`.
 
+### Custom domain
+
+The site runs on **nayeem3d.xyz**. The `CNAME` file in the root tells GitHub Pages the domain; keep it.
+At the domain registrar, the DNS needs:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | nayeemhoshenonik-a11y.github.io |
+
+Once the domain works, turn on Settings → Pages → Enforce HTTPS. `site.base` in
+`data/portfolio.json` holds the address used in canonical links and the sitemap.
+
 ## Sectors
 
 Work is organised by industry. Each sector has its own page at `sectors/<slug>/`

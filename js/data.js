@@ -31,7 +31,7 @@ window.PORTFOLIO = {
    "short": "Food brands",
    "acc": "#FFB547",
    "tagline": "Product sites you can almost taste",
-   "count": 2
+   "count": 3
   },
   {
    "slug": "architecture",
@@ -51,6 +51,28 @@ window.PORTFOLIO = {
   }
  ],
  "projects": [
+  {
+   "slug": "bubba",
+   "n": "BUBBA",
+   "c": "Fizzy drink brand",
+   "sectors": [
+    "food-brands"
+   ],
+   "type": "client",
+   "live": "demos/bubba/",
+   "acc": "#A6E22E",
+   "v": "assets/video/bubba.mp4",
+   "img": "assets/img/bubba.jpg",
+   "pos": "50% 50%",
+   "d": "Six bottles take turns on a full-screen stage, each flooding the page in its own colour. Below the hero the scroll keeps the show going: cards dealt like a hand, a cap that pops off and a wordmark that fills up.",
+   "f": [
+    "Six-bottle hero show",
+    "Colour flood per bottle",
+    "Scroll-driven bottle scene",
+    "Wordmark that fills up"
+   ],
+   "ar": "1152 / 720"
+  },
   {
    "slug": "dentex",
    "n": "DENTEX",

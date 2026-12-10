@@ -7,7 +7,7 @@
     "phone": "+8801950648154",
     "phoneLabel": "01950648154",
     "whatsapp": "8801950648154",
-    "updated": "2026-12-09"
+    "updated": "2026-12-10"
   },
   "sectors": [
     {
@@ -554,6 +554,69 @@
     }
   ],
   "projects": [
+    {
+      "slug": "bubba",
+      "n": "BUBBA",
+      "c": "Fizzy drink brand",
+      "sectors": [
+        "food-brands"
+      ],
+      "type": "client",
+      "live": "demos/bubba/",
+      "acc": "#A6E22E",
+      "v": "assets/video/bubba.mp4",
+      "img": "assets/img/bubba.jpg",
+      "pos": "50% 50%",
+      "d": "Six bottles take turns on a full-screen stage, each flooding the page in its own colour. Below the hero the scroll keeps the show going: cards dealt like a hand, a cap that pops off and a wordmark that fills up.",
+      "f": [
+        "Six-bottle hero show",
+        "Colour flood per bottle",
+        "Scroll-driven bottle scene",
+        "Wordmark that fills up"
+      ],
+      "cs": {
+        "line": "A fizzy drink whose six bottles take turns on stage, on a page that keeps moving all the way down.",
+        "brief": "BUBBA is a youthful, trendy and slightly playful carbonated juice drink from Gyumri, Armenia, sold in clear glass bottles with a gold crown cap in six colours. The site has to put those bottles first, give every colour its own mood, and feel as lively on a phone as on a laptop.",
+        "where": "Gyumri, Armenia",
+        "idea": "Treat every bottle as a cast member with its own entrance. The page floods in one bottle's colour, writes its mood behind it in giant letters and drops it in with limes and fizz, then hands over to the next, like a soda ad on a loop. Further down the bottle stays the hero: the crew is dealt like cards, serving it becomes three short acts, and the page ends by filling the wordmark.",
+        "moments": [
+          {
+            "h": "Chill.",
+            "p": "Each bottle gets the whole screen: its colour, its mood written huge behind it, a line of copy and a playlist on the right that shows which of the six is next."
+          },
+          {
+            "h": "The handover",
+            "p": "Between bottles the next colour floods out from the centre while the last bottle flies off and the next one rises in."
+          },
+          {
+            "h": "Pop the crown.",
+            "p": "The screen holds while you scroll. Frost creeps up the glass, then the gold cap flies off with a pop and a ring of fizz."
+          },
+          {
+            "h": "The crew",
+            "p": "The other five bottles slide in and line up beside the first, with THE CREW written behind them."
+          }
+        ],
+        "type": "Anton in tight capitals for headlines, Kaushan Script for the six mood names, Outfit for everything you read. Each bottle owns a colour; bottle green, lime, lemon, foam and pink hold the range together.",
+        "palette": [
+          "#0B3D1F",
+          "#A6E22E",
+          "#F4F560",
+          "#E9F6C9",
+          "#E48BB8"
+        ],
+        "built": [
+          "Auto-playing six-bottle hero with a pause button",
+          "Colour flood and giant mood name per bottle",
+          "Cards dealt in as you scroll",
+          "Pinned three-act bottle scene",
+          "Sideways photo gallery driven by scroll",
+          "Wordmark that fills like a bottle"
+        ],
+        "next": "For launch: a real flavour name for each colour, product facts such as size and ingredients once BUBBA confirms them, and the shops and cafés where it is sold."
+      },
+      "ar": "1152 / 720"
+    },
     {
       "slug": "dentex",
       "n": "DENTEX",

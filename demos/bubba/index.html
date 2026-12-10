@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUBBA Fizzy Drink</title>
+<meta name="description" content="BUBBA, a carbonated juice drink in six colours from Gyumri, Armenia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/s-neon.webp">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<style>
+:root{color-scheme:dark;--g:#0B3D1F;--gd:#062012;--l:#A6E22E;--c:#E9F6C9;--y:#F4F560;--p:#E48BB8;--pad:max(5vw,18px);--navink:#0B3D1F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--g);color:var(--c);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+.band{position:relative;padding:clamp(72px,9vw,140px) var(--pad)}
+.wrap{max-width:1280px;margin:0 auto}
+.poster{font:400 clamp(50px,7.4vw,112px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;text-wrap:balance}
+.script{font-family:'Kaushan Script',cursive;font-weight:400}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600;font-size:16px}.kick svg{width:20px;height:20px}
+.lede{margin:18px 0 0;max-width:56ch;font-size:clamp(17px,1.4vw,20px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid currentColor;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}.btn svg{width:20px;height:20px}
+.gb{border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,0) 11%),radial-gradient(circle,rgba(166,226,46,.03) 55%,rgba(166,226,46,.28) 72%,rgba(233,246,201,.8) 91%,rgba(166,226,46,.18))}
+.js .rise{opacity:0;transform:translateY(48px);transition:opacity .8s var(--dl,0s),transform 1s var(--dl,0s) cubic-bezier(.2,.8,.2,1)}.js .rise.in{opacity:1;transform:none}
+@keyframes bob{from{transform:translateY(-1.1%) rotate(-1deg)}to{transform:translateY(1.1%) rotate(1deg)}}
+@keyframes float{to{transform:translate(var(--dx,8px),var(--dy,-26px)) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.js .rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="wmp" d="M78.0 0.0V-1760.0H555.0Q747.0 -1760.0 834.5 -1666.5Q922.0 -1573.0 922.0 -1358.0V-1281.0Q922.0 -1157.0 877.5 -1080.0Q833.0 -1003.0 742.0 -979.0Q861.0 -949.0 901.5 -838.5Q942.0 -728.0 942.0 -569.0Q942.0 -398.0 910.0 -270.0Q878.0 -142.0 794.0 -71.0Q710.0 0.0 555.0 0.0ZM422.0 -1097.0H494.0Q543.0 -1097.0 557.0 -1135.0Q571.0 -1173.0 571.0 -1226.0V-1403.0Q571.0 -1488.0 496.0 -1488.0H422.0ZM457.0 -310.0Q594.0 -310.0 594.0 -440.0V-660.0Q594.0 -735.0 571.5 -778.5Q549.0 -822.0 487.0 -822.0H422.0V-312.0Q444.0 -310.0 457.0 -310.0ZM1465.0 16.0Q1245.0 16.0 1141.0 -107.5Q1037.0 -231.0 1037.0 -471.0V-1760.0H1379.0V-485.0Q1379.0 -441.0 1384.0 -400.5Q1389.0 -360.0 1407.0 -334.0Q1425.0 -308.0 1465.0 -308.0Q1506.0 -308.0 1524.0 -333.5Q1542.0 -359.0 1546.5 -400.0Q1551.0 -441.0 1551.0 -485.0V-1760.0H1893.0V-471.0Q1893.0 -231.0 1789.0 -107.5Q1685.0 16.0 1465.0 16.0ZM2028.0 0.0V-1760.0H2505.0Q2697.0 -1760.0 2784.5 -1666.5Q2872.0 -1573.0 2872.0 -1358.0V-1281.0Q2872.0 -1157.0 2827.5 -1080.0Q2783.0 -1003.0 2692.0 -979.0Q2811.0 -949.0 2851.5 -838.5Q2892.0 -728.0 2892.0 -569.0Q2892.0 -398.0 2860.0 -270.0Q2828.0 -142.0 2744.0 -71.0Q2660.0 0.0 2505.0 0.0ZM2372.0 -1097.0H2444.0Q2493.0 -1097.0 2507.0 -1135.0Q2521.0 -1173.0 2521.0 -1226.0V-1403.0Q2521.0 -1488.0 2446.0 -1488.0H2372.0ZM2407.0 -310.0Q2544.0 -310.0 2544.0 -440.0V-660.0Q2544.0 -735.0 2521.5 -778.5Q2499.0 -822.0 2437.0 -822.0H2372.0V-312.0Q2394.0 -310.0 2407.0 -310.0ZM3008.0 0.0V-1760.0H3485.0Q3677.0 -1760.0 3764.5 -1666.5Q3852.0 -1573.0 3852.0 -1358.0V-1281.0Q3852.0 -1157.0 3807.5 -1080.0Q3763.0 -1003.0 3672.0 -979.0Q3791.0 -949.0 3831.5 -838.5Q3872.0 -728.0 3872.0 -569.0Q3872.0 -398.0 3840.0 -270.0Q3808.0 -142.0 3724.0 -71.0Q3640.0 0.0 3485.0 0.0ZM3352.0 -1097.0H3424.0Q3473.0 -1097.0 3487.0 -1135.0Q3501.0 -1173.0 3501.0 -1226.0V-1403.0Q3501.0 -1488.0 3426.0 -1488.0H3352.0ZM3387.0 -310.0Q3524.0 -310.0 3524.0 -440.0V-660.0Q3524.0 -735.0 3501.5 -778.5Q3479.0 -822.0 3417.0 -822.0H3352.0V-312.0Q3374.0 -310.0 3387.0 -310.0ZM3940.0 0.0 4110.0 -1760.0H4707.0L4874.0 0.0H4541.0L4516.0 -284.0H4304.0L4282.0 0.0ZM4329.0 -565.0H4489.0L4412.0 -1460.0H4396.0Z"/>
+<symbol id="wm" viewBox="48 -1792 4856 1838"><path class="liq" d="M1373 -250H1557V-820H1373Z" fill="#A6E22E"/><use href="#wmp" fill="currentColor"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M3 19h18l-1.6-10-4.4 3.6L12 5l-3 7.6L4.6 9z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<style>
+.loader{position:fixed;inset:0;z-index:100;background:var(--g);display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.loader .wm{width:min(56vw,340px);aspect-ratio:4856/1838;color:var(--c)}
+.liq{transform-box:fill-box;transform-origin:50% 100%;animation:fill 1.2s .15s cubic-bezier(.3,.9,.3,1) both}
+@keyframes fill{from{transform:scaleY(0)}}
+.loader.done{transform:translateY(-100%)}
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px);color:var(--navink);transition:background .35s,color .35s}
+.nav.solid{background:rgba(6,32,18,.92);backdrop-filter:blur(12px);color:var(--c)}
+.home{display:flex;align-items:center;min-height:48px}
+.nav .wm{width:112px;aspect-ratio:4856/1838}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover,.nav ul a:focus-visible{background:rgba(127,127,127,.18)}
+.nav ul .cta{background:var(--navink);color:var(--navbg,#E48BB8);margin-left:6px}.nav.solid ul .cta{background:var(--y);color:var(--g)}.nav ul .cta:hover{background:var(--l);color:var(--g)}
+.mb{display:none;position:relative;flex:none;width:46px;height:46px;margin-left:4px;padding:0;border:0;border-radius:99px;background:transparent;color:inherit;cursor:pointer}
+.mb:hover,.mb:focus-visible{background:rgba(127,127,127,.18)}
+.mb i{position:absolute;left:12px;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:top .3s,transform .3s}
+.mb i:first-child{top:18px}.mb i:last-child{top:26px}
+.nav.open{color:var(--c);background:transparent;backdrop-filter:none}
+.nav.open ul .cta{background:var(--y);color:var(--g)}
+.nav.open .mb i{top:22px}.nav.open .mb i:first-child{transform:rotate(45deg)}.nav.open .mb i:last-child{transform:rotate(-45deg)}
+@media(max-width:820px){.nav li:not(:last-child){display:none}.mb{display:block}}
+@media(max-width:380px){.nav .wm{width:96px}.nav ul a{padding:0 12px}}
+.menu{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:28px;padding:88px var(--pad) max(28px,env(safe-area-inset-bottom));overflow-y:auto;background:var(--g);color:var(--c);visibility:hidden;clip-path:circle(0 at calc(100% - 44px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.menu.open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.menu>:first-child{margin-top:auto}
+.menu .mk{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--l)}
+.menu .mrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.menu .mrow button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:8px 0 6px;border:0;border-radius:14px;background:rgba(233,246,201,.06);color:inherit;cursor:pointer;font:400 15px/1.1 'Kaushan Script',cursive}
+.menu .mrow button:hover,.menu .mrow button:focus-visible{background:rgba(233,246,201,.16)}
+.menu .mrow img{height:64px;width:auto}
+.menu ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu li{counter-increment:m;border-top:1px solid rgba(233,246,201,.2);opacity:0;transform:translateY(22px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.menu.open li{opacity:1;transform:none;transition-delay:calc(.18s + var(--i) * .06s)}
+.menu ol a{display:flex;align-items:baseline;gap:14px;padding:12px 0;text-decoration:none;font:400 clamp(40px,11vw,60px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.menu ol a::before{content:"0" counter(m);font:600 14px/1 Outfit,sans-serif;color:var(--l)}
+.menu ol a:hover,.menu ol a:focus-visible{color:var(--l)}
+.menu .mfoot{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:15px}
+.menu .mfoot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:rgba(233,246,201,.85)}
+.menu .mfoot a:hover{color:var(--l)}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><svg class="wm"><use href="#wm"/></svg></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="home" href="#top" aria-label="BUBBA, back to top"><svg class="wm" aria-hidden="true"><use href="#wm"/></svg></a>
+  <ul><li><a href="#crew">Flavours</a></li><li><a href="#story">Story</a></li><li><a href="#enjoy">How to enjoy</a></li><li><a href="#faq">FAQ</a></li><li><a class="cta" href="#hi">Find BUBBA</a></li></ul>
+  <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</nav>
+<nav class="menu" id="menu" aria-label="Menu">
+  <div>
+    <p class="mk">Pick your mood</p>
+    <div class="mrow">
+      <button type="button" data-go="0"><img src="img/s-neon.webp" alt="" width="441" height="1500"><span>Wild</span></button>
+      <button type="button" data-go="1"><img src="img/s-dgreen.webp" alt="" width="430" height="1500"><span>Chill</span></button>
+      <button type="button" data-go="2"><img src="img/s-yellow.webp" alt="" width="437" height="1500"><span>Sunny</span></button>
+      <button type="button" data-go="3"><img src="img/s-pink.webp" alt="" width="442" height="1500"><span>Loud</span></button>
+      <button type="button" data-go="4"><img src="img/s-pale.webp" alt="" width="431" height="1500"><span>Easy</span></button>
+      <button type="button" data-go="5"><img src="img/s-mgreen.webp" alt="" width="431" height="1500"><span>Fresh</span></button>
+    </div>
+  </div>
+  <ol>
+    <li style="--i:0"><a href="#crew">Flavours</a></li>
+    <li style="--i:1"><a href="#story">Story</a></li>
+    <li style="--i:2"><a href="#enjoy">How to enjoy</a></li>
+    <li style="--i:3"><a href="#faq">FAQ</a></li>
+    <li style="--i:4"><a href="#hi">Find BUBBA</a></li>
+  </ol>
+  <p class="mfoot"><a href="https://www.instagram.com/bubba_drink/">@bubba_drink</a><a href="mailto:bubbadrink@gmail.com">bubbadrink@gmail.com</a></p>
+</nav>
+
+<style>
+.hero{--cy:53%;position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--g)}
+.hb{position:absolute;inset:0;background:var(--bg);visibility:hidden;overflow:hidden}
+.hb.on{visibility:visible;z-index:2;animation:flood .7s cubic-bezier(.65,0,.25,1) both}.hb.was{visibility:visible;z-index:1}
+@keyframes flood{from{clip-path:circle(0% at 50% var(--cy))}to{clip-path:circle(150% at 50% var(--cy))}}
+.hb::after{content:"";position:absolute;inset:0;background:radial-gradient(42% 48% at 50% var(--cy),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),radial-gradient(130% 100% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.22))}
+.wd{position:absolute;z-index:1;left:50%;top:var(--cy);translate:-50% -50%;margin:0;font:400 clamp(150px,25vw,460px)/.8 Anton,sans-serif;text-transform:uppercase;color:var(--wd);white-space:nowrap;letter-spacing:-.01em;display:flex}
+.wd span{display:block}
+.hb.on .wd span{animation:ltr .7s calc(.12s + var(--k)*.045s) cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes ltr{from{transform:translateY(55%) rotate(6deg);opacity:0}}
+.hbt{position:absolute;z-index:10;left:50%;top:var(--cy);height:min(72svh,760px);visibility:hidden;translate:-50% -50%}
+.hbt.on{visibility:visible;animation:btIn .85s .08s cubic-bezier(.2,1.2,.35,1) both}
+.hbt.was{visibility:visible;animation:btOut .55s cubic-bezier(.55,0,.75,.2) both}
+@keyframes btIn{from{transform:translateY(75svh) rotate(-32deg) scale(.78);filter:blur(10px)}to{transform:rotate(var(--r)) scale(1);filter:blur(0)}}
+@keyframes btOut{from{transform:rotate(var(--r))}to{transform:translate(-18vw,-85svh) rotate(calc(var(--r) + 30deg)) scale(.82);filter:blur(8px)}}
+.hbt::before{content:"";position:absolute;left:50%;top:50%;width:320%;height:96%;translate:-50% -50%;background:radial-gradient(closest-side,var(--gl),rgba(0,0,0,0));z-index:-1}
+.fl{position:relative;height:100%;width:max-content;animation:bob 4.2s ease-in-out infinite alternate}
+.fl img{height:100%;width:auto;filter:drop-shadow(0 36px 34px rgba(0,0,0,.34))}
+.fl i{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.fl .fz{background:url(img/fizz.png) 0 0/76px 152px;opacity:.7;animation:fz 3s linear infinite;-webkit-mask:var(--m) center/100% 100% no-repeat,linear-gradient(#0000 21%,#000 26%,#000 40%,#0000 45%,#0000 88%,#000 91%,#000 95%,#0000 97%) center/100% 100% no-repeat;-webkit-mask-composite:source-in;mask:var(--m) center/100% 100% no-repeat,linear-gradient(#0000 21%,#000 26%,#000 40%,#0000 45%,#0000 88%,#000 91%,#000 95%,#0000 97%) center/100% 100% no-repeat;mask-composite:intersect}
+@keyframes fz{to{background-position:0 -152px}}
+.fl .gt{background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 60%) 100% 0/260% 100% no-repeat;mix-blend-mode:screen}
+.hbt.on .gt{animation:glint 1s .75s ease-in-out both}
+@keyframes glint{from{background-position:100% 0}to{background-position:0% 0}}
+.hp{position:absolute;z-index:12;left:calc(50% + var(--x));top:calc(var(--cy) + var(--y));visibility:hidden;translate:-50% -50%;pointer-events:none}
+.hp.on{visibility:visible;animation:burst .75s calc(.22s + var(--k)*.06s) cubic-bezier(.2,1.3,.35,1) both}
+.hp.was{visibility:visible;animation:scatter .5s cubic-bezier(.5,0,.8,.3) both}
+@keyframes burst{from{transform:translate(calc(-1*var(--x)),calc(-1*var(--y))) scale(.1) rotate(-140deg);opacity:0}}
+@keyframes scatter{to{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6 + 50svh)) rotate(90deg) scale(.6);opacity:0}}
+.hp>*{display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));animation:float 5s ease-in-out infinite alternate}
+.hc{position:absolute;z-index:20;left:var(--pad);top:50%;translate:0 -50%;width:min(31vw,440px);color:var(--k2);visibility:hidden}
+.hc.on{visibility:visible}
+.hc>*{opacity:0}
+.hc.on>*{animation:up .6s calc(.28s + var(--k)*.07s) cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hc .nm{margin:0;font-size:clamp(52px,5.4vw,88px);line-height:1;transform-origin:left}
+.hc .nm span{display:inline-block;transform:rotate(-5deg)}
+.hc .ds{margin:14px 0 0;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
+.chips li{border:1.5px solid currentColor;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hc .btn.fill{background:var(--k2);color:var(--b2);border-color:var(--k2)}.hc .btn:not(.fill){background:var(--b2)}
+.hl{position:absolute;z-index:20;right:var(--pad);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:4px;color:var(--navink);transition:color .4s}
+.hl button{appearance:none;border:0;background:none;color:inherit;font:600 15px/1 Outfit,sans-serif;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto 3px;align-items:center;column-gap:12px;row-gap:6px;width:180px;min-height:58px;padding:4px 0;cursor:pointer;text-align:left;opacity:.55;transition:opacity .3s}
+.hl button:hover,.hl button[aria-current=true]{opacity:1}
+.hl img{grid-row:1/3;height:52px;width:auto;margin:0 auto}
+.hl .bar{display:block;height:3px;border-radius:3px;background:rgba(127,127,127,.35);overflow:hidden}
+.hl .bar i{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.hl button[aria-current=true] .bar i{animation:prog var(--dur) linear both}
+.hero.paused .hl .bar i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.hl .pp{display:flex;grid-template-columns:none;align-items:center;gap:10px;min-height:44px;width:auto;opacity:.8;font-size:14px}
+.hl .pp svg{width:18px;height:18px}
+.hl button:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+@media(max-width:820px),(orientation:portrait) and (max-width:1100px){
+  .hero{--cy:33%;min-height:620px}
+  .hbt{height:min(44svh,520px)}
+  .wd{font-size:34vw}
+  .hc{top:auto;bottom:96px;translate:none;width:auto;right:var(--pad)}
+  .hc .nm{font-size:46px}.hc .ds{font-size:15px;margin-top:8px;max-width:46ch}.chips{display:none}.ctas{margin-top:14px}
+  .hc .btn{min-height:46px;padding:0 18px;font-size:15px}
+  .hl{top:auto;bottom:14px;right:0;left:0;translate:none;flex-direction:row;justify-content:center;gap:4px}
+  .hl button{width:46px;grid-template-columns:1fr;grid-template-rows:auto 3px;min-height:64px;justify-items:center}
+  .hl button span{display:none}.hl img{grid-row:auto;height:44px}.hl .bar{width:34px}
+  .hl .pp{width:46px;justify-content:center;min-height:64px}.hl .pp span{display:none}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .nav{padding-top:4px;padding-bottom:4px}
+  .hero{--cy:56%;min-height:0}
+  .hp[style*="--x:-"]{display:none}
+  .hbt{height:80svh}
+  .wd{font-size:clamp(120px,22vw,300px)}
+  .hc{top:calc(50% + 22px);bottom:auto;right:auto;translate:0 -50%;width:min(34vw,400px)}
+  .hc .nm{font-size:40px}.hc .ds{font-size:14px;margin-top:6px;max-width:none}.chips{display:none}.ctas{margin-top:12px}
+  .hc .btn{min-height:44px;padding:0 16px;font-size:14px}
+  .hl{top:calc(50% + 22px);bottom:auto;left:auto;right:var(--pad);translate:0 -50%;flex-direction:column;gap:0}
+  .hl button{width:46px;min-height:44px;row-gap:4px;grid-template-columns:1fr;justify-items:center}
+  .hl button span{display:none}.hl img{grid-row:auto;height:28px}.hl .bar{width:30px}
+  .hl .pp{width:46px;min-height:40px;justify-content:center}.hl .pp span{display:none}
+}
+</style>
+<header class="hero" id="top" style="--dur:3.4s">
+  <h1 class="sr">BUBBA fizzy drink: six colours, six moods</h1>
+  <div class="hb" style="--bg:#E48BB8;--wd:#DD7FAE"><p class="wd" aria-hidden="true"><span style="--k:0">W</span><span style="--k:1">i</span><span style="--k:2">l</span><span style="--k:3">d</span></p></div>
+  <div class="hb" style="--bg:#A6E22E;--wd:#9AD620"><p class="wd" aria-hidden="true"><span style="--k:0">C</span><span style="--k:1">h</span><span style="--k:2">i</span><span style="--k:3">l</span><span style="--k:4">l</span></p></div>
+  <div class="hb" style="--bg:#0B3D1F;--wd:#134D29"><p class="wd" aria-hidden="true"><span style="--k:0">S</span><span style="--k:1">u</span><span style="--k:2">n</span><span style="--k:3">n</span><span style="--k:4">y</span></p></div>
+  <div class="hb" style="--bg:#E9F6C9;--wd:#DCEDB4"><p class="wd" aria-hidden="true"><span style="--k:0">L</span><span style="--k:1">o</span><span style="--k:2">u</span><span style="--k:3">d</span></p></div>
+  <div class="hb" style="--bg:#0E4D27;--wd:#185F34"><p class="wd" aria-hidden="true"><span style="--k:0">E</span><span style="--k:1">a</span><span style="--k:2">s</span><span style="--k:3">y</span></p></div>
+  <div class="hb" style="--bg:#F4F560;--wd:#E7E84D"><p class="wd" aria-hidden="true"><span style="--k:0">F</span><span style="--k:1">r</span><span style="--k:2">e</span><span style="--k:3">s</span><span style="--k:4">h</span></p></div>
+
+  <div class="hbt" style="--r:-6deg;--gl:rgba(166,226,46,.7);--m:url(img/s-neon.webp)"><div class="fl"><img src="img/s-neon.webp" width="441" height="1500" alt="BUBBA Wild, a neon lime bottle"><i class="fz"></i><i class="gt"></i></div></div>
+  <div class="hbt" style="--r:5deg;--gl:rgba(255,255,255,.6);--m:url(img/s-dgreen.webp)"><div class="fl"><img src="img/s-dgreen.webp" width="430" height="1500" alt="BUBBA Chill, a bottle green bottle"><i class="fz"></i><i class="gt"></i></div></div>
+  <div class="hbt" style="--r:-5deg;--gl:rgba(244,245,96,.45);--m:url(img/s-yellow.webp)"><div class="fl"><img src="img/s-yellow.webp" width="437" height="1500" alt="BUBBA Sunny, a lemon yellow bottle"><i class="fz"></i><i class="gt"></i></div></div>
+  <div class="hbt" style="--r:6deg;--gl:rgba(228,139,184,.65);--m:url(img/s-pink.webp)"><div class="fl"><img src="img/s-pink.webp" width="442" height="1500" alt="BUBBA Loud, a pop pink bottle"><i class="fz"></i><i class="gt"></i></div></div>
+  <div class="hbt" style="--r:-4deg;--gl:rgba(233,246,201,.4);--m:url(img/s-pale.webp)"><div class="fl"><img src="img/s-pale.webp" width="431" height="1500" alt="BUBBA Easy, a foam green bottle"><i class="fz"></i><i class="gt"></i></div></div>
+  <div class="hbt" style="--r:5deg;--gl:rgba(166,226,46,.65);--m:url(img/s-mgreen.webp)"><div class="fl"><img src="img/s-mgreen.webp" width="431" height="1500" alt="BUBBA Fresh, a classic lime green bottle"><i class="fz"></i><i class="gt"></i></div></div>
+
+  <div class="hp" data-s="0" style="--x:-19vw;--y:15vh;--k:0"><img src="img/lime-half.webp" alt="" style="width:clamp(84px,10vw,190px)"></div>
+  <div class="hp" data-s="0" style="--x:16vw;--y:-24vh;--k:1"><img src="img/lime-wedge.webp" alt="" style="width:clamp(56px,6vw,120px)"></div>
+  <div class="hp" data-s="0" style="--x:15vw;--y:20vh;--k:2"><span class="gb" style="width:9vmin;height:9vmin"></span></div>
+  <div class="hp" data-s="0" style="--x:-14vw;--y:-26vh;--k:3"><span class="gb" style="width:12vmin;height:12vmin;filter:blur(2px)"></span></div>
+  <div class="hp" data-s="1" style="--x:-17vw;--y:-20vh;--k:0"><img src="img/lime-wedge.webp" alt="" style="width:clamp(56px,6vw,120px)"></div>
+  <div class="hp" data-s="1" style="--x:17vw;--y:14vh;--k:1"><span class="gb" style="width:14vmin;height:14vmin;filter:blur(2px)"></span></div>
+  <div class="hp" data-s="1" style="--x:-13vw;--y:24vh;--k:2"><span class="gb" style="width:6vmin;height:6vmin"></span></div>
+  <div class="hp" data-s="1" style="--x:18vw;--y:-22vh;--k:3"><img src="img/lime-half.webp" alt="" style="width:clamp(70px,8vw,160px)"></div>
+  <div class="hp" data-s="2" style="--x:-16vw;--y:-18vh;--k:0"><span class="gb" style="width:11vmin;height:11vmin"></span></div>
+  <div class="hp" data-s="2" style="--x:15vw;--y:-24vh;--k:1"><span class="gb" style="width:5vmin;height:5vmin"></span></div>
+  <div class="hp" data-s="2" style="--x:18vw;--y:18vh;--k:2"><span class="gb" style="width:15vmin;height:15vmin;filter:blur(3px)"></span></div>
+  <div class="hp" data-s="2" style="--x:-15vw;--y:22vh;--k:3"><img src="img/lime-wedge.webp" alt="" style="width:clamp(56px,6vw,120px)"></div>
+  <div class="hp" data-s="3" style="--x:16vw;--y:-22vh;--k:0"><span class="gb" style="width:10vmin;height:10vmin"></span></div>
+  <div class="hp" data-s="3" style="--x:-18vw;--y:18vh;--k:1"><img src="img/lime-half.webp" alt="" style="width:clamp(80px,9vw,180px)"></div>
+  <div class="hp" data-s="3" style="--x:-14vw;--y:-26vh;--k:2"><span class="gb" style="width:5vmin;height:5vmin"></span></div>
+  <div class="hp" data-s="3" style="--x:18vw;--y:22vh;--k:3"><span class="gb" style="width:13vmin;height:13vmin;filter:blur(2px)"></span></div>
+  <div class="hp" data-s="4" style="--x:-17vw;--y:18vh;--k:0"><span class="gb" style="width:14vmin;height:14vmin;filter:blur(3px)"></span></div>
+  <div class="hp" data-s="4" style="--x:15vw;--y:-20vh;--k:1"><span class="gb" style="width:8vmin;height:8vmin"></span></div>
+  <div class="hp" data-s="4" style="--x:-12vw;--y:-27vh;--k:2"><span class="gb" style="width:4vmin;height:4vmin"></span></div>
+  <div class="hp" data-s="4" style="--x:17vw;--y:20vh;--k:3"><img src="img/lime-wedge.webp" alt="" style="width:clamp(56px,6vw,120px)"></div>
+  <div class="hp" data-s="5" style="--x:18vw;--y:17vh;--k:0"><img src="img/lime-half.webp" alt="" style="width:clamp(84px,10vw,190px)"></div>
+  <div class="hp" data-s="5" style="--x:-17vw;--y:-23vh;--k:1"><img src="img/lime-wedge.webp" alt="" style="width:clamp(56px,6vw,120px)"></div>
+  <div class="hp" data-s="5" style="--x:-16vw;--y:21vh;--k:2"><span class="gb" style="width:8vmin;height:8vmin"></span></div>
+  <div class="hp" data-s="5" style="--x:14vw;--y:-25vh;--k:3"><span class="gb" style="width:12vmin;height:12vmin;filter:blur(2px)"></span></div>
+
+  <div class="hc" style="--k2:#0B3D1F;--b2:#E48BB8"><p class="nm script" style="--k:0"><span>Wild.</span></p><p class="ds" style="--k:1">Our loudest green. Neon lime in the glass, a lime on the label and enough fizz to wake up the whole block.</p><ul class="chips" style="--k:2"><li>Neon lime</li><li>Lime on the label</li><li>Glass bottle</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+  <div class="hc" style="--k2:#0B3D1F;--b2:#A6E22E"><p class="nm script" style="--k:0"><span>Chill.</span></p><p class="ds" style="--k:1">Deep bottle green for slow afternoons. Feet up, cap off, nowhere to be.</p><ul class="chips" style="--k:2"><li>Bottle green</li><li>Lime on the label</li><li>Serve ice cold</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+  <div class="hc" style="--k2:#E9F6C9;--b2:#0B3D1F"><p class="nm script" style="--k:0"><span>Sunny.</span></p><p class="ds" style="--k:1">Lemon yellow and impossible to miss. A lemon on the label and a little sunshine in every pour.</p><ul class="chips" style="--k:2"><li>Lemon yellow</li><li>Lemon on the label</li><li>Best on ice</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+  <div class="hc" style="--k2:#0B3D1F;--b2:#E9F6C9"><p class="nm script" style="--k:0"><span>Loud.</span></p><p class="ds" style="--k:1">Pop pink with a pink citrus on the label. For birthdays, rooftops and every party that is yours.</p><ul class="chips" style="--k:2"><li>Pop pink</li><li>Pink citrus on the label</li><li>Party pick</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+  <div class="hc" style="--k2:#E9F6C9;--b2:#0E4D27"><p class="nm script" style="--k:0"><span>Easy.</span></p><p class="ds" style="--k:1">Soft foam green and easy-going. The one you open on a Sunday with the windows down.</p><ul class="chips" style="--k:2"><li>Foam green</li><li>Lime on the label</li><li>Sunday pick</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+  <div class="hc" style="--k2:#0B3D1F;--b2:#F4F560"><p class="nm script" style="--k:0"><span>Fresh.</span></p><p class="ds" style="--k:1">The classic BUBBA green. Straight out of the net bag, cold enough to fog the glass.</p><ul class="chips" style="--k:2"><li>Classic lime green</li><li>Lime on the label</li><li>The original</li></ul><div class="ctas" style="--k:3"><a class="btn fill" href="#hi">Find BUBBA</a><a class="btn" href="#crew">See all six</a></div></div>
+
+  <nav class="hl" id="hl" aria-label="Choose a BUBBA">
+    <button class="pp" type="button" id="pp" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppi" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg><span id="ppt">Pause</span></button>
+    <button type="button"><img src="img/s-neon.webp" alt=""><span>Wild</span><b class="bar"><i></i></b></button>
+    <button type="button"><img src="img/s-dgreen.webp" alt=""><span>Chill</span><b class="bar"><i></i></b></button>
+    <button type="button"><img src="img/s-yellow.webp" alt=""><span>Sunny</span><b class="bar"><i></i></b></button>
+    <button type="button"><img src="img/s-pink.webp" alt=""><span>Loud</span><b class="bar"><i></i></b></button>
+    <button type="button"><img src="img/s-pale.webp" alt=""><span>Easy</span><b class="bar"><i></i></b></button>
+    <button type="button"><img src="img/s-mgreen.webp" alt=""><span>Fresh</span><b class="bar"><i></i></b></button>
+  </nav>
+</header>
+
+<style>
+/* ---------- cinema layer: liquid edges and word reveals ---------- */
+:root{interpolate-size:allow-keywords}
+.wv{position:absolute;z-index:3;left:0;right:0;top:-1px;height:clamp(16px,2.2vw,30px);background:var(--wv);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V16Q210 30 180 16T120 16T60 16T0 16Z'/%3E%3C/svg%3E") 0 0/240px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V16Q210 30 180 16T120 16T60 16T0 16Z'/%3E%3C/svg%3E") 0 0/240px 100% repeat-x}
+.motion .wv{animation:wv 5s linear infinite}
+@keyframes wv{to{-webkit-mask-position:240px 0;mask-position:240px 0}}
+.motion h2.poster .wl{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .12em;margin:-.06em -.05em -.12em}
+.motion h2.poster .wi{display:inline-block;transform:translateY(118%) rotate(7deg);transform-origin:0 100%;transition:transform 1.05s calc(.1s + var(--wi)*.075s) cubic-bezier(.16,.84,.24,1)}
+.motion .in h2.poster .wi,.motion h2.poster.in .wi{transform:none}
+.motion .kick svg{transform:rotate(-140deg) scale(0);transition:transform .9s .05s cubic-bezier(.3,1.6,.5,1)}
+.motion .in .kick svg,.motion .kick.in svg{transform:none}
+
+/* ---------- the crew: dealt like a hand of cards ---------- */
+.crew{background:var(--c);color:var(--g);overflow-x:clip}
+.crew .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 64px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.cf{position:relative;display:flex;flex-direction:column;border-radius:30px;background:var(--bg);color:var(--ink);padding:24px 24px 22px;overflow:hidden;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cf::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.32),rgba(255,255,255,0) 46%);opacity:0;transition:opacity .35s}
+.cf:hover::after{opacity:1}
+.cf .art{position:relative;height:clamp(230px,26vw,360px);margin-bottom:10px}
+.cf .art::before{content:"";position:absolute;left:15%;top:10%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0));z-index:-1}
+.cf .art img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));transform:rotate(var(--r,-4deg));transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.cf:hover .art img{transform:translateY(-16px) rotate(calc(var(--r,-4deg) * -1.6)) scale(1.04)}
+.cf .gb{position:absolute;width:52px;height:52px;right:16%;top:12%}
+.cf h3{margin:0;font-size:clamp(36px,3vw,48px);line-height:1}
+.cf p{margin:8px 0 16px;font-size:16px;font-weight:500}
+.cf .go{margin-top:auto;align-self:start;appearance:none;background:none;border:2px solid currentColor;border-radius:99px;color:inherit;font:700 15px Outfit,sans-serif;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,color .25s}
+.cf .go:hover,.cf .go:focus-visible{background:var(--ink);color:var(--bg)}.cf .go svg{width:18px;height:18px}
+.motion .cf{opacity:0;translate:var(--fx,0px) var(--fy,60px);rotate:var(--fr,0deg);scale:.62;transition:translate 1.05s var(--dl,0s) cubic-bezier(.2,.9,.25,1.04),rotate 1.05s var(--dl,0s) cubic-bezier(.2,.9,.25,1.04),scale 1.05s var(--dl,0s) cubic-bezier(.2,.9,.25,1.04),opacity .35s var(--dl,0s),transform .45s cubic-bezier(.2,.8,.2,1)}
+.motion .cf.dealt{opacity:1;translate:0 0;rotate:0deg;scale:1}
+.motion .cf .art{opacity:0;transform:translateY(-46%) scale(.7) rotate(-10deg);transition:transform .95s calc(var(--dl,0s) + .55s) cubic-bezier(.3,1.5,.5,1),opacity .3s calc(var(--dl,0s) + .55s)}
+.motion .cf.dealt .art{opacity:1;transform:none}
+.motion .cf .art img{translate:-50% var(--py,0px)}
+.motion .cf>h3,.motion .cf>p{opacity:0;transform:translateY(18px);transition:opacity .5s calc(var(--dl,0s) + .75s),transform .6s calc(var(--dl,0s) + .75s) cubic-bezier(.2,.8,.2,1)}
+.motion .cf>.go{opacity:0;transform:translateY(18px);transition:opacity .5s calc(var(--dl,0s) + .85s),transform .6s calc(var(--dl,0s) + .85s) cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.motion .cf.dealt>h3,.motion .cf.dealt>p,.motion .cf.dealt>.go{opacity:1;transform:none}
+.motion .cf .gb{animation:bub 3.4s ease-in-out infinite alternate}
+@keyframes bub{to{transform:translate(-10px,-34px) scale(1.18)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cf .go{font-size:14px;padding:0 14px}.cf{padding:16px 16px 18px;border-radius:24px}.cf .art{height:clamp(190px,46vw,300px)}.cf p{font-size:14px}}
+
+/* ---------- mood ticker ---------- */
+.tkwrap{position:relative;z-index:6;margin:-28px 0;overflow-x:clip}
+.ticker{position:relative;margin:0 -6vw;padding:clamp(10px,1.4vw,18px) 0;background:var(--l);color:var(--g);rotate:-2.4deg;overflow:hidden;box-shadow:0 22px 44px rgba(6,32,18,.3)}
+.tk{display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);width:max-content;padding-right:clamp(18px,2.4vw,38px);font:400 clamp(36px,5.4vw,82px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;will-change:transform}
+.tk img{height:1.3em;width:auto;max-width:none;rotate:14deg;filter:drop-shadow(0 6px 6px rgba(6,32,18,.3))}
+.tk img:nth-of-type(even){rotate:-12deg}
+</style>
+<section class="band crew" id="crew">
+  <div class="wrap">
+    <div class="head rise"><div><p class="kick"><svg aria-hidden="true"><use href="#crown"/></svg>The crew</p><h2 class="poster">Six colours.<br>Six moods.</h2></div><p class="lede">Every BUBBA comes in clear glass with a gold crown cap, so you see the colour before you taste it. Pick the one that matches your day.</p></div>
+    <div class="grid">
+      <article class="cf" style="--bg:#E48BB8;--ink:#0B3D1F;--r:-5deg"><div class="art"><span class="gb"></span><img src="img/s-neon.webp" width="441" height="1500" alt="BUBBA Wild" loading="lazy"></div><h3 class="script">Wild.</h3><p>Neon lime that turns the volume all the way up.</p><button class="go" type="button" data-go="0">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+      <article class="cf" style="--bg:#A6E22E;--ink:#0B3D1F;--r:4deg"><div class="art"><span class="gb"></span><img src="img/s-dgreen.webp" width="430" height="1500" alt="BUBBA Chill" loading="lazy"></div><h3 class="script">Chill.</h3><p>Bottle green for slow afternoons. Feet up, cap off.</p><button class="go" type="button" data-go="1">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+      <article class="cf" style="--bg:#0B3D1F;--ink:#E9F6C9;--r:-4deg"><div class="art"><span class="gb"></span><img src="img/s-yellow.webp" width="437" height="1500" alt="BUBBA Sunny" loading="lazy"></div><h3 class="script">Sunny.</h3><p>Lemon yellow, the brightest thing in the fridge.</p><button class="go" type="button" data-go="2">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+      <article class="cf" style="--bg:#FFFFFF;--ink:#0B3D1F;--r:5deg"><div class="art"><span class="gb"></span><img src="img/s-pink.webp" width="442" height="1500" alt="BUBBA Loud" loading="lazy"></div><h3 class="script">Loud.</h3><p>Pop pink for birthdays, rooftops and big nights.</p><button class="go" type="button" data-go="3">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+      <article class="cf" style="--bg:#0E4D27;--ink:#E9F6C9;--r:-3deg"><div class="art"><span class="gb"></span><img src="img/s-pale.webp" width="431" height="1500" alt="BUBBA Easy" loading="lazy"></div><h3 class="script">Easy.</h3><p>Soft foam green for Sundays with the windows down.</p><button class="go" type="button" data-go="4">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+      <article class="cf" style="--bg:#F4F560;--ink:#0B3D1F;--r:4deg"><div class="art"><span class="gb"></span><img src="img/s-mgreen.webp" width="431" height="1500" alt="BUBBA Fresh" loading="lazy"></div><h3 class="script">Fresh.</h3><p>The classic BUBBA green, straight out of the net bag.</p><button class="go" type="button" data-go="5">Play it<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+    </div>
+  </div>
+</section>
+<div class="tkwrap" aria-hidden="true"><div class="ticker"><div class="tk" id="tk"><span>Wild</span><img src="img/s-neon.webp" width="441" height="1500" alt=""><span>Chill</span><img src="img/s-dgreen.webp" width="430" height="1500" alt=""><span>Sunny</span><img src="img/s-yellow.webp" width="437" height="1500" alt=""><span>Loud</span><img src="img/s-pink.webp" width="442" height="1500" alt=""><span>Easy</span><img src="img/s-pale.webp" width="431" height="1500" alt=""><span>Fresh</span><img src="img/s-mgreen.webp" width="431" height="1500" alt=""></div></div></div>
+
+<style>
+/* ---------- story: the sentence lights up word by word ---------- */
+.story{background:var(--g);overflow:hidden}
+.story .poster{font-size:clamp(44px,7.6vw,120px);max-width:1240px}
+.pill{display:inline-block;width:1.75em;height:.8em;border-radius:.4em;overflow:hidden;vertical-align:-.05em;margin:0 .05em;box-shadow:0 0 0 .05em var(--c);transform:rotate(var(--r,-4deg))}
+.pill img{width:100%;height:100%;object-fit:cover}
+.motion .lit .lw{opacity:clamp(.13,calc(var(--sp,0)*10 - var(--i)),1)}
+.motion .lit .pill{transform:rotate(var(--r,-4deg)) scale(clamp(0,calc(var(--sp,0)*10 - var(--i)),1))}
+.track{position:relative;height:clamp(230px,26vw,380px);margin:clamp(30px,5vw,70px) calc(-1*var(--pad)) 0;border-bottom:clamp(14px,1.6vw,22px) solid var(--l)}
+.track::after{content:"";position:absolute;left:0;right:0;bottom:calc(clamp(14px,1.6vw,22px)/-2 - 2px);height:4px;background:repeating-linear-gradient(90deg,var(--g) 0 46px,rgba(11,61,31,0) 46px 104px);background-position:calc(var(--tp,0)*-1400px) 0}
+.track .rider{position:absolute;bottom:-4px;left:0;width:clamp(240px,30vw,470px);transform:translateX(calc(var(--tp,0)*(100vw - 100%))) rotate(calc((var(--tp,0) - .5)*-6deg));filter:drop-shadow(0 22px 22px rgba(0,0,0,.4))}
+.track .say{position:absolute;right:var(--pad);top:6%;margin:0;font-size:clamp(34px,4.6vw,72px);line-height:1;color:var(--y);transform:rotate(-5deg)}
+.motion .track .say{opacity:clamp(0,calc(var(--tp,0)*3.2 - .9),1);translate:calc((1 - clamp(0,calc(var(--tp,0)*3.2 - .9),1))*160px) 0}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px)}
+.pl svg{width:46px;height:46px;color:var(--l)}
+.motion .pl svg>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s calc(var(--dl,0s) + .2s) cubic-bezier(.6,0,.2,1)}
+.motion .pl.in svg>*{stroke-dashoffset:0}
+.pl h3{margin:16px 0 8px;font:400 clamp(26px,2.4vw,34px)/1.05 Anton,sans-serif;text-transform:uppercase}
+.pl p{margin:0;color:rgba(233,246,201,.85)}
+@media(max-width:820px){.pillars{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="story">
+  <div class="wrap">
+    <p class="kick rise" style="color:var(--l)"><svg aria-hidden="true"><use href="#crown"/></svg>The story</p>
+    <p class="poster lit" id="lit"><span class="lw" style="--i:0">A</span> <span class="lw" style="--i:1">youthful</span> <span class="pill" style="--i:1.5"><img src="img/netbag.jpg" alt=""></span> <span class="lw" style="--i:2">trendy</span> <span class="pill" style="--r:6deg;--i:2.5"><img src="img/three.jpg" alt="" style="object-position:50% 38%"></span> <span class="lw" style="--i:3">and</span> <span class="lw" style="--i:4">slightly</span> <span class="lw" style="--i:5">playful</span> <span class="pill" style="--r:-7deg;--i:5.5"><img src="img/ice.jpg" alt=""></span> <span class="lw" style="--i:6">carbonated</span> <span class="lw" style="--i:7">juice</span> <span class="lw" style="--i:8">drink.</span></p>
+  </div>
+  <div class="track" id="track" aria-hidden="true"><img class="rider" src="img/skate.webp" width="1600" height="1265" alt=""><p class="say script">Built for the ride.</p></div>
+  <div class="wrap pillars">
+    <div class="pl rise"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 4h8v8l4 7v23a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V19l4-7z"/><path pathLength="1" d="M16 26h16"/></svg><h3>Glass and gold</h3><p>Every bottle is clear glass with a gold crown cap. The colour does the talking before the first sip.</p></div>
+    <div class="pl rise" style="--dl:.12s"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle pathLength="1" cx="12" cy="16" r="6"/><circle pathLength="1" cx="24" cy="16" r="6"/><circle pathLength="1" cx="36" cy="16" r="6"/><circle pathLength="1" cx="12" cy="32" r="6"/><circle pathLength="1" cx="24" cy="32" r="6"/><circle pathLength="1" cx="36" cy="32" r="6"/></svg><h3>Six moods</h3><p>Wild, Chill, Sunny, Loud, Easy and Fresh. One crown, six ways to feel about your day.</p></div>
+    <div class="pl rise" style="--dl:.24s"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z"/><circle pathLength="1" cx="24" cy="20" r="5"/></svg><h3>From Gyumri</h3><p>BUBBA calls Gyumri, Armenia home, and makes its way to cold bags, skate parks and poolsides from there.</p></div>
+  </div>
+</section>
+
+<style>
+/* ---------- how to enjoy: one bottle, three acts, pinned to the scroll ---------- */
+.enjoy{background:var(--l);color:var(--g)}
+.scene{position:relative;margin-top:clamp(28px,4vw,56px)}
+.pin{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.bgl,.flakes,.mates,.fizz,.pop,.ring,.prog,.frost{display:none}
+.sx{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.si .sn{display:block;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.08em;opacity:.75}
+.si h3{margin:8px 0 0;font-size:clamp(44px,5vw,80px);line-height:1}
+.si p{margin:12px 0 0;max-width:34ch;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.stage{position:relative;height:min(70svh,680px);--H0:min(60svh,560px)}
+.floor{position:absolute;left:8%;right:8%;bottom:3%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,61,31,.3),rgba(11,61,31,0))}
+.star{position:absolute;left:50%;bottom:6%;height:var(--H0);translate:-50% 0;transform-origin:50% 100%}
+.star img{display:block;height:100%;width:auto;max-width:none}
+.star{filter:drop-shadow(0 30px 28px rgba(11,61,31,.35))}
+.star .body{clip-path:inset(4.6% 0 0 0)}
+.star .capr{position:absolute;left:0;top:0;width:100%;height:auto}
+.motion .scene{height:340svh}
+.motion .pin{position:sticky;top:0;height:100svh;display:block;overflow:hidden;margin:0 calc(-1*var(--pad))}
+.motion .bgl{display:block;position:absolute;inset:0;pointer-events:none}
+.motion .cold{background:var(--c);opacity:var(--cold,0)}
+.motion .sun{background:var(--y);opacity:var(--sun,0)}
+.motion .flakes{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--cold,0)}
+.flk{position:absolute;top:-3%;left:var(--x);width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);animation:snow var(--d,6s) var(--dl,0s) linear infinite paused}
+.motion .scene.live .flk{animation-play-state:running}
+@keyframes snow{to{transform:translate(var(--w,20px),106svh)}}
+.motion .sx{position:absolute;z-index:4;left:var(--pad);top:50%;width:min(36vw,470px);height:340px;translate:0 -50%;display:block}
+.motion .si{position:absolute;left:0;right:0;top:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.motion .si.on{opacity:1;visibility:visible;transition:opacity .45s}
+.motion .si>*{transform:translateY(44px);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.motion .si.on>*{transform:none}
+.motion .si.on>:nth-child(2){transition-delay:.06s}.motion .si.on>:nth-child(3){transition-delay:.12s}
+.motion .prog{display:flex;position:absolute;z-index:4;left:var(--pad);bottom:6svh;gap:8px;width:min(36vw,470px)}
+.prog i{flex:1;height:5px;border-radius:5px;background:rgba(11,61,31,.18);overflow:hidden}
+.prog i::after{content:"";display:block;height:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
+.prog i:nth-child(1)::after{transform:scaleX(var(--s1,0))}.prog i:nth-child(2)::after{transform:scaleX(var(--s2,0))}.prog i:nth-child(3)::after{transform:scaleX(var(--s3,0))}
+.motion .stage{position:absolute;z-index:2;right:var(--pad);top:86px;bottom:4svh;width:54vw;height:auto}
+.motion .star{translate:none;transform:translateX(-50%) translateX(calc(var(--dx,0px) * var(--e3,0))) scale(calc(1 - var(--e3,0) * (1 - var(--k1,.5)))) rotate(var(--wob,0deg))}
+.motion .frost{display:block;position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/s-mgreen.webp) center/100% 100% no-repeat;mask:url(img/s-mgreen.webp) center/100% 100% no-repeat;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(circle at 30% 40%,rgba(255,255,255,.9) 0 1px,rgba(255,255,255,0) 2px) 0 0/23px 29px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.75) 0 1.2px,rgba(255,255,255,0) 2.4px) 7px 11px/31px 19px,linear-gradient(rgba(240,252,255,.38),rgba(240,252,255,.6));clip-path:inset(max(4.6%,calc((1 - var(--s1,0)) * 100%)) 0 0 0);opacity:var(--fro,0)}
+.motion .capr{transition:transform .95s cubic-bezier(.15,.75,.3,1),opacity .95s ease-in}
+.motion .scene.popped .capr{transform:translate(10vw,-48svh) rotate(540deg);opacity:0}
+.motion .fizz{display:block;position:absolute;z-index:3;left:50%;bottom:calc(6% + var(--H0) * .95);width:0;height:0}
+.bb{position:absolute;left:0;top:0;width:var(--s,14px);height:var(--s,14px);margin:calc(var(--s,14px)/-2);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(255,255,255,.1) 55%,rgba(255,255,255,.75) 82%,rgba(255,255,255,.2));opacity:0}
+.motion .scene.popped:not(.s3) .bb{animation:fzz var(--d,1.6s) var(--dl,0s) cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes fzz{0%{opacity:0;transform:translate(0,0) scale(.3)}14%{opacity:1}100%{opacity:0;transform:translate(var(--x,0px),-36svh) scale(1.1)}}
+.motion .ring{display:block;position:absolute;z-index:3;left:50%;bottom:calc(6% + var(--H0) * .95);width:44px;height:44px;margin:0 0 -22px -22px;border-radius:50%;border:3px solid #fff;opacity:0}
+.motion .scene.popped .ring{animation:ring .75s ease-out both}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(7);opacity:0}}
+.motion .pop{display:block;position:absolute;z-index:3;left:50%;bottom:calc(6% + var(--H0) * 1.02);margin:0 0 0 2vw;font-size:clamp(52px,6vw,104px);line-height:1;color:var(--g);opacity:0;pointer-events:none}
+.motion .scene.popped .pop{animation:popw 1.3s cubic-bezier(.2,1.5,.4,1) both}
+.motion .scene.s3 .pop,.motion .scene.s3 .ring{animation:none;opacity:0}
+.cw{display:none}
+.motion .cw{display:block;position:absolute;left:50%;bottom:calc(6% + var(--H1,200px) + 2%);margin:0;font:400 clamp(64px,13vw,200px)/.85 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:rgba(11,61,31,.16);opacity:var(--e3,0);transform:translateX(-50%) translateY(calc((1 - var(--e3,0)) * 60px)) scale(calc(.85 + var(--e3,0) * .15))}
+@keyframes popw{0%{opacity:0;transform:scale(.2) rotate(-28deg)}22%{opacity:1;transform:scale(1.18) rotate(-9deg)}72%{opacity:1;transform:scale(1) rotate(-9deg)}100%{opacity:0;transform:translateY(-34px) scale(1.04) rotate(-9deg)}}
+.motion .mates{display:block;position:absolute;inset:0;pointer-events:none}
+.mate{position:absolute;bottom:6%;left:calc(var(--cx,0px) - var(--H1,200px) * .1436);height:var(--H1,200px);width:auto;max-width:none;transform:translateX(calc((1 - var(--m,0)) * 110vw)) rotate(calc((1 - var(--m,0)) * 30deg));transform-origin:50% 100%;filter:drop-shadow(0 18px 18px rgba(11,61,31,.3))}
+@media(max-width:820px),(orientation:portrait) and (max-width:1100px){
+  .pin{grid-template-columns:1fr}
+  .motion .prog{top:78px;bottom:auto;right:var(--pad);width:auto}
+  .motion .sx{top:100px;right:var(--pad);width:auto;height:200px;translate:none}
+  .motion .stage{left:var(--pad);width:auto;top:310px;bottom:3svh}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .motion .prog{top:auto;bottom:12px;left:var(--pad);right:auto;width:36vw}
+  .motion .sx{top:50%;translate:0 -50%;width:38vw;height:220px;right:auto}
+  .motion .si h3{font-size:36px}.motion .si p{font-size:14px;margin-top:6px}
+  .motion .stage{top:60px;bottom:8px;left:auto;right:var(--pad);width:52vw}
+}
+</style>
+<section class="band enjoy" id="enjoy">
+  <i class="wv" style="--wv:#0B3D1F" aria-hidden="true"></i>
+  <div class="wrap rise"><p class="kick"><svg aria-hidden="true"><use href="#crown"/></svg>How to enjoy</p><h2 class="poster">Cold. Cracked. Shared.</h2></div>
+  <div class="scene" id="scene">
+    <div class="pin">
+      <div class="bgl cold" aria-hidden="true"></div><div class="bgl sun" aria-hidden="true"></div>
+      <div class="flakes" aria-hidden="true"><i class="flk" style="--x:4%;--s:5px;--d:6.5s;--dl:-1s"></i><i class="flk" style="--x:11%;--s:8px;--d:8s;--dl:-4s;--w:-30px"></i><i class="flk" style="--x:19%;--s:4px;--d:5.5s;--dl:-2.5s"></i><i class="flk" style="--x:27%;--s:7px;--d:7.2s;--dl:-6s;--w:26px"></i><i class="flk" style="--x:34%;--s:5px;--d:6s;--dl:-3.4s"></i><i class="flk" style="--x:42%;--s:9px;--d:9s;--dl:-1.8s;--w:-20px"></i><i class="flk" style="--x:49%;--s:4px;--d:5.2s;--dl:-4.6s"></i><i class="flk" style="--x:56%;--s:6px;--d:7.6s;--dl:-.6s;--w:34px"></i><i class="flk" style="--x:63%;--s:5px;--d:6.3s;--dl:-5.2s"></i><i class="flk" style="--x:70%;--s:8px;--d:8.4s;--dl:-2.2s;--w:-26px"></i><i class="flk" style="--x:77%;--s:4px;--d:5.8s;--dl:-3.9s"></i><i class="flk" style="--x:84%;--s:7px;--d:7s;--dl:-.2s;--w:22px"></i><i class="flk" style="--x:90%;--s:5px;--d:6.8s;--dl:-4.1s"></i><i class="flk" style="--x:96%;--s:6px;--d:7.9s;--dl:-1.3s;--w:-18px"></i></div>
+      <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ol class="sx">
+        <li class="si on"><span class="sn" aria-hidden="true">01</span><h3 class="script">Chill it.</h3><p>Into the fridge or a bucket of ice. BUBBA is at its best when the glass starts to sweat.</p></li>
+        <li class="si"><span class="sn" aria-hidden="true">02</span><h3 class="script">Pop the crown.</h3><p>Lift the gold crown cap and let the fizz say hello. A bottle opener helps.</p></li>
+        <li class="si"><span class="sn" aria-hidden="true">03</span><h3 class="script">Pass it on.</h3><p>Six colours means everybody gets their own mood. Line them up and let the crew choose.</p></li>
+      </ol>
+      <div class="stage" aria-hidden="true">
+        <div class="floor"></div>
+        <p class="cw">The crew</p>
+        <div class="mates"><img class="mate" src="img/s-neon.webp" width="441" height="1500" alt=""><img class="mate" src="img/s-dgreen.webp" width="430" height="1500" alt=""><img class="mate" src="img/s-yellow.webp" width="437" height="1500" alt=""><img class="mate" src="img/s-pink.webp" width="442" height="1500" alt=""><img class="mate" src="img/s-pale.webp" width="431" height="1500" alt=""></div>
+        <div class="star"><img class="body" src="img/s-mgreen.webp" width="431" height="1500" alt=""><i class="frost"></i><img class="capr" src="img/cap-real.webp" width="431" height="69" alt=""></div>
+        <div class="fizz"><i class="bb" style="--s:16px;--x:-40px;--d:1.5s;--dl:0s"></i><i class="bb" style="--s:10px;--x:26px;--d:1.3s;--dl:.15s"></i><i class="bb" style="--s:22px;--x:-12px;--d:1.9s;--dl:.3s"></i><i class="bb" style="--s:8px;--x:48px;--d:1.2s;--dl:.45s"></i><i class="bb" style="--s:14px;--x:-64px;--d:1.7s;--dl:.6s"></i><i class="bb" style="--s:18px;--x:12px;--d:1.6s;--dl:.75s"></i><i class="bb" style="--s:9px;--x:-26px;--d:1.25s;--dl:.9s"></i><i class="bb" style="--s:12px;--x:70px;--d:1.8s;--dl:1.05s"></i><i class="bb" style="--s:20px;--x:-50px;--d:2s;--dl:1.2s"></i><i class="bb" style="--s:11px;--x:34px;--d:1.4s;--dl:1.35s"></i></div>
+        <i class="ring"></i>
+        <p class="pop script">Pop!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- spotted: a gallery that slides sideways as you scroll ---------- */
+.spots{background:var(--y);color:var(--g);overflow:hidden}
+.spots-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(20px,3vw,40px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:56px;height:56px;border-radius:50%;border:3px solid var(--g);background:transparent;color:var(--g);cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.arrows button:hover,.arrows button:focus-visible{background:var(--g);color:var(--y)}
+.arrows svg{width:24px;height:24px}.arrows .back svg{transform:scaleX(-1)}
+.strip{display:flex;gap:clamp(20px,3vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;padding:24px var(--pad) 30px;margin:0 calc(-1*var(--pad));scrollbar-width:none;outline-offset:-6px}
+.strip::-webkit-scrollbar{display:none}
+.card{flex:none;margin:0;scroll-snap-align:center}
+.card .tilt{transform:rotate(var(--r,-1.6deg));transition:transform .45s}
+.card:hover .tilt{transform:rotate(0) translateY(-6px)}
+.card img{height:clamp(280px,32vw,460px);width:auto;max-width:84vw;object-fit:cover;border:10px solid #fff;border-radius:24px;box-shadow:0 20px 40px rgba(11,61,31,.3)}
+.card figcaption{margin-top:16px;font-size:16px;font-weight:500;max-width:30ch}
+.card figcaption b{display:block;font:400 clamp(26px,2.4vw,34px)/1.1 'Kaushan Script',cursive}
+.motion .spots{height:calc(100svh + var(--sx,0px));padding:0;overflow:clip}
+.motion .hzpin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 2svh;overflow:hidden}
+.motion .spots-top{width:100%;padding:0 var(--pad);margin-bottom:clamp(6px,1.6vw,20px)}
+.motion .arrows{display:none}
+.motion .strip{overflow:visible;scroll-snap-type:none;margin:0;padding:18px var(--pad) 8px;transform:translate3d(calc(var(--hp,0) * var(--sx,0px) * -1),0,0);will-change:transform}
+.motion .card .tilt{rotate:calc((var(--hp,0) - .5) * var(--rr,-10deg))}
+@media(orientation:landscape) and (max-height:520px){
+  .motion .spots{height:auto;padding:clamp(72px,9vw,140px) var(--pad);overflow:hidden}
+  .motion .hzpin{position:static;height:auto;display:block;padding:0;overflow:visible}
+  .motion .spots-top{padding:0}
+  .motion .arrows{display:flex}
+  .motion .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:24px var(--pad) 30px;transform:none}
+}
+</style>
+<section class="band spots" id="spots">
+  <i class="wv" style="--wv:#A6E22E" aria-hidden="true"></i>
+  <div class="hzpin">
+    <div class="wrap spots-top rise">
+      <div><p class="kick"><svg aria-hidden="true"><use href="#crown"/></svg>Spotted</p><h2 class="poster">Where BUBBA goes.</h2></div>
+      <div class="arrows"><button class="back" type="button" id="prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" id="next" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photos of BUBBA">
+      <figure class="card rise" style="--rr:12deg"><div class="tilt"><img src="img/netbag.jpg" width="1800" height="1180" alt="BUBBA in a net bag full of limes"></div><figcaption><b>In the net bag.</b>Buried in limes, cold to the touch.</figcaption></figure>
+      <figure class="card rise" style="--r:1.4deg;--rr:-10deg"><div class="tilt"><img src="img/ice.jpg" width="1600" height="730" alt="Three bottles of BUBBA in an ice bucket by a pool"></div><figcaption><b>On ice, by the pool.</b>Three bottles, one bucket, no plans.</figcaption></figure>
+      <figure class="card rise" style="--r:-1deg;--rr:14deg"><div class="tilt"><img src="img/three.jpg" width="1200" height="1429" alt="Three bottles of BUBBA with a splash and lime slices"></div><figcaption><b>Splash.</b>What happens when you put three in a row.</figcaption></figure>
+      <figure class="card rise" style="--r:1.8deg;--rr:-12deg"><div class="tilt"><img src="img/fridge.jpg" width="1600" height="844" alt="A shop fridge filled with BUBBA bottles"></div><figcaption><b>In the shop fridge.</b>Lined up, waiting for you.</figcaption></figure>
+      <figure class="card rise" style="--r:-1.4deg;--rr:10deg"><div class="tilt"><img src="img/skate-photo.jpg" width="1800" height="1191" alt="A bottle of BUBBA on a skateboard"></div><figcaption><b>On the deck.</b>Going nowhere fast.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- questions ---------- */
+.faq{background:var(--c);color:var(--g);overflow:hidden}
+.faq .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fb{position:absolute;z-index:0;bottom:-140px;left:var(--x);width:var(--s);height:var(--s);opacity:.6}
+.motion .fb{animation:fb var(--d,16s) var(--dl,0s) linear infinite}
+@keyframes fb{to{transform:translate(var(--w,30px),-1500px)}}
+.qs details{border-top:2px solid rgba(11,61,31,.2)}.qs details:last-child{border-bottom:2px solid rgba(11,61,31,.2)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:14px 0;font-weight:700;font-size:clamp(18px,1.6vw,22px)}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23E9F6C9' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs summary:focus-visible{outline:3px solid var(--g);outline-offset:4px;border-radius:6px}
+.qs p{margin:0 0 22px;max-width:60ch}
+.motion .qs details{opacity:0;translate:60px 0;transition:opacity .6s calc(.15s + var(--q,0)*.09s),translate .9s calc(.15s + var(--q,0)*.09s) cubic-bezier(.2,.8,.2,1)}
+.motion .qs.in details{opacity:1;translate:0 0}
+.motion .qs details::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
+.motion .qs details[open]::details-content{block-size:auto}
+@media(max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="faq">
+  <i class="wv" style="--wv:#F4F560" aria-hidden="true"></i>
+  <span class="gb fb" style="--x:4%;--s:120px;--d:19s;--dl:-3s" aria-hidden="true"></span><span class="gb fb" style="--x:22%;--s:46px;--d:13s;--dl:-9s;--w:-24px" aria-hidden="true"></span><span class="gb fb" style="--x:41%;--s:80px;--d:17s;--dl:-12s" aria-hidden="true"></span><span class="gb fb" style="--x:63%;--s:34px;--d:11s;--dl:-2s;--w:-40px" aria-hidden="true"></span><span class="gb fb" style="--x:78%;--s:140px;--d:22s;--dl:-15s;--w:20px" aria-hidden="true"></span><span class="gb fb" style="--x:92%;--s:58px;--d:15s;--dl:-6s;--w:-30px" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="rise"><p class="kick"><svg aria-hidden="true"><use href="#crown"/></svg>Questions</p><h2 class="poster">Good to know.</h2><p class="lede">Something missing? Ask us on Instagram and we will add it here.</p></div>
+    <div class="qs rise" style="--dl:.12s">
+      <details open style="--q:0"><summary>What is BUBBA?</summary><p>BUBBA is a youthful, trendy and slightly playful carbonated juice drink, sold in clear glass bottles with a gold crown cap.</p></details>
+      <details style="--q:1"><summary>How many colours are there?</summary><p>Six: Wild, Chill, Sunny, Loud, Easy and Fresh. Each one has its own colour, and you can see it right through the glass.</p></details>
+      <details style="--q:2"><summary>How should I serve it?</summary><p>Cold. Straight from the fridge or a bucket of ice, then pop the crown cap with a bottle opener.</p></details>
+      <details style="--q:3"><summary>Where is BUBBA from?</summary><p>BUBBA is based in Gyumri, Armenia.</p></details>
+      <details style="--q:4"><summary>How do I get BUBBA for my shop or café?</summary><p>Email bubbadrink@gmail.com or call +374 94 723 788 and tell us where you are.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- find bubba: the wordmark fills up as you arrive ---------- */
+.hi{background:var(--g);overflow:hidden;padding-bottom:0}
+.hi .poster{font-size:clamp(60px,11vw,184px);max-width:11ch}
+.cap{position:absolute;right:var(--pad);top:clamp(22px,7vw,110px);width:clamp(64px,12vw,200px);animation:wob 3.2s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 40px;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none}
+.links li{border-top:2px solid rgba(233,246,201,.3);padding-top:14px;font-size:15px;color:rgba(233,246,201,.8)}
+.links b,.links a{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:600;color:var(--c);margin-top:4px;overflow-wrap:anywhere;text-decoration:none}
+.links a:hover{color:var(--l);text-decoration:underline;text-underline-offset:5px}
+.ig{margin-top:clamp(30px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px}
+.ig .btn{color:var(--g);background:var(--y);border-color:var(--y)}.ig .btn.line{background:none;color:var(--c);border-color:var(--c)}
+.bigwm{margin:clamp(48px,7vw,110px) 0 0}
+.bigwm svg{display:block;width:100%;height:auto}
+.bigwm .lq{transform:translateY(calc((1 - var(--fp,1) * .88) * 1880px))}
+.bigwm .bubs{opacity:clamp(0,calc((var(--fp,1) - .55) * 3),1)}
+.motion .bigwm .wave{animation:wavex 2.6s linear infinite}
+@keyframes wavex{to{transform:translateX(-480px)}}
+.motion .bigwm circle{animation:wbub var(--d,4s) var(--dl,0s) linear infinite}
+@keyframes wbub{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-1500px);opacity:0}}
+.road{position:relative;height:clamp(120px,12vw,190px);margin:clamp(20px,3vw,40px) calc(-1*var(--pad)) 0}
+.road img{position:absolute;bottom:-3px;left:0;width:clamp(170px,19vw,300px);transform:translateX(-110%)}
+.road.in img{animation:cruise 8s .2s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes cruise{to{transform:translateX(calc(100vw + 10%))}}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:0 calc(-1*var(--pad));padding:16px var(--pad);background:var(--l);color:var(--g);font-size:14px;font-weight:600}
+.fine p{margin:0}.fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}.fine a{text-decoration:none}.fine a:hover{text-decoration:underline}
+</style>
+<footer class="band hi" id="hi">
+  <i class="wv" style="--wv:#E9F6C9" aria-hidden="true"></i>
+  <div class="wrap">
+    <img class="cap" src="img/cap.svg" width="120" height="120" alt="">
+    <p class="kick rise" style="color:var(--l)"><svg aria-hidden="true"><use href="#crown"/></svg>Find BUBBA</p>
+    <h2 class="poster rise">Stay chill, stay fresh.</h2>
+    <ul class="links rise">
+      <li>Instagram<a href="https://www.instagram.com/bubba_drink/">@bubba_drink</a></li>
+      <li>Email<a href="mailto:bubbadrink@gmail.com">bubbadrink@gmail.com</a></li>
+      <li>Phone<b>+374 94 723 788</b></li>
+      <li>Home<b>Gyumri, Armenia</b></li>
+    </ul>
+    <div class="ig rise"><a class="btn" href="https://www.instagram.com/bubba_drink/">Follow the crew on Instagram<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn line" href="mailto:bubbadrink@gmail.com">Stock BUBBA</a></div>
+    <div class="bigwm" id="bigwm"><svg viewBox="48 -1792 4856 1838" aria-hidden="true"><defs><clipPath id="wmc"><use href="#wmp"/></clipPath></defs><use href="#wmp" fill="rgba(233,246,201,.06)" stroke="rgba(233,246,201,.45)" stroke-width="12"/><g clip-path="url(#wmc)"><g class="lq"><path class="wave" fill="#A6E22E" d="M48 -1792H6300V-1500H48Z"/><rect x="48" y="-1560" width="4856" height="2200" fill="#A6E22E"/><g class="bubs" fill="rgba(233,246,201,.6)"><circle cx="320" cy="60" r="34" style="--d:4.2s;--dl:-1s"/><circle cx="900" cy="60" r="22" style="--d:3.4s;--dl:-2.6s"/><circle cx="1460" cy="60" r="40" style="--d:4.8s;--dl:-.4s"/><circle cx="2050" cy="60" r="26" style="--d:3.8s;--dl:-3.1s"/><circle cx="2620" cy="60" r="36" style="--d:4.5s;--dl:-1.7s"/><circle cx="3240" cy="60" r="20" style="--d:3.2s;--dl:-.9s"/><circle cx="3820" cy="60" r="42" style="--d:5s;--dl:-3.6s"/><circle cx="4420" cy="60" r="28" style="--d:3.9s;--dl:-2.2s"/></g></g></g></svg></div>
+  </div>
+  <div class="road" id="road" aria-hidden="true"><img src="img/skate.webp" width="1600" height="1265" alt=""></div>
+  <div class="fine"><p>© BUBBA fizzy drink · Photos: BUBBA</p><nav aria-label="Footer"><a href="#crew">Flavours</a><a href="#story">Story</a><a href="#enjoy">How to enjoy</a><a href="#faq">FAQ</a></nav></div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement, nav = document.getElementById('nav'), hero = document.getElementById('top');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, motion = !still;
+  const BG = [...hero.querySelectorAll('.hb')], BT = [...hero.querySelectorAll('.hbt')], HC = [...hero.querySelectorAll('.hc')], HP = [...hero.querySelectorAll('.hp')];
+  const TABS = [...hero.querySelectorAll('.hl button:not(.pp)')], pp = document.getElementById('pp');
+  const inks = HC.map((c) => c.style.getPropertyValue('--k2'));
+  let cur = -1, userPaused = still, hoverPaused = false, timers = [];
+
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  function show(n) {
+    if (n === cur) return;
+    const prev = cur; cur = n;
+    timers.forEach(clearTimeout); timers = [];
+    [BG, BT, HC].forEach((L) => L.forEach((el, i) => { el.classList.remove('was'); if (i !== n && i !== prev) el.classList.remove('on'); }));
+    HP.forEach((el) => { el.classList.remove('was'); if (+el.dataset.s !== n && +el.dataset.s !== prev) el.classList.remove('on'); });
+    if (prev > -1) {
+      [BG[prev], BT[prev]].forEach((el) => { el.classList.remove('on'); el.classList.add('was'); });
+      HC[prev].classList.remove('on');
+      HP.forEach((el) => { if (+el.dataset.s === prev) { el.classList.remove('on'); el.classList.add('was'); } });
+      timers.push(setTimeout(() => { [BG[prev], BT[prev]].forEach((el) => el.classList.remove('was')); HP.forEach((el) => { if (+el.dataset.s === prev) el.classList.remove('was'); }); }, 800));
+    }
+    [BG[n], BT[n], HC[n]].forEach((el) => restart(el, 'on'));
+    HP.forEach((el) => { if (+el.dataset.s === n) restart(el, 'on'); });
+    root.style.setProperty('--navink', inks[n]); root.style.setProperty('--navbg', BG[n].style.getPropertyValue('--bg'));
+    TABS.forEach((t, i) => { t.setAttribute('aria-current', String(i === n)); });
+    const bar = TABS[n].querySelector('.bar i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  }
+  TABS.forEach((t, i) => {
+    t.querySelector('.bar i').addEventListener('animationend', () => { if (i === cur) show((cur + 1) % TABS.length); });
+    t.addEventListener('click', () => show(i));
+  });
+  function syncPause() {
+    const p = userPaused || hoverPaused || document.hidden;
+    hero.classList.toggle('paused', p);
+    pp.setAttribute('aria-pressed', String(userPaused));
+    document.getElementById('ppt').textContent = userPaused ? 'Play' : 'Pause';
+    document.getElementById('ppi').setAttribute('d', userPaused ? 'M8 5l11 7-11 7z' : 'M7 5h3v14H7zM14 5h3v14h-3z');
+  }
+  pp.addEventListener('click', () => { userPaused = !userPaused; syncPause(); });
+  if (still) pp.hidden = true;
+  if (matchMedia('(pointer: fine)').matches) {
+    const hl = document.getElementById('hl');
+    hl.addEventListener('pointerenter', () => { hoverPaused = true; syncPause(); });
+    hl.addEventListener('pointerleave', () => { hoverPaused = false; syncPause(); });
+  }
+  document.addEventListener('visibilitychange', syncPause);
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    show(+b.dataset.go); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  }));
+
+  const mb = document.getElementById('mb'), menu = document.getElementById('menu');
+  const behind = [...document.body.children].filter((el) => el !== nav && el !== menu && !/^(SCRIPT|STYLE)$/.test(el.tagName));
+  function setMenu(open) {
+    menu.classList.toggle('open', open); nav.classList.toggle('open', open);
+    mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    root.style.overflow = open ? 'hidden' : '';
+    behind.forEach((el) => { el.inert = open; });
+  }
+  mb.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); }, true);
+  nav.addEventListener('click', (e) => { if (menu.classList.contains('open') && e.target.closest('a')) setMenu(false); }, true);
+  [menu, nav].forEach((el) => el.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mb.focus(); }
+  }));
+  matchMedia('(max-width: 820px)').addEventListener('change', (e) => { if (!e.matches) setMenu(false); });
+
+  const loader = document.getElementById('loader');
+  const firstImgs = [...BT.map((b) => b.querySelector('img')), ...TABS.map((t) => t.querySelector('img'))];
+  const ready = Promise.all(firstImgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())));
+  Promise.race([ready, new Promise((r) => setTimeout(r, 2600))]).then(() => setTimeout(() => {
+    loader.classList.add('done'); syncPause(); show(0);
+    setTimeout(() => loader.remove(), 1000);
+  }, still ? 0 : 700));
+
+  /* ---------- cinema below the hero ---------- */
+  const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const ease = (t) => 1 - (1 - t) ** 3;
+
+  if (motion) document.querySelectorAll('h2.poster').forEach((h) => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((p) => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.append(p); return; }
+          const o = document.createElement('span'), w = document.createElement('span');
+          o.className = 'wl'; w.className = 'wi'; w.style.setProperty('--wi', i++); w.textContent = p; o.append(w); frag.append(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+    walk(h);
+  });
+
+  const crew = document.getElementById('crew'), grid = crew.querySelector('.grid'), CF = [...grid.querySelectorAll('.cf')];
+  const wide = () => innerWidth > 900;
+  let gridTop = 0, cardGeo = [];
+  function layoutDeal() {
+    gridTop = grid.offsetTop; cardGeo = CF.map((c) => [c.offsetTop, c.offsetHeight]);
+    const gx = grid.offsetLeft + grid.offsetWidth / 2, gy = grid.offsetTop + Math.min(grid.offsetHeight, innerHeight) * 0.42;
+    CF.forEach((c, i) => {
+      if (c.classList.contains('dealt')) return;
+      const cx = c.offsetLeft + c.offsetWidth / 2, cy = c.offsetTop + c.offsetHeight / 2;
+      if (wide()) {
+        c.style.setProperty('--fx', (gx - cx).toFixed(0) + 'px'); c.style.setProperty('--fy', (gy - cy).toFixed(0) + 'px');
+        c.style.setProperty('--fr', ((i % 2 ? 1 : -1) * (8 + i * 3)) + 'deg'); c.style.setProperty('--dl', (i * 0.09).toFixed(2) + 's');
+      } else {
+        const left = cx < gx;
+        c.style.setProperty('--fx', (left ? -70 : 70) + 'vw'); c.style.setProperty('--fy', '14vh');
+        c.style.setProperty('--fr', (left ? -26 : 26) + 'deg'); c.style.setProperty('--dl', left ? '0s' : '.1s');
+      }
+    });
+  }
+  if (motion && matchMedia('(pointer: fine)').matches) CF.forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 10).toFixed(2)}deg) rotateY(${((x - 0.5) * 12).toFixed(2)}deg)`;
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+
+  const tk = document.getElementById('tk'), ticker = tk.parentElement;
+  let tkx = 0, tkHalf = 0, tkOn = false, tkLast = 0, vel = 0, dir = -1, lastY = scrollY, lastYT = performance.now();
+  const sizeTk = () => { tkHalf = tk.scrollWidth / 2; };
+  function tkLoop(t) {
+    if (!tkOn) return;
+    const dt = tkLast ? Math.min(50, t - tkLast) : 16; tkLast = t;
+    tkx += dir * (60 + Math.min(1600, Math.abs(vel)) * 0.8) * dt / 1000;
+    if (tkHalf) { if (tkx <= -tkHalf) tkx += tkHalf; else if (tkx > 0) tkx -= tkHalf; }
+    tk.style.transform = `translate3d(${tkx.toFixed(1)}px,0,0)`;
+    vel *= 0.9;
+    requestAnimationFrame(tkLoop);
+  }
+  if (motion) {
+    tk.append(...[...tk.children].map((n) => n.cloneNode(true)));
+    new IntersectionObserver(([e]) => { const was = tkOn; tkOn = e.isIntersecting; if (tkOn && !was) { tkLast = 0; requestAnimationFrame(tkLoop); } }).observe(ticker);
+  }
+
+  const scene = document.getElementById('scene'), stage = scene.querySelector('.stage'), SI = [...scene.querySelectorAll('.si')], MT = [...scene.querySelectorAll('.mate')];
+  let step = -1;
+  function sizeScene() {
+    const W = stage.clientWidth, Hs = stage.clientHeight;
+    if (!W || !Hs) return;
+    const H0 = Math.min(Hs * 0.86, 760), sw = W / 6, H1 = Math.min(sw * 0.86 / 0.2873, Hs * 0.6), st = stage.style;
+    st.setProperty('--H0', H0.toFixed(1) + 'px'); st.setProperty('--H1', H1.toFixed(1) + 'px');
+    st.setProperty('--k1', (H1 / H0).toFixed(4)); st.setProperty('--dx', (sw / 2 - W / 2).toFixed(1) + 'px');
+    MT.forEach((m, i) => m.style.setProperty('--cx', (sw * (i + 1.5)).toFixed(1) + 'px'));
+  }
+  function sceneAt(p) {
+    const s1 = cl(p / 0.26), s2 = cl((p - 0.33) / 0.2), s3 = cl((p - 0.66) / 0.28);
+    const a = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+    if (a !== step) { step = a; SI.forEach((s, i) => s.classList.toggle('on', i === a)); }
+    scene.classList.toggle('popped', p >= 0.38);
+    scene.classList.toggle('s3', s3 > 0.02);
+    const w = p >= 0.33 && p < 0.38 ? (p - 0.33) / 0.05 : 0, st = scene.style;
+    st.setProperty('--s1', s1.toFixed(3)); st.setProperty('--s2', s2.toFixed(3)); st.setProperty('--s3', s3.toFixed(3));
+    st.setProperty('--cold', (s1 * (1 - s2)).toFixed(3)); st.setProperty('--sun', (s2 * (1 - s3) * 0.85).toFixed(3));
+    st.setProperty('--fro', (s1 * (1 - 0.55 * s2) * (1 - s3)).toFixed(3)); st.setProperty('--e3', ease(s3).toFixed(4));
+    st.setProperty('--wob', (Math.sin(w * 42) * 5 * w).toFixed(2) + 'deg');
+    MT.forEach((m, k) => m.style.setProperty('--m', ease(cl(s3 * 1.5 - k * 0.1)).toFixed(4)));
+  }
+  if (motion) new IntersectionObserver(([e]) => scene.classList.toggle('live', e.isIntersecting)).observe(scene);
+
+  const spots = document.getElementById('spots'), strip = document.getElementById('strip'), hzpin = spots.querySelector('.hzpin');
+  let spotsPinned = false;
+  function sizeSpots() {
+    spotsPinned = motion && getComputedStyle(hzpin).position === 'sticky';
+    spots.style.setProperty('--sx', (spotsPinned ? Math.max(0, strip.scrollWidth - strip.clientWidth) : 0) + 'px');
+  }
+
+  const bigwm = document.getElementById('bigwm'), wave = bigwm.querySelector('.wave');
+  let wd = 'M48 -1792';
+  for (let x = 48; x < 48 + 4856 + 960; x += 480) wd += ' q120 -64 240 0 t240 0';
+  wave.setAttribute('d', wd + ' V-1500 H48 Z');
+  if (motion) bigwm.style.setProperty('--fp', '0');
+
+  const track = document.getElementById('track'), lit = document.getElementById('lit');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+    nav.classList.toggle('solid', scrollY > vh * 0.82);
+    if (!motion) return;
+    const rT = track.getBoundingClientRect(), rL = lit.getBoundingClientRect(), rC = crew.getBoundingClientRect();
+    const rS = scene.getBoundingClientRect(), rP = spots.getBoundingClientRect(), rB = bigwm.getBoundingClientRect();
+    const near = (r) => r.bottom > -200 && r.top < vh + 200;
+    if (near(rT)) track.style.setProperty('--tp', cl((vh - rT.top) / (vh + rT.height)).toFixed(3));
+    if (near(rL)) lit.style.setProperty('--sp', cl((vh * 0.86 - rL.top) / (rL.height + vh * 0.36)).toFixed(3));
+    if (near(rC)) {
+      if (wide()) { if (rC.top + gridTop < vh * 0.8) CF.forEach((c) => c.classList.add('dealt')); }
+      else CF.forEach((c, i) => { if (rC.top + cardGeo[i][0] < vh * 0.9) c.classList.add('dealt'); });
+      CF.forEach((c, i) => { const mid = rC.top + cardGeo[i][0] + cardGeo[i][1] / 2; c.style.setProperty('--py', ((mid - vh / 2) / vh * -34).toFixed(1) + 'px'); });
+    }
+    if (rS.bottom > 0 && rS.top < vh) sceneAt(cl(-rS.top / Math.max(1, rS.height - vh)));
+    else if (rS.top >= vh && step !== 0) sceneAt(0);
+    else if (rS.bottom <= 0 && step !== 2) sceneAt(1);
+    if (spotsPinned && rP.bottom > 0 && rP.top < vh) spots.style.setProperty('--hp', cl(-rP.top / Math.max(1, rP.height - vh)).toFixed(4));
+    if (near(rB)) bigwm.style.setProperty('--fp', cl((vh - rB.top) / (rB.height + 160)).toFixed(3));
+  }
+  function measure() {
+    if (motion) { layoutDeal(); sizeTk(); sizeScene(); }
+    sizeSpots(); update();
+  }
+  addEventListener('scroll', () => {
+    const now = performance.now(), dy = scrollY - lastY;
+    if (dy) { vel = dy / Math.max(8, now - lastYT) * 1000; dir = dy > 0 ? -1 : 1; }
+    lastY = scrollY; lastYT = now;
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+
+  const seen = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rise, .road').forEach((el) => seen.observe(el));
+
+  const step1 = (d) => { const c = strip.querySelector('.card'); const w = c ? c.getBoundingClientRect().width + 32 : 320; strip.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' }); };
+  document.getElementById('prev').addEventListener('click', () => step1(-1));
+  document.getElementById('next').addEventListener('click', () => step1(1));
+  strip.addEventListener('keydown', (e) => {
+    if (spotsPinned) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); step1(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step1(-1); }
+  });
+}
+</script>
+</body>
+</html>

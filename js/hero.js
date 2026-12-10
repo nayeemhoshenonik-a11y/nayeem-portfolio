@@ -23,6 +23,10 @@
     st.classList.add('show');
   }
   function statusHide(ms) { clearTimeout(stTimer); stTimer = setTimeout(function () { if (st) st.classList.remove('show'); }, ms || 0); }
+  // the pill belongs to the first screen: once you scroll on, it steps out of the way
+  function away() { root.classList.toggle('hx-away', W.scrollY > W.innerHeight * 0.6); }
+  W.addEventListener('scroll', away, { passive: true });
+  away();
 
   /* local time in Bangladesh */
   var fmt = null;

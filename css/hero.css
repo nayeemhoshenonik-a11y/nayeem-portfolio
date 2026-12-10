@@ -119,6 +119,7 @@ html.hx-building .hx-box{animation:none}
 /* status pill under the build */
 .hx-status{position:fixed;z-index:60;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 12px;border-radius:999px;background:#121318;color:#E8E9EF;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .hx-status.show{opacity:1;transform:translate(-50%,0)}
+.hx-away .hx-status.show{opacity:0;transform:translate(-50%,14px)}
 .hx-dot{width:11px;height:11px;flex:none;border-radius:50%;border:2px solid #4A4C57;border-top-color:#fff;animation:hx-spin .8s linear infinite}
 .hx-status.ok .hx-dot{border:0;background:#22C55E;animation:none}
 @keyframes hx-spin{to{transform:rotate(360deg)}}

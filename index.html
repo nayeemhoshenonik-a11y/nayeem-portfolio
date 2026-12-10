@@ -16,6 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sector.css">
+<link rel="stylesheet" href="css/layers.css">
+<link rel="stylesheet" href="css/cinema.css">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/hero.css">
 <script>
@@ -203,69 +205,158 @@
 </section>
 <!-- SECTORS:END -->
 
-<!-- 03 SERVICE FLIP -->
-<section id="services" class="sv" style="position: relative; overflow: hidden; height: clamp(620px, 54vw, 800px); background: #CFE07A; color: #111318">
-<div style="position: absolute; z-index: 3; top: 28px; left: clamp(20px, 5vw, 80px); right: clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; align-items: baseline">
-<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">03 / What I do — service flip</h2>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px"><span id="svNum">01</span> <span style="color: #111318A6">/ 06</span></span>
+<!-- 03 WHAT I DO: one site, pulled apart into six layers (css/layers.css, js/main.js) -->
+<section id="services" class="ly" aria-labelledby="lyTitle">
+<div class="ly-pin">
+<div class="ly-head">
+<p class="ly-kick">03 / What I do</p>
+<h2 id="lyTitle">One site.<br>Six layers.</h2>
+<p class="ly-lead">Every site I build is a stack of these six services. Scroll to pull it apart.</p>
 </div>
 
-<div data-slide="1"><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">3D</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">WEB</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">3D Animated Websites</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Three.js · WebGL · Motion</p></div>
-</div></div>
-<div data-slide="2" hidden><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">UI</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">UX</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">Custom Website Design</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">UI/UX · Responsive · Brand</p></div>
-</div></div>
-<div data-slide="3" hidden><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">SOFT</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">WARE</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">Software Development</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Laravel · PHP · MySQL</p></div>
-</div></div>
-<div data-slide="4" hidden><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">RUN</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">OPS</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">Running Software Solutions</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Business tools in daily use</p></div>
-</div></div>
-<div data-slide="5" hidden><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">SHOP</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">FLOW</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">Online Stores</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Product, cart &amp; checkout flows</p></div>
-</div></div>
-<div data-slide="6" hidden><div style="position: absolute; inset: 0; z-index: 1">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; perspective: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 10.5vw, 160px); line-height: 0.9; letter-spacing: -0.05em"><span style="flex: 1; text-align: right; animation: inL .9s cubic-bezier(.2,.8,.2,1) both">WEB</span><span style="flex: 0 0 clamp(110px, 22vw, 330px)"></span><span style="flex: 1; text-align: left; animation: inR .9s cubic-bezier(.2,.8,.2,1) both">CARE</span></div>
-<div style="position: absolute; left: clamp(20px, 5vw, 80px); bottom: max(32px, calc(150px - 8vw)); max-width: 320px; animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) .15s both"><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">Website Management</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Updates · Speed · Security</p></div>
-</div></div>
+<div class="ly-stage" aria-hidden="true">
+<div class="ly-stack">
+<div class="ly-floor"></div>
 
-<div aria-hidden="true" style="position: absolute; z-index: 2; left: 50%; top: 50%; width: clamp(140px, 18vw, 260px); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); perspective: 1100px; pointer-events: none">
-<div style="position: absolute; left: 12%; right: 12%; bottom: -42%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, #00000052, transparent)"></div>
-<div style="--s: clamp(140px, 18vw, 260px); position: absolute; inset: 0; transform-style: preserve-3d; animation: cube 18s linear infinite">
-<img src="assets/img/strata.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: inset 0 0 0 2px #FFFFFF40; transform: rotateY(0deg) translateZ(calc(var(--s) / 2))">
-<img src="assets/img/volta.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; transform: rotateY(90deg) translateZ(calc(var(--s) / 2))">
-<img src="assets/img/crosta.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; transform: rotateY(180deg) translateZ(calc(var(--s) / 2))">
-<img src="assets/img/bm-shell.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; transform: rotateY(-90deg) translateZ(calc(var(--s) / 2))">
-<img src="assets/img/hale.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; transform: rotateX(90deg) translateZ(calc(var(--s) / 2))">
-<img src="assets/img/verdant.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; transform: rotateX(-90deg) translateZ(calc(var(--s) / 2))">
+<div class="ly-l" style="--i:0;--c:#9DBB1F">
+<div class="ly-face fc">
+<div class="fc-gauge"><svg viewBox="0 0 160 90"><path d="M12 82a68 68 0 0 1 136 0" fill="none" stroke="#CFE07A33" stroke-width="10" stroke-linecap="round"/><path d="M12 82a68 68 0 0 1 120-44" fill="none" stroke="#CFE07A" stroke-width="10" stroke-linecap="round"/><path d="M80 82 128 44" stroke="#F2F0EB" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="82" r="8" fill="#F2F0EB"/></svg><span>Speed</span></div>
+<div class="fc-ico fc-shield"><svg viewBox="0 0 48 56"><path d="M24 3 44 10v16c0 13-8.5 22-20 27C12.5 48 4 39 4 26V10z" fill="#CFE07A1F" stroke="#CFE07A" stroke-width="3" stroke-linejoin="round"/><path d="m15 28 6.5 6.5L34 22" fill="none" stroke="#CFE07A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Security</span></div>
+<div class="fc-ico fc-sync"><svg viewBox="0 0 52 52"><path d="M43 21A18 18 0 0 0 10 16M9 31a18 18 0 0 0 33 5" fill="none" stroke="#CFE07A" stroke-width="3.5" stroke-linecap="round"/><path d="M44 8v13H31M8 44V31h13" fill="none" stroke="#CFE07A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Updates</span></div>
+<svg class="fc-beat" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 30h120l10-18 12 34 12-40 10 24h60l8-10 9 16 8-6h151" fill="none" stroke="#CFE07A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="fc-row"><span>SSL</span><span>Backups</span><span>Uptime</span></div>
 </div>
+<i class="ly-tag"><b>06</b><span>Care</span></i>
 </div>
 
-<div style="position: absolute; z-index: 3; right: clamp(20px, 5vw, 80px); bottom: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
-<div id="svDots" style="display: flex; gap: 4px"></div>
-<a href="#contact" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 14px; background: #111318; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Start a project ↗</a>
+<div class="ly-l" style="--i:1;--c:#1FAF7A">
+<div class="ly-face fo">
+<div class="fo-side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<b class="fo-h">Today</b><span class="fo-pill">Daily</span>
+<div class="fo-kpis"><div><span>Orders</span><svg viewBox="0 0 100 30"><path d="M0 24 18 18 34 21 52 10 70 14 86 5 100 8" fill="none" stroke="#1FAF7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Due</span><svg viewBox="0 0 100 30"><path d="M0 8 20 12 38 9 56 18 72 15 88 22 100 20" fill="none" stroke="#F0A12A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span>Stock</span><svg viewBox="0 0 100 30"><path d="M0 16 16 14 32 19 50 12 66 15 84 10 100 13" fill="none" stroke="#3B5BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="fo-chart"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:51%"></i><i style="--h:80%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:70%"></i><span>S M T W T F S</span></div>
+<div class="fo-table"><p><i></i><b class="ok">Paid</b></p><p><i></i><b class="due">Due</b></p><p><i></i><b class="ok">Paid</b></p><p><i></i><b class="sent">Sent</b></p></div>
+</div>
+<i class="ly-tag"><b>05</b><span>Business tools</span></i>
+</div>
+
+<div class="ly-l" style="--i:2;--c:#7B5CFF">
+<div class="ly-face fs">
+<div class="fs-bar"><i></i><i></i><i></i><span>OrderController.php</span></div>
+<pre class="fs-code"><span class="g">1</span><span class="k">class</span> <span class="t">OrderController</span> <span class="k">extends</span> <span class="t">Controller</span>
+<span class="g">2</span>{
+<span class="g">3</span>  <span class="k">public function</span> <span class="f">store</span>(<span class="t">Request</span> <span class="v">$request</span>)
+<span class="g">4</span>  {
+<span class="g">5</span>    <span class="v">$order</span> = <span class="t">Order</span>::<span class="f">create</span>(<span class="v">$request</span>-><span class="f">validated</span>());
+<span class="g">6</span>    <span class="f">event</span>(<span class="k">new</span> <span class="t">OrderPlaced</span>(<span class="v">$order</span>));
+<span class="g">7</span>    <span class="k">return new</span> <span class="t">OrderResource</span>(<span class="v">$order</span>);
+<span class="g">8</span>  }
+<span class="g">9</span>}</pre>
+<div class="fs-db"><i></i><i></i><i></i></div>
+<div class="fs-chips"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+</div>
+<i class="ly-tag"><b>04</b><span>Software</span></i>
+</div>
+
+<div class="ly-l" style="--i:3;--c:#F5B800">
+<div class="ly-face fe">
+<div class="fe-top"><b></b><span></span><i>2</i></div>
+<div class="fe-cards">
+<div style="--bg:#FFF1C9"><span class="fe-bottle"></span><b></b><s></s><em>+ Add</em></div>
+<div style="--bg:#E4ECFF"><span class="fe-can"></span><b></b><s></s><em>+ Add</em></div>
+<div style="--bg:#FFE3DA"><span class="fe-bag"></span><b></b><s></s><em>+ Add</em></div>
+</div>
+<div class="fe-steps"><i class="on"></i><i class="on"></i><i></i></div>
+<span class="fe-go">Checkout →</span>
+</div>
+<i class="ly-tag"><b>03</b><span>Online store</span></i>
+</div>
+
+<div class="ly-l" style="--i:4;--c:#FF6B4A">
+<div class="ly-face fd">
+<b class="fd-aa">Aa</b>
+<span class="fd-font">Bricolage · 800</span>
+<div class="fd-scale"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="fd-img"><i></i><i></i><i></i><i></i></div>
+<span class="fd-gap">24</span>
+<div class="fd-sw"><i></i><i></i><i></i><i></i><i></i></div>
+<span class="fd-cur"><svg viewBox="0 0 24 24"><path d="M3 2 20 11l-7.5 2L9 21z" fill="#15171C" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Nayeem</b></span>
+</div>
+<i class="ly-tag"><b>02</b><span>Design</span></i>
+</div>
+
+<div class="ly-l" style="--i:5;--c:#3B5BFF">
+<div class="ly-face ft">
+<div class="ft-bar"><i></i><i></i><i></i><span></span></div>
+<b class="ft-h">Made<br>to move.</b>
+<span class="ft-p"></span>
+<span class="ft-btn">Explore ↗</span>
+<span class="ft-orb"><i class="back"></i><b></b><i class="front"></i></span>
+<span class="ft-dust"></span>
+</div>
+<i class="ly-tag"><b>01</b><span>3D motion</span></i>
+</div>
+</div>
+<p class="ly-hint">Scroll to pull it apart <span>↓</span></p>
+</div>
+
+<div class="ly-info">
+<ol class="ly-list">
+<li style="--c:#3B5BFF"><button type="button"><span class="n">01</span><span class="h">3D Animated Websites</span></button><div class="ly-more"><div><p class="tags">Three.js · WebGL · Motion</p><p>The top layer, the one people remember: things that turn, pour and move as you scroll.</p></div></div></li>
+<li style="--c:#FF6B4A"><button type="button"><span class="n">02</span><span class="h">Custom Website Design</span></button><div class="ly-more"><div><p class="tags">UI/UX · Responsive · Brand</p><p>Layout, type and colour drawn around your brand, then checked on every screen size.</p></div></div></li>
+<li style="--c:#F5B800"><button type="button"><span class="n">03</span><span class="h">Online Stores</span></button><div class="ly-more"><div><p class="tags">Product, cart &amp; checkout flows</p><p>Product pages, a cart and a checkout that make buying feel simple.</p></div></div></li>
+<li style="--c:#7B5CFF"><button type="button"><span class="n">04</span><span class="h">Software Development</span></button><div class="ly-more"><div><p class="tags">Laravel · PHP · MySQL</p><p>The engine underneath: logins, orders, data and everything the screens need.</p></div></div></li>
+<li style="--c:#1FAF7A"><button type="button"><span class="n">05</span><span class="h">Running Software Solutions</span></button><div class="ly-more"><div><p class="tags">Business tools in daily use</p><p>Tools for the business side of the day: sales, dues and stock in one place.</p></div></div></li>
+<li style="--c:#9DBB1F"><button type="button"><span class="n">06</span><span class="h">Website Management</span></button><div class="ly-more"><div><p class="tags">Updates · Speed · Security</p><p>After launch: updates, speed checks, backups and security, so it keeps running.</p></div></div></li>
+</ol>
+<div class="ly-foot">
+<span class="ly-count" aria-hidden="true"><b>00</b> / 06</span>
+<span class="ly-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<a class="ly-cta" href="#contact">Start a project ↗</a>
+</div>
+</div>
 </div>
 </section>
 
-<!-- 04 THE RACK: every project on a rail -->
-<section id="rack" style="position: relative; background: #050506; color: #FFFFFF; padding-top: clamp(64px, 7vw, 100px)">
-<div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8">04 / The rack</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.92; letter-spacing: -0.04em; text-align: center">Work that speaks.</h2>
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #B9BCC8"><span data-count>26</span> pieces · hover to play · tap to open</p>
+<!-- 04 NOW SHOWING: every project on the big screen (css/cinema.css, js/main.js) -->
+<section id="rack" class="cn" aria-labelledby="cnTitle">
+<div class="cn-head rv">
+<p class="cn-k">04 / Now showing</p>
+<h2 id="cnTitle">Work that speaks.</h2>
+<p class="cn-k"><span data-count>26</span> films · swipe the reel · tap the screen</p>
 </div>
-<div class="rk" style="position: relative; overflow-x: auto; overflow-y: hidden; margin-top: clamp(48px, 6vw, 80px); padding: 0 clamp(20px, 5vw, 80px) 110px">
-<div id="rackTrack" style="position: relative; display: flex; gap: 30px; width: max-content; padding: 20px 40px 0">
-<div aria-hidden="true" style="position: absolute; top: 12px; left: 0; right: 0; height: 10px; border-radius: 6px; background: linear-gradient(180deg, #FFFFFF 0%, #B7BCC4 40%, #5C6169 60%, #D8DCE1 100%); box-shadow: 0 6px 16px #00000099"></div>
-<div aria-hidden="true" style="position: absolute; top: 4px; left: -6px; width: 14px; height: 26px; border-radius: 4px; background: linear-gradient(90deg, #8A9098, #FFFFFF, #8A9098)"></div>
-<div aria-hidden="true" style="position: absolute; top: 4px; right: -6px; width: 14px; height: 26px; border-radius: 4px; background: linear-gradient(90deg, #8A9098, #FFFFFF, #8A9098)"></div>
+
+<div class="cn-hall">
+<div class="cn-glow" aria-hidden="true"></div>
+<div class="cn-curtain cn-cl" aria-hidden="true"></div>
+<div class="cn-curtain cn-cr" aria-hidden="true"></div>
+<div class="cn-board" aria-hidden="true"><span class="cn-now">Now showing</span><span class="cn-tiles" id="cnTiles"></span></div>
+<div class="cn-room">
+<div class="cn-beam" aria-hidden="true"><canvas id="cnDust"></canvas></div>
+<button type="button" class="cn-screen" id="cnScreen" aria-label="Watch it big">
+<span class="cn-film" id="cnFilm"></span>
+<span class="cn-grain" aria-hidden="true"></span>
+<span class="cn-leader" id="cnLeader" aria-hidden="true"><i></i><b>01</b></span>
+<span class="cn-big" aria-hidden="true">Watch big ↗</span>
+</button>
 </div>
+<div class="cn-seats" aria-hidden="true">
+<div class="cn-row r1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cn-row r2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+
+<div class="cn-reel">
+<button type="button" class="cn-arrow" data-d="-1" aria-label="Previous film"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="cn-strip" id="cnStrip" role="group" aria-label="All projects"></div>
+<button type="button" class="cn-arrow" data-d="1" aria-label="Next film"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="cn-info" aria-live="polite">
+<p class="cn-meta"><span id="cnNum">Reel 01</span><span id="cnCat"></span></p>
+<h3 class="cn-name" id="cnName"></h3>
+<p class="cn-d" id="cnDesc"></p>
+<div class="cn-acts"><a id="cnCase" class="cn-b light" href="#rack">Case study</a><a id="cnGo" class="cn-b" href="#rack" hidden>Explore the site ↗</a><button type="button" id="cnBig" class="cn-b">Watch big ↗</button></div>
 </div>
 <div style="overflow: hidden; background: #3B5BFF; padding: 14px 0">
 <div class="mq" style="display: flex; width: max-content; gap: 34px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF">

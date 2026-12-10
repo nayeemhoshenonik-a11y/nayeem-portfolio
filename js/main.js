@@ -230,47 +230,232 @@
   }
   setFilter('all');
 
-  // ---------------------------------------------------------------- service flip
-  var SV = ['#CFE07A', '#FFB59A', '#A9CFFF', '#C9B8FF', '#FFD66B', '#95E3C5'];
-  var svSec = $('#services'), slides = document.querySelectorAll('[data-slide]'), svDots = $('#svDots'), sv = 0, touchS = 0;
-  for (var d = 0; d < 6; d++) {
-    (function (j) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Show service ' + (j + 1));
-      b.style.cssText = 'width: 34px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center';
-      b.innerHTML = '<span style="display: block; width: 100%; height: 4px; border-radius: 2px; background: #111318; opacity: ' + (j === 0 ? 1 : 0.25) + '; transition: opacity .4s"></span>';
-      b.addEventListener('click', function () { touchS = Date.now(); showSvc(j); });
-      svDots.appendChild(b);
-    })(d);
-  }
-  function showSvc(j) {
-    sv = j;
-    Array.prototype.forEach.call(slides, function (s, k) { s.hidden = k !== j; });
-    Array.prototype.forEach.call(svDots.children, function (b, k) { b.firstChild.style.opacity = k === j ? 1 : 0.25; });
-    svSec.style.background = SV[j];
-    $('#svNum').textContent = pad(j + 1);
-  }
-  if (!reduce) setInterval(function () { if (Date.now() - touchS < 9000) return; showSvc((sv + 1) % 6); }, 3600);
+  // ---------------------------------------------------------------- 03 what I do: one site, pulled apart into six layers
+  // Scrolling drives it: --e goes from 0 (one flat site) to 1 (layers apart), then the stack opens over each service in turn.
+  var lyTick = null;
+  (function () {
+    var sec = $('#services');
+    if (!sec || reduce) return;
+    var layers = Array.prototype.slice.call(sec.querySelectorAll('.ly-l')).sort(function (a, b) {
+      return parseFloat(b.style.getPropertyValue('--i')) - parseFloat(a.style.getPropertyValue('--i'));
+    }); // [0] is the top layer: service 01
+    var items = Array.prototype.slice.call(sec.querySelectorAll('.ly-list li'));
+    var bars = Array.prototype.slice.call(sec.querySelectorAll('.ly-bars i'));
+    var count = $('.ly-count b', sec);
+    var TINT = ['#E4EAFF', '#FFE6DC', '#FFF1C7', '#ECE5FF', '#DAF3E8', '#EDF3CF'];
+    var A = 0.04, B = 0.27, C = 0.94; // apart between A and B; six services between B and C
+    var vis = false, shown = -1, cur = -1, focus = null, gap = layers.map(function () { return -0.5; });
+    sec.classList.add('live');
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: '240px 0px' }).observe(sec);
+    else vis = true;
+    function progress() {
+      var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
+      return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function set(el, k, v) { el.__s = el.__s || {}; if (el.__s[k] !== v) { el.__s[k] = v; el.style.setProperty(k, v); } }
+    function activate(j) {
+      if (j === cur) return;
+      cur = j;
+      items.forEach(function (li, k) { li.classList.toggle('on', k === j); });
+      layers.forEach(function (l, k) { l.classList.toggle('on', k === j); });
+      focus = null;
+      bars.forEach(function (b, k) { b.classList.toggle('on', k <= j); });
+      count.textContent = pad(j + 1);
+      sec.style.setProperty('--tint', TINT[j]);
+    }
+    items.forEach(function (li, j) {
+      li.querySelector('button').addEventListener('click', function () {
+        var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
+        window.scrollTo({ top: window.scrollY + r.top + (B + (j + 0.5) / 6 * (C - B)) * span, behavior: 'smooth' });
+      });
+    });
+    lyTick = function (force) {
+      if (!vis && !force) return;
+      var p = progress();
+      shown = shown < 0 || force ? p : shown + (p - shown) * 0.16;
+      if (Math.abs(p - shown) < 0.0004) shown = p;
+      var e = ease(Math.min(1, Math.max(0, (shown - A) / (B - A))));
+      var j = Math.min(5, Math.max(0, Math.floor((shown - B) / (C - B) * 6)));
+      activate(j);
+      set(sec, '--e', e.toFixed(4));
+      // the others fade back once the services start coming out one by one
+      var f = shown > B - 0.02;
+      if (f !== focus) { focus = f; layers.forEach(function (l, k) { l.classList.toggle('dim', f && k !== j); }); }
+      // the layers above the active one rise and the rest settle, so a gap opens over it
+      layers.forEach(function (l, k) {
+        var want = k < j ? 0.5 : -0.5;
+        gap[k] += (want - gap[k]) * 0.14;
+        if (Math.abs(want - gap[k]) < 0.003) gap[k] = want;
+        set(l, '--k', gap[k].toFixed(3));
+      });
+    };
+    lyTick(true);
+  })();
 
-  // ---------------------------------------------------------------- the rack
-  var track = $('#rackTrack');
-  ALL.forEach(function (p, i) {
-    var a = document.createElement('a');
-    a.href = '#rack'; a.className = 'itm';
-    a.style.cssText = 'position: relative; flex: 0 0 auto; width: 170px; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #FFFFFF';
-    a.innerHTML = '<div style="transform-origin: 50% 0; animation: sway ' + (3.2 + (i % 5) * 0.5).toFixed(1) + 's ease-in-out ' + (-((i * 0.7) % 4)).toFixed(1) + 's infinite alternate; display: flex; flex-direction: column; align-items: center">' +
-      '<svg viewBox="0 0 80 44" width="80" height="44" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 16 V10 a6 6 0 1 1 6 -6" stroke="#D8DCE1" stroke-width="2.5"></path><path d="M40 16 L6 40 H74 Z" stroke="#C99B6D" stroke-width="4"></path></svg>' +
-      '<div class="pop" style="position: relative; width: 170px; height: 220px; margin-top: -6px; border-radius: 8px; overflow: hidden; background: #111111; box-shadow: 0 36px 50px -24px #000000; transform-origin: 50% 0"><span data-media style="position: absolute; inset: 0"></span>' +
-      '<span style="position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border-radius: 6px; background: #000000B3; font-family: \'JetBrains Mono\', monospace; font-size: 10px; letter-spacing: 0.08em">' + pad(i + 1) + '</span></div></div>' +
-      '<div class="cap" style="margin-top: 26px; text-align: center; font-family: \'JetBrains Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.6">' + esc(p.n) + '<br><span style="color: #9EA1AE">' + esc(p.c) + '</span></div>';
-    var media = a.querySelector('[data-media]');
-    media.appendChild(makeImg(p, p.n + ' preview'));
-    a.addEventListener('mouseenter', function () { if (!p.v) return; media.innerHTML = ''; media.appendChild(makeVideo(p, 'rack')); });
-    a.addEventListener('mouseleave', function () { media.innerHTML = ''; media.appendChild(makeImg(p, p.n + ' preview')); });
-    a.addEventListener('click', function (e) { e.preventDefault(); openRoom(p); });
-    track.appendChild(a);
-  });
+  // ---------------------------------------------------------------- 04 now showing: every project on the big screen
+  // One film at a time on the screen; the strip below holds every project. Swipe, drag, the arrows or a tap
+  // change the film; when a film ends and nobody has touched anything for a while, the next one rolls.
+  var dustTick = null;
+  (function () {
+    var cn = $('#rack'), strip = $('#cnStrip');
+    if (!cn || !strip || !ALL.length) return;
+    var film = $('#cnFilm'), leader = $('#cnLeader'), tiles = $('#cnTiles'), screen = $('#cnScreen');
+    var M = ALL.length, ci = -1, lastUser = 0, frames = [], seen = false, vis = false, settle = 0, cur = null;
+    var dragging = false, dragged = false, sx = 0, sl = 0;
+    ALL.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cn-fr';
+      b.setAttribute('aria-label', p.n + ', ' + p.c);
+      b.appendChild(makeImg(p, ''));
+      var s = document.createElement('span');
+      s.textContent = 'NH ' + pad(i + 1);
+      b.appendChild(s);
+      b.addEventListener('click', function () { if (dragged) return; lastUser = Date.now(); show(i, true); });
+      strip.appendChild(b); frames.push(b);
+    });
+    function nearest() {
+      var mid = strip.scrollLeft + strip.clientWidth / 2, best = ci, bd = Infinity;
+      frames.forEach(function (f, k) { var d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      return best;
+    }
+    function center(i, smooth) {
+      var f = frames[i];
+      strip.scrollTo({ left: f.offsetLeft + f.offsetWidth / 2 - strip.clientWidth / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    }
+    function board(name) {
+      tiles.textContent = '';
+      Array.from(name.toUpperCase()).forEach(function (ch, n) {
+        var t = document.createElement('i');
+        if (ch === ' ') t.className = 'sp'; else t.textContent = ch;
+        t.style.setProperty('--n', n);
+        tiles.appendChild(t);
+      });
+    }
+    var info = $('.cn-info', cn);
+    function show(i, scroll, auto) {
+      i = ((i % M) + M) % M;
+      info.setAttribute('aria-live', auto ? 'off' : 'polite'); // announce what you chose, not every film that rolls on by itself
+      if (scroll) center(i, true);
+      if (i === ci) return;
+      ci = i;
+      var p = ALL[i];
+      frames.forEach(function (f, k) { f.classList.toggle('on', k === i); if (k === i) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); });
+      cn.style.setProperty('--acc', p.acc);
+      board(p.n);
+      $('#cnNum').textContent = 'Reel ' + pad(i + 1) + ' / ' + pad(M);
+      $('#cnCat').textContent = p.c + (KIND[p.type] ? ' · ' + KIND[p.type] : '');
+      $('#cnName').textContent = p.n;
+      $('#cnDesc').textContent = p.d;
+      $('#cnCase').href = 'work/' + p.slug + '/';
+      goLink($('#cnGo'), p, 'Open live site ↗');
+      screen.setAttribute('aria-label', 'Watch ' + p.n + ' big');
+      if (seen) roll(p, i);
+      else { film.textContent = ''; film.appendChild(makeImg(p, '', 'contain')); }
+    }
+    // a leader frame with the reel number, then the new film
+    function roll(p, i) {
+      $('b', leader).textContent = pad(i + 1);
+      if (!reduce) { leader.classList.remove('go'); void leader.offsetWidth; leader.classList.add('go'); }
+      var v = p.v ? makeVideo(p, 'cinema', 'contain') : makeImg(p, '', 'contain');
+      if (reduce && p.v) { v.autoplay = false; v.removeAttribute('autoplay'); v.controls = false; } // the viewer has the controls
+      if (p.v) {
+        v.loop = false;
+        v.addEventListener('ended', function () {
+          if (cur !== v) return;
+          if (vis && !roomOpen && Date.now() - lastUser > 8000) show(ci + 1, true, true);
+          else { v.currentTime = 0; sync(v); }
+        });
+      }
+      v.style.opacity = '0';
+      v.style.transition = 'opacity .35s ease';
+      film.appendChild(v);
+      cur = v;
+      setTimeout(function () {
+        if (cur !== v) return;
+        v.style.opacity = '1';
+        Array.prototype.slice.call(film.children).forEach(function (c) {
+          if (c === v) return;
+          if (c.tagName === 'VIDEO') { if (io) io.unobserve(c); c.pause(); }
+          film.removeChild(c);
+        });
+      }, reduce ? 0 : 360);
+    }
+    strip.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (dragging) return;
+        var k = nearest();
+        if (k !== ci) { lastUser = Date.now(); show(k, false); }
+      }, 160);
+    }, { passive: true });
+    // drag the strip with a mouse; fingers and trackpads scroll it natively
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; dragged = false; sx = e.clientX; sl = strip.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx;
+      if (!dragged && Math.abs(dx) > 5) { dragged = true; strip.classList.add('drag'); }
+      if (dragged) strip.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      if (!dragged) return;
+      strip.classList.remove('drag');
+      lastUser = Date.now(); show(nearest(), true);
+      setTimeout(function () { dragged = false; }, 0);
+    });
+    strip.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); lastUser = Date.now(); show(ci + d, true);
+      frames[ci].focus({ preventScroll: true });
+    });
+    Array.prototype.forEach.call(cn.querySelectorAll('.cn-arrow'), function (b) {
+      b.addEventListener('click', function () { lastUser = Date.now(); show(ci + Number(b.getAttribute('data-d')), true); });
+    });
+    screen.addEventListener('click', function () { openRoom(ALL[ci]); });
+    $('#cnBig').addEventListener('click', function () { openRoom(ALL[ci]); });
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { center(ci, false); }, 150); });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        vis = es[0].isIntersecting;
+        if (vis && !seen) { seen = true; roll(ALL[ci], ci); }
+      }, { rootMargin: '300px 0px' }).observe(screen);
+    } else { seen = vis = true; }
+    show(0, false);
+    requestAnimationFrame(function () { center(0, false); });
+
+    // dust in the projector light
+    var cv = $('#cnDust'), ctx = cv && cv.getContext && cv.getContext('2d'), motes = [], dw = 0, dh = 0, lastD = 0;
+    if (!ctx || reduce) return;
+    for (var m = 0; m < 46; m++) {
+      motes.push({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.3, vx: (Math.random() - 0.5) * 0.0005, vy: -0.0004 - Math.random() * 0.0008, a: 0.2 + Math.random() * 0.55, t: Math.random() * 6.3 });
+    }
+    dustTick = function (now) {
+      if (!vis || now - lastD < 33) return;
+      lastD = now;
+      var w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (dw !== w || dh !== h) { dw = w; dh = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#FFF3DC';
+      motes.forEach(function (o) {
+        o.x += o.vx; o.y += o.vy; o.t += 0.04;
+        if (o.y < -0.05) { o.y = 1.05; o.x = Math.random(); }
+        if (o.x < -0.05) o.x = 1.05; else if (o.x > 1.05) o.x = -0.05;
+        ctx.globalAlpha = o.a * (0.55 + 0.45 * Math.sin(o.t));
+        ctx.beginPath(); ctx.arc(o.x * w, o.y * h, o.r, 0, 6.2832); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    };
+  })();
 
   // ---------------------------------------------------------------- studio shelf
   var T = [
@@ -419,6 +604,8 @@
       if (porEl) porEl.style.transform = 'translate3d(' + (mx * 12).toFixed(2) + 'px,' + (my * 6).toFixed(2) + 'px,0)';
     }
     if (ringVis) ringTick();
+    if (lyTick) lyTick();
+    if (dustTick) dustTick(now);
     if (draw) draw(now);
   }
   ringTick();

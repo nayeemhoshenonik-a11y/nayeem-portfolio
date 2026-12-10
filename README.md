@@ -110,7 +110,9 @@ css/hero.css          home page first screen (everything prefixed hx-)
 css/sector.css        sector pages and sector cards
 css/work.css          case study pages
 css/explore.css       walkthrough pages
-js/main.js            3D showroom ring with sector filter, service flip, rack, shelf, hero WebGL
+css/layers.css        home page "What I do": one site pulled apart into six layers as you scroll
+css/cinema.css        home page "Now showing": the cinema with the film strip of every project
+js/main.js            3D showroom ring with sector filter, the six layers, the cinema, shelf, hero WebGL
 js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
 js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording

@@ -113,9 +113,9 @@
     b.type = 'button';
     b.setAttribute('aria-label', 'Open ' + p.n);
     b.style.cssText = 'position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -0.42); width: var(--cw); padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; transform: rotateY(' + (i * step).toFixed(3) + 'deg) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; -webkit-box-reflect: below 10px linear-gradient(transparent 58%, #FFFFFF26)';
-    b.innerHTML = '<span data-frame style="display: block; padding: 7px; border-radius: 16px; background: #14151C; border: 1px solid #FFFFFF1F; box-shadow: 0 30px 60px -30px #000000">' +
+    b.innerHTML = '<span data-frame style="display: block; padding: 7px; border-radius: 16px; background: #FFFFFF; border: 1px solid #12183F26; box-shadow: 0 30px 50px -30px #12183F99">' +
       '<span data-media style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #000000"></span>' +
-      '<span style="display: flex; justify-content: space-between; gap: 8px; padding: 9px 4px 2px; text-align: left"><span style="font-family: \'Bricolage Grotesque\', sans-serif; font-weight: 700; font-size: clamp(13px, 1.1vw, 16px); color: #F2F0EB">' + esc(p.n) + '</span><span style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #8A8EA0">' + pad(i % N + 1) + '</span></span></span>';
+      '<span style="display: flex; justify-content: space-between; gap: 8px; padding: 9px 4px 2px; text-align: left"><span style="font-family: \'Bricolage Grotesque\', sans-serif; font-weight: 700; font-size: clamp(13px, 1.1vw, 16px); color: var(--ink)">' + esc(p.n) + '</span><span style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: var(--mut2)">' + pad(i % N + 1) + '</span></span></span>';
     b.querySelector('[data-media]').appendChild(makeImg(p));
     b.addEventListener('click', function () { if (suppress) return; if (i === front) openRoom(p); else goTo(i); });
     ringEl.appendChild(b);
@@ -125,7 +125,7 @@
     if (i === front) return;
     if (front >= 0) {
       var old = cards[front];
-      old.querySelector('[data-frame]').style.borderColor = '#FFFFFF1F';
+      old.querySelector('[data-frame]').style.borderColor = '#12183F26';
       var om = old.querySelector('[data-media]');
       om.innerHTML = ''; om.appendChild(makeImg(P[front % N]));
     }
@@ -134,16 +134,16 @@
     c.querySelector('[data-frame]').style.borderColor = ACCENT;
     if (p.v) { var m = c.querySelector('[data-media]'); m.innerHTML = ''; m.appendChild(makeVideo(p, 'ring')); }
     $('#spNum').textContent = pad(i % N + 1) + ' / ' + pad(N);
-    $('#spNum').style.color = p.acc;
+    $('#spNum').style.color = p.at;
     $('#spName').textContent = p.n;
     $('#spCat').textContent = p.c;
     $('#spDesc').textContent = p.d;
     var tp = $('#spType'); tp.hidden = !KIND[p.type]; tp.textContent = KIND[p.type] || '';
     var sc = secOf(p), sl = $('#spSector');
-    if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase() + ' work ↗'; sl.style.color = sc.acc; sl.hidden = false; } else sl.hidden = true;
+    if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase() + ' work ↗'; sl.style.color = sc.at; sl.hidden = false; } else sl.hidden = true;
     goLink($('#spLive'), p, 'Live site ↗');
     $('#spCase').href = 'work/' + p.slug + '/';
-    $('#spFeat').innerHTML = p.f.map(function (f) { return '<span style="padding: 6px 11px; border-radius: 999px; border: 1px solid #FFFFFF2E; font-size: 12px; color: #E4E5EA">' + esc(f) + '</span>'; }).join('');
+    $('#spFeat').innerHTML = p.f.map(function (f) { return '<span style="padding: 6px 11px; border-radius: 999px; border: 1px solid #12183F33; font-size: 12px; color: var(--body)">' + esc(f) + '</span>'; }).join('');
     $('#spGlow').style.background = 'radial-gradient(closest-side, ' + p.acc + '33, transparent)';
     var info = $('#spInfo');
     info.style.animation = 'none'; void info.offsetWidth; info.style.animation = 'swap .5s ease both';
@@ -200,11 +200,11 @@
   var chipsEl = $('#spChips'), chipBtns = [];
   var chipCss = function (on, acc) {
     return 'display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px; border-radius: 999px; cursor: pointer; font: 500 14px Inter, sans-serif; transition: background-color .3s, color .3s, border-color .3s; ' +
-      (on ? 'background: #F2F0EB; color: #0A0B0F; border: 1px solid #F2F0EB' : 'background: transparent; color: #D6D7DE; border: 1px solid #FFFFFF2E') +
+      (on ? 'background: var(--ink); color: #FFFFFF; border: 1px solid var(--ink)' : 'background: transparent; color: var(--body); border: 1px solid #12183F40') +
       '; --dot: ' + acc;
   };
   var secLink = document.createElement('a');
-  secLink.style.cssText = 'margin-left: 6px; font-size: 14px; font-weight: 600; text-decoration: none; color: #A7B5FF';
+  secLink.style.cssText = 'margin-left: 6px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--hi)';
   function setFilter(slug) {
     buildRing(slug === 'all' ? ALL.slice() : ALL.filter(function (p) { return p.sectors.indexOf(slug) >= 0; }));
     chipBtns.forEach(function (b) {
@@ -213,11 +213,11 @@
       b.style.cssText = chipCss(on, b.getAttribute('data-acc'));
     });
     var sc = SEC[slug];
-    if (sc) { secLink.href = 'sectors/' + sc.slug + '/'; secLink.textContent = 'Open the ' + sc.short.toLowerCase() + ' page ↗'; secLink.style.color = sc.acc; }
-    else { secLink.href = '#sectors'; secLink.textContent = 'All sectors ↓'; secLink.style.color = '#A7B5FF'; }
+    if (sc) { secLink.href = 'sectors/' + sc.slug + '/'; secLink.textContent = 'Open the ' + sc.short.toLowerCase() + ' page ↗'; secLink.style.color = sc.at; }
+    else { secLink.href = '#sectors'; secLink.textContent = 'All sectors ↓'; secLink.style.color = 'var(--hi)'; }
   }
   if (chipsEl) {
-    [{ slug: 'all', short: 'All work', count: ALL.length, acc: '#A7B5FF' }].concat(DATA.sectors).forEach(function (c) {
+    [{ slug: 'all', short: 'All work', count: ALL.length, acc: '#3B5BFF' }].concat(DATA.sectors).forEach(function (c) {
       if (!c.count) return;
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('data-f', c.slug); b.setAttribute('data-acc', c.acc);
@@ -487,8 +487,8 @@
       var on = b.getAttribute('data-g') === g;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.style.cssText = on
-        ? 'height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #15171C; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer'
-        : 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #2A2D35; font: 500 14px Inter, sans-serif; cursor: pointer';
+        ? 'height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer'
+        : 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--body); font: 500 14px Inter, sans-serif; cursor: pointer';
     });
   }
   PILLS.forEach(function (q) {

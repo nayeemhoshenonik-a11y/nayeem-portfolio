@@ -8,6 +8,7 @@ project and sector counts inside index.html.
 
 Run from the repository root:  python3 tools/build.py
 """
+import colorsys
 import hashlib
 import html
 import json
@@ -30,6 +31,39 @@ CHECK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="cu
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>')
 
 e = lambda t: html.escape(str(t), quote=True)
+
+
+def lum(c):
+    v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+
+
+def contrast(a, b):
+    a, b = sorted((lum(a), lum(b)), reverse=True)
+    return (a + .05) / (b + .05)
+
+
+def readable(c, on="#E8E5DC", need=4.6):
+    """A bright accent made dark enough to read as text on the site's light backgrounds. The hue stays."""
+    h, l, s = colorsys.rgb_to_hls(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    s = max(s, .55) if s > .12 else s
+    while True:
+        t = "#%02X%02X%02X" % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l, s))
+        if contrast(t, on) >= need or l <= 0:
+            return t
+        l -= .01
+
+
+def on_colour(c):
+    """Text on top of a bright accent: dark ink or white, whichever reads better."""
+    return max(("#12183F", "#FFFFFF"), key=lambda t: contrast(t, c))
+
+
+def accent(var, c):
+    """--s with --st, --sb and --on, --c with --ct, --pa with --pt (see css/sector.css)."""
+    out = f"--{var}:{c};--{ {'s': 'st', 'c': 'ct', 'pa': 'pt'}[var] }:{readable(c)}"
+    return out + (f";--sb:{readable(c, need=3.1)};--on:{on_colour(c)}" if var == "s" else "")
 
 
 def in_sector(slug):
@@ -134,7 +168,7 @@ def head(title, desc, path, image, root, extra="", og="website", fonts=FONTS):
 <meta property="og:url" content="{e(canon)}">
 <meta property="og:image" content="{e(BASE + image)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0B0F">
+<meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="{root}assets/img/favicon.png">
 {fonts}
 <link rel="stylesheet" href="{root}css/style.css">
@@ -185,7 +219,7 @@ def sector_card(s, root, idx):
 
 
 def card_html(s, root, idx, label, pic):
-    return f"""<a class="scard" href="{root}sectors/{s['slug']}/" style="--c:{s['acc']}">
+    return f"""<a class="scard" href="{root}sectors/{s['slug']}/" style="{accent('c', s['acc'])}">
 <span class="row"><span>{idx:02d}</span><b>{label}</b></span>
 {pic}
 <h3>{e(s['name'])}</h3>
@@ -195,7 +229,7 @@ def card_html(s, root, idx, label, pic):
 
 
 def other_card(root, contact_href):
-    return f"""<a class="scard other" href="{contact_href}" style="--c:#F2F0EB">
+    return f"""<a class="scard other" href="{contact_href}" style="{accent('c', '#3B5BFF')}">
 <span class="row"><span>+</span><b>Your industry</b></span>
 <h3>Not on the list?</h3>
 <p>Tell me what your business does. If I can build for it, yours can be the next page here.</p>
@@ -321,7 +355,7 @@ def sector_page(s, idx):
         live = go_button(p, root, "btn light sm", "Open live site")
         chips = "".join(f'<span class="chip">{e(f)}</span>' for f in p["f"])
         watch = "Watch it move" if p.get("v") else "View it big"
-        rows.append(f"""<article class="proj reveal" id="{p['slug']}" style="--pa:{p['acc']}">
+        rows.append(f"""<article class="proj reveal" id="{p['slug']}" style="{accent('pa', p['acc'])}">
 <div class="pm"><div class="bar"><i></i><i></i><i></i><span>{e(p['n'].lower())}</span></div>
 <div class="media" data-media="{p['slug']}"><img src="{root}{e(p['img'])}" alt="{e(p['n'])}, {e(p['c'])}" loading="lazy" style="object-position:{e(p['pos'])}"></div>
 <button type="button" class="open" data-open="{p['slug']}" aria-label="Open {e(p['n'])} big"></button></div>
@@ -360,7 +394,7 @@ def sector_page(s, idx):
     bangla = f'''<div class="bn fade" lang="bn" style="--d:.62s"><p>{e(s["bn"])}</p>
 <a href="{e(wa_link(s["bnwa"]))}">WhatsApp-এ বাংলায় লিখুন ↗</a></div>''' if s.get("bn") else ""
     return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra, fonts=FONTS_BN)}
-<body class="sp" data-root="{root}" style="--s:{s['acc']}">
+<body class="sp" data-root="{root}" style="{accent('s', s['acc'])}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, 'sectors')}
 <main>
@@ -388,7 +422,7 @@ def sector_page(s, idx):
 </div>
 </section>
 
-<section class="sec" id="work" style="background:#07080B">
+<section class="sec" id="work" style="background:var(--bg2)">
 <div class="wrap">
 <div class="shead reveal"><div><p class="eyebrow">02 / The work</p><h2>{work_head[0]}</h2></div>
 <p>{work_head[1]}</p></div>
@@ -500,13 +534,13 @@ def work_page(p, idx):
             sdata.append({"slug": k["slug"], "n": k["n"], "c": k["c"], "acc": k["palette"][1], "v": k["v"], "img": k["img"],
                           "pos": "50% 50%", "d": k["p"], "type": p.get("type", ""), "live": "", "x": ""})
             dots = "".join(f'<i style="background:{c}" title="{c}"></i>' for c in k["palette"])
-            cards.append(f"""<article class="kit reveal" data-d="{j*90}" style="--pa:{k['palette'][1]}">
+            cards.append(f"""<article class="kit reveal" data-d="{j*90}" style="{accent('pa', k['palette'][1])}">
 <div class="pm"><div class="bar"><i></i><i></i><i></i><span>{e(k['n'].lower())}</span></div>
 <div class="media" data-media="{k['slug']}" style="aspect-ratio:{k['ar']}"><img src="{root}{e(k['img'])}" alt="{e(k['n'])}, {e(k['c'])}" loading="lazy"></div>
 <button type="button" class="open" data-open="{k['slug']}" aria-label="Open {e(k['n'])} big"></button></div>
 <div class="kin"><span class="dots" aria-hidden="true">{dots}</span><h3>{e(k['n'])}</h3><span class="cat">{e(k['c'])}</span><p>{e(k['p'])}</p></div>
 </article>""")
-        sections.append(f"""<section class="sec" id="kitchens" style="background:#07080B">
+        sections.append(f"""<section class="sec" id="kitchens" style="background:var(--bg2)">
 <div class="wrap">
 <div class="shead reveal"><div><p class="eyebrow">{next(num):02d} / The kitchens</p><h2>{COUNT.get(len(cs["kitchens"]), len(cs["kitchens"]))} restaurants, one build.</h2></div>
 <p>Each kitchen is a full site of its own. Tap a screen to watch it.</p></div>
@@ -563,7 +597,7 @@ def work_page(p, idx):
 
     sjson = json.dumps(sdata, ensure_ascii=False).replace("</", "<\\/")
     return f"""{head(title, desc, path, p['img'], root, extra, og="article")}
-<body class="sp wp" data-root="{root}" style="--s:{sec['acc']};--pa:{p['acc']}">
+<body class="sp wp" data-root="{root}" style="{accent('s', sec['acc'])};{accent('pa', p['acc'])}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, "case")}
 <main>
@@ -644,12 +678,12 @@ def explore_page(p):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{e(BASE + 'work/' + p['slug'] + '/')}">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="{root}assets/img/favicon.png">
 {FONTS}
 <link rel="stylesheet" href="{root}css/explore.css">
 </head>
-<body class="paused" style="--pa:{p['acc']};--arn:{w / h:.4f}">
+<body class="paused" style="{accent('pa', p['acc'])};--arn:{w / h:.4f}">
 <header class="xbar">
 <a class="xback" href="../">{BACK}<span>Case study</span></a>
 <h1 class="xid"><b>{e(p['n'])}</b><span>Recorded walkthrough<i> · {e(p['c'])}</i></span></h1>
@@ -695,7 +729,7 @@ def sectors_index():
     desc = ("Websites for restaurants, clinics, gyms, salons, fashion stores, food brands, architects, schools, "
             "software products, car brands and luxury houses. Pick your industry to see the work.")
     return f"""{head(title, desc, 'sectors/', 'assets/img/strata.jpg', root, jsonld(crumbs) + jsonld(lst))}
-<body class="sp" data-root="{root}" style="--s:#3B5BFF">
+<body class="sp" data-root="{root}" style="{accent('s', '#3B5BFF')}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, 'sectors')}
 <main>
@@ -726,13 +760,13 @@ def sectors_index():
 def home_hub():
     cards = "".join(sector_card(s, "", i + 1) for i, s in enumerate(SECTORS)) + other_card("", "#contact")
     return f"""<!-- SECTORS:START (generated by tools/build.py; edit data/portfolio.json instead) -->
-<section id="sectors" style="position: relative; overflow: hidden; overflow: clip; border-bottom: 1px solid #1B1E2A; padding: clamp(72px, 9vw, 120px) 0">
+<section id="sectors" style="position: relative; overflow: hidden; overflow: clip; border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 120px) 0">
 <div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(32px, 4vw, 52px)">
 <div>
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7B5FF">02 / Sectors</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">Pick your industry.<br><span style="color: #A7B5FF">See what I'd build.</span></h2>
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hi)">02 / Sectors</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">Pick your industry.<br><span style="color: var(--hi)">See what I'd build.</span></h2>
 </div>
-<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: #A9ACB9">{len(SECTORS)} sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p>
+<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: var(--mut)">{len(SECTORS)} sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p>
 </div>
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px)"><div class="sgrid">{cards}</div></div>
 </section>
@@ -774,8 +808,8 @@ def main():
         for k in p["sectors"]:
             assert k in slugs, f"{p['n']}: unknown sector {k}"
     # the home page doesn't need case-study text; x is the walkthrough page, if the project has one
-    lite = [{k: v for k, v in p.items() if k != "cs"} | {"x": explore_path(p)} for p in PROJECTS]
-    data = {"sectors": [{k: s[k] for k in ("slug", "name", "short", "acc", "tagline")} | {"count": len(in_sector(s["slug"]))}
+    lite = [{k: v for k, v in p.items() if k != "cs"} | {"x": explore_path(p), "at": readable(p["acc"])} for p in PROJECTS]
+    data = {"sectors": [{k: s[k] for k in ("slug", "name", "short", "acc", "tagline")} | {"at": readable(s["acc"]), "count": len(in_sector(s["slug"]))}
                         for s in SECTORS], "projects": lite}
     (ROOT / "js/data.js").write_text("/* Generated by tools/build.py from data/portfolio.json */\nwindow.PORTFOLIO = "
                                      + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")

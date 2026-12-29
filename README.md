@@ -107,6 +107,13 @@ sitemap and point search engines to the case study.
 
 Only describe what the recording shows. No invented clients, reviews or results.
 
+### Change the site's colours
+
+They are all at the top of `css/style.css`: `--bg` is the page, `--bg2` the quieter bands, `--card` the cards, `--ink` the
+headings and dark buttons, `--hall` the dark cinema. The walkthrough pages have the same list at the top of `css/explore.css`.
+Sector and project colours come from `acc` in `data/portfolio.json`; `tools/build.py` works out a darker version of each one
+for text, so bright yellows and limes stay readable. Run `python3 tools/build.py` after a change.
+
 ### Results, client words and calls
 
 Nothing shows until these are filled in `data/portfolio.json`. Use real numbers and real words only.

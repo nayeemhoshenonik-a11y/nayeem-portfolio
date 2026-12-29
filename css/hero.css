@@ -2,7 +2,7 @@
 /* Fraunces is used for one thing only, the big name, so the file holds just those letters (N a y e m, 800). */
 @font-face{font-family:"Fraunces Name";src:url(../assets/fonts/fraunces-name.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
 
-.hx{--hx-ink:#0B0B10;--hx-ink2:#3A3D4A;--hx-mut:#6B6E7B;--hx-line:#DCDDE5;--hx-blue:var(--a,#3B5BFF);--hx-lime:#D4F534;
+.hx{--hx-ink:#12183F;--hx-ink2:#3A3D4A;--hx-mut:#5A5F76;--hx-line:#DCDDE5;--hx-blue:var(--a,#3B5BFF);--hx-lime:#D4F534;
   --hx-name:"Fraunces Name","Iowan Old Style",Georgia,serif;--hx-hd:"Bricolage Grotesque",Inter,system-ui,sans-serif;--hx-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--hx-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --hx-pad:clamp(16px,3vw,40px);--hx-ease:cubic-bezier(.2,.8,.2,1);--hx-spring:cubic-bezier(.34,1.56,.64,1);
   position:relative;isolation:isolate;min-height:max(100svh,600px);overflow:hidden;background:#F2F0EB;color:var(--hx-ink);font-family:var(--hx-sans)}
@@ -34,7 +34,7 @@
 .hx-menu a{padding:9px 15px;border-radius:999px;color:#3A3D4A;font:500 14px/1 var(--hx-sans);text-decoration:none;transition:background .25s,color .25s}
 .hx-menu a:hover{background:#F2F0EB;color:var(--hx-ink)}
 .hx-talk{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;background:var(--hx-ink);color:#fff!important;font:600 14px/1 var(--hx-sans);text-decoration:none;white-space:nowrap;transition:transform .3s var(--hx-ease),background .3s}
-.hx-talk:hover{background:#23242C;transform:translateY(-1px)}
+.hx-talk:hover{background:#2A3368;transform:translateY(-1px)}
 
 /* the name, the portrait and the cursor labels */
 .hx-stage{position:absolute;inset:0}
@@ -67,7 +67,7 @@
 .hx-b{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#fff;color:var(--hx-ink)!important;font:600 14.5px/1 var(--hx-sans);text-decoration:none;box-shadow:inset 0 0 0 1px var(--hx-line);transition:transform .3s var(--hx-ease),background .3s,box-shadow .3s}
 .hx-b:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #C5C7D2,0 10px 24px -14px rgba(20,20,40,.35)}
 .hx-b.hx-dark{background:var(--hx-ink);color:#fff!important;box-shadow:none}
-.hx-b.hx-dark:hover{background:#23242C}
+.hx-b.hx-dark:hover{background:#2A3368}
 
 .hx-aside{position:absolute;z-index:4;right:var(--hx-pad);bottom:clamp(30px,6.5vh,64px);text-align:right}
 /* availability: the first thing you read */
@@ -119,13 +119,13 @@ html.hx-building .hx-box{animation:none}
 .hx-build.out .hx-gl,.hx-build.out .hx-bx,.hx-build.out .hx-cur{opacity:0;transition:opacity .6s}
 
 /* status pill under the build */
-.hx-status{position:fixed;z-index:60;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 12px;border-radius:999px;background:#121318;color:#E8E9EF;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.hx-status{position:fixed;z-index:60;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 12px;border-radius:999px;background:#12183F;color:#E8E9EF;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .hx-status.show{opacity:1;transform:translate(-50%,0)}
 .hx-away .hx-status.show{opacity:0;transform:translate(-50%,14px)}
 .hx-dot{width:11px;height:11px;flex:none;border-radius:50%;border:2px solid #4A4C57;border-top-color:#fff;animation:hx-spin .8s linear infinite}
 .hx-status.ok .hx-dot{border:0;background:#22C55E;animation:none}
 @keyframes hx-spin{to{transform:rotate(360deg)}}
-.hx-bar{width:84px;height:3px;flex:none;border-radius:3px;background:#2B2D36;overflow:hidden}
+.hx-bar{width:84px;height:3px;flex:none;border-radius:3px;background:#2A3368;overflow:hidden}
 .hx-bar i{display:block;width:0;height:100%;border-radius:3px;background:linear-gradient(90deg,#FF5A3C,#F59E0B,#D4F534,#1FA971,#3B5BFF,#7C5CFF,#EC4899);transition:width .3s}
 
 /* tablets and phones: the first screen stacks */

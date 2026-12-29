@@ -8,6 +8,7 @@ project and sector counts inside index.html.
 
 Run from the repository root:  python3 tools/build.py
 """
+import hashlib
 import html
 import json
 import re
@@ -752,6 +753,20 @@ def inject_home():
     p.write_text(s, encoding="utf-8")
 
 
+def stamp():
+    """Adds ?v=<content hash> to every css and js link, so browsers fetch a file again as soon as it changes
+    instead of showing new pages with old styles."""
+    ver = {f"{f.parent.name}/{f.name}": hashlib.sha256(f.read_bytes()).hexdigest()[:8]
+           for d in ("css", "js") for f in (ROOT / d).iterdir() if f.is_file()}
+    pat = re.compile(r'((?:href|src)="(?:\.\./)*)((?:css|js)/[\w.-]+?\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
+    pages = [ROOT / "index.html", *(ROOT / "sectors").rglob("*.html"), *(ROOT / "work").rglob("*.html")]
+    for p in pages:
+        s = p.read_text(encoding="utf-8")
+        t = pat.sub(lambda m: f'{m.group(1)}{m.group(2)}?v={ver[m.group(2)]}"', s)
+        if t != s:
+            p.write_text(t, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- write everything
 def main():
     slugs = [s["slug"] for s in SECTORS]
@@ -785,6 +800,7 @@ def main():
         if d.is_dir() and d.name not in keep:
             shutil.rmtree(d)
     inject_home()
+    stamp()
     urls = [BASE, BASE + "sectors/"] + [BASE + f"sectors/{s['slug']}/" for s in SECTORS] + \
            [BASE + f"work/{p['slug']}/" for p in PROJECTS] + \
            [BASE + p["live"] for p in PROJECTS if p.get("live")]

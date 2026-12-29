@@ -94,7 +94,7 @@ Every project gets a case study page at `work/<slug>/`: the brief, the idea, key
    become the chapters of the walkthrough), `"platform"` (e.g. "Shopify theme concept"), and
    `"live"` (e.g. `"demos/my-project/"`) for an "Open live site" button. `ar` is the recording's
    width / height.
-4. Run `python3 tools/build.py` and commit the result. Removing a project from the data also
+4. Run `python3 tools/build.py` and commit the result (run it after changing any css or js file too: it renews the `?v=` on their links). Removing a project from the data also
    removes its case study page on the next build.
 
 ### Walkthroughs

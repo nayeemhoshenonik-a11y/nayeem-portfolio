@@ -7,8 +7,10 @@
     "phone": "+8801950648154",
     "phoneLabel": "01950648154",
     "whatsapp": "8801950648154",
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "booking": ""
   },
+  "testimonials": [],
   "sectors": [
     {
       "slug": "restaurants",
@@ -102,7 +104,9 @@
       "owners": "restaurant owners",
       "customer": "guest",
       "bn": "মেনু, দাম, ঠিকানা আর অর্ডারের বোতাম এক জায়গায়। কাস্টমারকে আর ইনবক্সে দাম জিজ্ঞেস করতে হবে না।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার রেস্টুরেন্টের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার রেস্টুরেন্টের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a site built around your menu: your best dish moving on the first screen, prices people can read and one tap to order.",
+      "cta": "Get my menu site"
     },
     {
       "slug": "healthcare",
@@ -197,7 +201,9 @@
       "owners": "clinic owners",
       "customer": "patient",
       "bn": "কোন ডাক্তার কবে বসেন, কী চিকিৎসা হয় আর সিরিয়াল কীভাবে নিতে হয়, রোগী ফোন করার আগেই সব জেনে যাবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ক্লিনিকের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ক্লিনিকের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a calm site that explains your treatments, shows your doctors' hours and sends appointment requests to your front desk.",
+      "cta": "Get my clinic site"
     },
     {
       "slug": "gyms",
@@ -466,7 +472,9 @@
             ]
           }
         ]
-      }
+      },
+      "offer": "Get a timetable members can rely on, your plans side by side and free trial requests on your WhatsApp.",
+      "cta": "Get my gym site"
     },
     {
       "slug": "salons",
@@ -615,7 +623,9 @@
           0,
           2
         ]
-      }
+      },
+      "offer": "Get a service menu, a gallery of your own work and a booking link you can put on Facebook and Instagram.",
+      "cta": "Get my salon site"
     },
     {
       "slug": "fashion-retail",
@@ -710,7 +720,9 @@
       "owners": "fashion brands",
       "customer": "customer",
       "bn": "ছবি, সাইজ, দাম আর অর্ডার, সব আপনার নিজের অনলাইন দোকানে। ক্রেতা রাত দুইটাতেও অর্ডার দিতে পারবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার দোকানের জন্য একটা অনলাইন স্টোর দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার দোকানের জন্য একটা অনলাইন স্টোর দরকার।",
+      "offer": "Get an online store where every product has its moment, with sizes, cart and checkout ready to use.",
+      "cta": "Get my online store"
     },
     {
       "slug": "food-brands",
@@ -800,7 +812,9 @@
       "owners": "food and drink brands",
       "customer": "buyer",
       "bn": "আপনার পণ্যে কী আছে, কেন আলাদা আর কোথায় পাওয়া যায়, পুরো গল্পটা এক পাতায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার খাবারের ব্র্যান্ডের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার খাবারের ব্র্যান্ডের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a product site where the pack, the taste and the places to buy it do the selling.",
+      "cta": "Get my product site"
     },
     {
       "slug": "architecture",
@@ -890,7 +904,9 @@
       "owners": "architects and designers",
       "customer": "client",
       "bn": "আপনার কাজগুলো বড় ছবিতে, গুছিয়ে সাজানো। ক্লায়েন্ট দেখা করার আগেই কাজের মান বুঝে যাবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার আর্কিটেকচার/ইন্টেরিয়র প্রতিষ্ঠানের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার আর্কিটেকচার/ইন্টেরিয়র প্রতিষ্ঠানের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a portfolio that gives every project its own page, with large images and a short story beside them.",
+      "cta": "Get my portfolio site"
     },
     {
       "slug": "education",
@@ -980,7 +996,9 @@
       "owners": "schools and teachers",
       "customer": "student",
       "bn": "ভর্তি, কোর্স, ফি আর ক্লাসের সময়, অভিভাবক যা জানতে চান তার সব উত্তর এক জায়গায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার স্কুল/কোচিংয়ের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার স্কুল/কোচিংয়ের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get one place for courses, admission and class times, so parents and students find the answer without calling.",
+      "cta": "Get my school site"
     },
     {
       "slug": "tech",
@@ -1070,7 +1088,9 @@
       "owners": "founders and product teams",
       "customer": "user",
       "bn": "আপনার সফটওয়্যার কী কাজে লাগে, এক স্ক্রলেই যেন বোঝা যায়। তারপর সরাসরি ডেমো বা সাইনআপ।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সফটওয়্যারের জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সফটওয়্যারের জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a landing page that shows what your product does in one scroll and leads straight to a demo or sign-up.",
+      "cta": "Get my product page"
     },
     {
       "slug": "automotive",
@@ -1160,7 +1180,9 @@
       "owners": "car brands, dealers and drivers",
       "customer": "buyer or fan",
       "bn": "গাড়ির ছবি, ফিচার আর দাম এমনভাবে দেখানো, যেন শোরুমে আসার আগেই পছন্দ হয়ে যায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার গাড়ির ব্যবসার জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার গাড়ির ব্যবসার জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a showroom page where every car can be turned, compared and asked about from a phone.",
+      "cta": "Get my showroom site"
     },
     {
       "slug": "luxury",
@@ -1250,7 +1272,9 @@
       "owners": "luxury brands and agencies",
       "customer": "buyer",
       "bn": "দামি জিনিস দামি ভাবেই দেখানো দরকার। শান্ত ডিজাইন, বড় ছবি আর আগ্রহী ক্রেতার জন্য সরাসরি যোগাযোগ।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ব্র্যান্ড/প্রপার্টি ব্যবসার জন্য একটা ওয়েবসাইট দরকার।"
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ব্র্যান্ড/প্রপার্টি ব্যবসার জন্য একটা ওয়েবসাইট দরকার।",
+      "offer": "Get a quiet, slow-moving site that gives one piece or one property the whole screen and brings private enquiries to you.",
+      "cta": "Get my private showcase"
     }
   ],
   "projects": [

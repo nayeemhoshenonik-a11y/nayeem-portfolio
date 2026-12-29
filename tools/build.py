@@ -21,7 +21,7 @@ SITE, SECTORS, PROJECTS = D["site"], D["sectors"], D["projects"]
 BASE = SITE["base"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800'
-         '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
+         '&family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
 FONTS_BN = FONTS.replace("&display=swap", "&family=Anek+Bangla:wght@400..700&display=swap")
 ARROW = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
@@ -202,28 +202,52 @@ def other_card(root, contact_href):
 </a>"""
 
 
-def contact_band(root, title, lead, wa_text, eyebrow="Let's connect"):
+NEEDS = [("One-page site", "a one-page site"), ("Full website", "a full website"), ("Online store", "an online store"),
+         ("Business software", "business software"), ("Not sure yet", "not sure yet")]
+
+
+def lead_form(slug="", button="Send on WhatsApp"):
+    """Name, business and what they need: js/lead.js turns the answers into a WhatsApp message or an e-mail."""
+    opts = "".join(f'<option{" selected" if s["slug"] == slug else ""}>{e(s["name"])}</option>' for s in SECTORS)
+    chips = "".join(f'<label><input type="radio" name="need" value="{e(v)}"{" checked" if i == 1 else ""}><span>{e(n)}</span></label>'
+                    for i, (n, v) in enumerate(NEEDS))
+    call = (f'<a href="{e(SITE["booking"])}" target="_blank" rel="noopener">Book a free 20-minute call</a>' if SITE.get("booking") else "")
+    return f"""<form class="lf" data-lead data-wa="{SITE['whatsapp']}" data-mail="{SITE['email']}">
+<div class="f"><label for="lfName">Your name</label><input id="lfName" name="name" type="text" autocomplete="name" maxlength="60" required></div>
+<div class="f"><label for="lfBiz">Your business</label><select id="lfBiz" name="business" required>{'' if slug else '<option value="" selected disabled>Choose one</option>'}{opts}<option>Something else</option></select></div>
+<fieldset class="f"><legend>What do you need?</legend><div class="ch">{chips}</div></fieldset>
+<button class="go" type="submit">{e(button)} ↗</button>
+<div class="alt"><button type="button" data-by-mail>Send by email instead</button>{call}</div>
+<small>Opens WhatsApp with your message written. You press send. I reply within 24 hours.</small>
+</form>"""
+
+
+def contact_band(root, title, lead, wa_text, eyebrow="Let's connect", slug="", button="Send on WhatsApp"):
     return f"""<section id="contact" class="wrap" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)">
-<div class="scta reveal">
-<span class="orb" aria-hidden="true" style="right:-120px;top:-160px;width:460px;height:460px"></span>
-<span class="orb" aria-hidden="true" style="right:-40px;top:-80px;width:300px;height:300px;animation-duration:16s;animation-direction:reverse"></span>
-<div style="flex:1 1 420px;min-width:0">
+<div class="scta reveal lf-grid">
+<div class="lf-w">
 <p class="eyebrow">{e(eyebrow)}</p>
 <h2>{e(title)}</h2>
 <p class="lead">{e(lead)}</p>
-<div class="ctas" style="margin-top:28px">
-<a class="btn dark" href="{e(wa_link(wa_text))}">WhatsApp me ↗</a>
-<a class="btn" href="mailto:{SITE['email']}?subject={quote('Website enquiry')}">Email</a>
 </div>
+<div class="lf-list">
+<a href="mailto:{SITE['email']}"><span>Email</span><b>{SITE['email']} ↗</b></a>
+<a href="tel:{SITE['phone']}"><span>Phone</span><b>{SITE['phoneLabel']} ↗</b></a>
+<a href="{e(wa_link(wa_text))}"><span>WhatsApp</span><b>Chat with me ↗</b></a>
 </div>
-<div class="clist">
-<a href="mailto:{SITE['email']}"><span>Email</span><span>{SITE['email']} ↗</span></a>
-<a href="tel:{SITE['phone']}"><span>Phone</span><span>{SITE['phoneLabel']} ↗</span></a>
-<a href="{e(wa_link(wa_text))}"><span>WhatsApp</span><span>Chat with me ↗</span></a>
-<div><span>Location</span><span>Bangladesh · Working worldwide</span></div>
-</div>
+<div class="lf-f">{lead_form(slug, button)}</div>
 </div>
 </section>"""
+
+
+def quotes():
+    """Client words, shown only when there are some. testimonials: [{"q": quote, "n": name, "r": role and company, "img": photo}]"""
+    ts = D.get("testimonials") or []
+    if not ts:
+        return ""
+    figs = "".join(f"""<figure><blockquote>{e(t['q'])}</blockquote><figcaption>{f'<img src="{e(t["img"])}" alt="" loading="lazy">' if t.get("img") else ""}<span><b>{e(t['n'])}</b>{e(t.get('r', ''))}</span></figcaption></figure>"""
+                   for t in ts)
+    return f'<section class="quotes" aria-label="What clients say"><h2>What clients say.</h2>{figs}</section>'
 
 
 def footer(root, accent_word="real."):
@@ -331,9 +355,8 @@ def sector_page(s, idx):
     stage = (f'''<div class="try" data-try aria-label="{e(dm['title'])}, working sample"></div>
 <script type="application/json" id="tdata">{json.dumps(dm, ensure_ascii=False).replace("</", "<\\/")}</script>''' if dm else
              f'<div class="deck" data-deck tabindex="0" aria-label="{e(s["name"])} projects. Use the arrow keys to browse."></div>')
-    # Bangla line for visitors from Bangladesh, with the starting price once sectors[].from is filled in
-    price = f'<b>শুরু {e(s["from"])} টাকা থেকে।</b> ' if s.get("from") else ""
-    bangla = f'''<div class="bn fade" lang="bn" style="--d:.62s"><p>{price}{e(s["bn"])}</p>
+    # Bangla line for visitors from Bangladesh
+    bangla = f'''<div class="bn fade" lang="bn" style="--d:.62s"><p>{e(s["bn"])}</p>
 <a href="{e(wa_link(s["bnwa"]))}">WhatsApp-এ বাংলায় লিখুন ↗</a></div>''' if s.get("bn") else ""
     return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra, fonts=FONTS_BN)}
 <body class="sp" data-root="{root}" style="--s:{s['acc']}">
@@ -398,7 +421,7 @@ def sector_page(s, idx):
 </section>
 </main>
 
-{contact_band(root, s['ctaTitle'], "Tell me about your business on WhatsApp. I'll reply with ideas and a plan for your site.", s['wa'], "06 / Start yours")}
+{contact_band(root, s['ctaTitle'], s['offer'], s['wa'], "06 / Start yours", s['slug'], s['cta'])}
 
 <section class="sec" style="border-top:1px solid var(--line)">
 <div class="wrap">
@@ -411,6 +434,7 @@ def sector_page(s, idx):
 {viewer()}
 <script type="application/json" id="sdata">{sdata}</script>
 <script src="{root}js/menu.js"></script>
+<script src="{root}js/lead.js"></script>
 <script src="{root}js/sector.js"></script>
 {f'<script src="{root}js/try.js"></script>' if dm else ""}</body>
 </html>
@@ -451,6 +475,9 @@ def work_page(p, idx):
         meta.append(("Platform", e(p["platform"])))
     meta.append(("Status", STATUS[kd]))
     meta_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in meta)
+    # real, measured numbers only: cs.results = [{"v": "1.8 s", "k": "to load, down from 5.2 s"}]
+    results = ('<ul class="res fade" style="--d:.6s">' + "".join(f"<li><b>{e(r['v'])}</b><span>{e(r['k'])}</span></li>" for r in cs["results"]) + "</ul>"
+               if cs.get("results") else "")
     live = go_button(p, root, "btn light", "Open the live demo")
     xp = explore_path(p)
     note = recording_note(p) + (f' <a href="{root}{xp}">Scroll through it yourself ↗</a>' if xp else "")
@@ -459,8 +486,8 @@ def work_page(p, idx):
     sections = []
     sections.append(f"""<section class="sec" id="brief">
 <div class="wrap duo">
-<div class="reveal"><p class="eyebrow">{next(num):02d} / The brief</p><p class="say">{e(cs['brief'])}</p></div>
-<div class="reveal" data-d="120"><p class="eyebrow">{next(num):02d} / The idea</p><p class="say">{e(cs['idea'])}</p></div>
+<div class="reveal"><p class="eyebrow">{next(num):02d} / The challenge</p><p class="say">{e(cs['brief'])}</p></div>
+<div class="reveal" data-d="120"><p class="eyebrow">{next(num):02d} / The solution</p><p class="say">{e(cs['idea'])}</p></div>
 </div>
 </section>""")
 
@@ -547,6 +574,7 @@ def work_page(p, idx):
 <h1 class="wt fade" style="--d:.25s">{e(p['n'])}</h1>
 <p class="lead fade" style="--d:.4s">{e(cs['line'])}</p>
 <dl class="meta fade" style="--d:.55s">{meta_html}</dl>
+{results}
 {f'<div class="ctas fade" style="--d:.65s">{live}</div>' if live else ''}
 </div>
 </section>
@@ -564,11 +592,12 @@ def work_page(p, idx):
 {nav}
 </main>
 
-{contact_band(root, f"Want a site like {p['n']}?", "Tell me about your business on WhatsApp. I'll reply with ideas and a plan for your site.", wa, "Start yours")}
+{contact_band(root, f"Want a site like {p['n']}?", "Tell me what you'd keep and what you'd change. Three quick answers and your message is written.", wa, "Start yours", sec["slug"])}
 {footer(root)}
 {viewer()}
 <script type="application/json" id="sdata">{sjson}</script>
 <script src="{root}js/menu.js"></script>
+<script src="{root}js/lead.js"></script>
 <script src="{root}js/sector.js"></script>
 </body>
 </html>
@@ -682,9 +711,10 @@ def sectors_index():
 <div class="wrap"><div class="sgrid">{cards}</div></div>
 </section>
 </main>
-{contact_band(root, "Let's build yours.", "Tell me about your business on WhatsApp. I'll reply with ideas and a plan for your site.", "Hi Nayeem, I'd like a website for my business.")}
+{contact_band(root, "Let's build yours.", "Pick your business and what you need. Your message to me writes itself.", "Hi Nayeem, I'd like a website for my business.")}
 {footer(root)}
 <script src="{root}js/menu.js"></script>
+<script src="{root}js/lead.js"></script>
 <script src="{root}js/sector.js"></script>
 </body>
 </html>
@@ -715,6 +745,10 @@ def inject_home():
     assert n == 1, "sector markers missing in index.html"
     s = re.sub(r"(<span data-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(PROJECTS)}{m.group(2)}", s)
     s = re.sub(r"(<span data-sector-count>)\d+(</span>)", lambda m: f"{m.group(1)}{sum(1 for x in SECTORS if in_sector(x["slug"]))}{m.group(2)}", s)
+    for tag, note, body in (("LEAD", "generated by tools/build.py", lead_form()),
+                            ("QUOTES", 'generated by tools/build.py from "testimonials"; nothing shows while that list is empty', quotes())):
+        s, n = re.subn(rf"<!-- {tag}:START.*?<!-- {tag}:END -->", lambda m: f"<!-- {tag}:START ({note}) -->{body}<!-- {tag}:END -->", s, flags=re.S)
+        assert n == 1, f"{tag} markers missing in index.html"
     p.write_text(s, encoding="utf-8")
 
 

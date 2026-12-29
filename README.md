@@ -107,6 +107,14 @@ sitemap and point search engines to the case study.
 
 Only describe what the recording shows. No invented clients, reviews or results.
 
+### Results, client words and calls
+
+Nothing shows until these are filled in `data/portfolio.json`. Use real numbers and real words only.
+
+- Results on a case study: `"results": [{"v": "1.8 s", "k": "to load, down from 5.2 s"}]` inside `cs`.
+- Client words on the home page: `"testimonials": [{"q": "Two lines from the client.", "n": "Name", "r": "Role, company", "img": "assets/img/client.jpg"}]` (`img` is optional).
+- A calendar link in the contact form: `"booking": "https://calendly.com/…"` inside `site`.
+
 ### Add a sector
 
 Copy one entry in `sectors` in `data/portfolio.json`, give it a new `slug`, and write its own
@@ -116,7 +124,7 @@ word read as duplicates to visitors and to Google. Then run `python3 tools/build
 Extra fields in a sector:
 
 - `"bn"`: the Bangla line under the first text, `"bnwa"`: the Bangla WhatsApp message behind its link.
-- `"from"`: the starting price, e.g. `"২০,০০০"`. Shows "শুরু ২০,০০০ টাকা থেকে।" before the Bangla line. Leave it out and no price shows.
+- `"offer"` and `"cta"`: the line and the button of the contact block at the bottom of the page.
 - `"related"` and `"demo"`: for a sector without its own project yet (gyms, salons). `related` lists the closest
   projects and what each one brings; `demo` is the working sample on the first screen (`js/try.js`, kinds `week` and `book`).
   Add a real project to the sector and the page switches to that project by itself; remove `demo` to get the project deck back.
@@ -142,10 +150,12 @@ js/main.js            3D showroom ring with sector filter, the six layers, the c
 js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
 js/menu.js            menu button on phones
+js/lead.js            contact form: writes the WhatsApp message or e-mail
 js/try.js             working samples on the gym and salon pages
 js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording
 assets/img            project stills and portrait
 assets/video          project screen recordings
-assets/fonts          Fraunces for the first screen, self-hosted (SIL Open Font License)
+assets/fonts          the letters of the big name on the first screen (Fraunces, SIL Open Font License). Headings are
+                      Bricolage Grotesque, text is Inter, labels are JetBrains Mono, all from Google Fonts
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
 ```

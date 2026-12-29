@@ -5,7 +5,7 @@
 .cn{--acc:#3B5BFF;position:relative;overflow:hidden;overflow:clip;background:#050506;color:#F2F0EB;padding-top:clamp(64px,7vw,100px);transition:--acc .9s ease}
 .cn-head{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,80px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .cn-k{margin:0;font:400 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#B9BCC8}
-.cn h2{margin:0;font:800 clamp(44px,6.4vw,92px)/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;text-align:center}
+.cn h2{margin:0;font:700 clamp(44px,6.4vw,92px)/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;text-align:center}
 
 /* the hall */
 .cn-hall{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:clamp(36px,5vw,64px);padding:0 clamp(44px,11vw,190px)}

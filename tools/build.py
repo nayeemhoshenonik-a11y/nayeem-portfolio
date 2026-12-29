@@ -22,6 +22,7 @@ BASE = SITE["base"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800'
          '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
+FONTS_BN = FONTS.replace("&display=swap", "&family=Anek+Bangla:wght@400..700&display=swap")
 ARROW = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 CHECK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" '
@@ -32,6 +33,12 @@ e = lambda t: html.escape(str(t), quote=True)
 
 def in_sector(slug):
     return [p for p in PROJECTS if slug in p["sectors"]]
+
+
+def related(s):
+    """A sector without its own project yet shows the closest work instead, each with what it brings (sectors[].related)."""
+    by = {p["slug"]: p for p in PROJECTS}
+    return [(by[r["slug"]], r["why"]) for r in s.get("related", [])]
 
 
 def wa_link(text):
@@ -110,7 +117,7 @@ def jpeg_size(rel):
 
 
 # ---------------------------------------------------------------- shared pieces
-def head(title, desc, path, image, root, extra="", og="website"):
+def head(title, desc, path, image, root, extra="", og="website", fonts=FONTS):
     canon = BASE + path
     return f"""<!doctype html>
 <html lang="en">
@@ -128,7 +135,7 @@ def head(title, desc, path, image, root, extra="", og="website"):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0B0F">
 <link rel="icon" href="{root}assets/img/favicon.png">
-{FONTS}
+{fonts}
 <link rel="stylesheet" href="{root}css/style.css">
 <link rel="stylesheet" href="{root}css/sector.css">
 {extra}</head>"""
@@ -143,16 +150,43 @@ def topbar(root, current):
 <a class="logo" href="{root}">nayeem<span>.</span></a>
 <nav class="navs" aria-label="Main">{nav}</nav>
 <a class="btn light sm" href="#contact">Let's talk ↗</a>
+<details class="mm"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu">{nav}</nav></details>
 </header>"""
+
+
+def sketch(s):
+    """Card picture for a sector without its own project: two small screens drawn from its working sample."""
+    dm = s["demo"]
+    row = lambda a, b, on="": f'<span class="skr{on}"><b>{e(a)}</b><small>{e(b)}</small></span>'
+    if dm["kind"] == "week":
+        a, b = dm["days"][0], dm["days"][2]
+        screens = [(a["d"], [row(c[1], c[0]) for c in a["c"]]), (b["d"], [row(c[1], c[0], " on" if c[3] else "") for c in b["c"]])]
+    else:
+        sv = dm["services"]
+        screens = [("Times", [row(t, dm["days"][2]) for t in dm["times"][:3]]),
+                   ("Services", [row(n, minutes(m), " on" if j in dm["pick"] else "") for j, (n, m) in enumerate(sv[:3])])]
+    return "".join(f'<span class="skc"><em>{e(t)}</em>{"".join(rows)}</span>' for t, rows in screens)
+
+
+def minutes(m):
+    h, r = divmod(m, 60)
+    return " ".join(x for x in (f"{h} hr" if h else "", f"{r} min" if r else "") if x)
 
 
 def sector_card(s, root, idx):
     ps = in_sector(s["slug"])
+    if not ps:
+        label, pic = "New", f'<span class="thumbs sk" aria-hidden="true">{sketch(s)}</span>'
+        return card_html(s, root, idx, label, pic)
     imgs = "".join(f'<img src="{root}{e(p["img"])}" alt="" loading="lazy" style="object-position:{e(p["pos"])}">' for p in ps[:3])
     one = " one" if len(ps) == 1 else ""
+    return card_html(s, root, idx, plural(len(ps), "project"), f'<span class="thumbs{one}" aria-hidden="true">{imgs}</span>')
+
+
+def card_html(s, root, idx, label, pic):
     return f"""<a class="scard" href="{root}sectors/{s['slug']}/" style="--c:{s['acc']}">
-<span class="row"><span>{idx:02d}</span><b>{plural(len(ps), 'project')}</b></span>
-<span class="thumbs{one}" aria-hidden="true">{imgs}</span>
+<span class="row"><span>{idx:02d}</span><b>{label}</b></span>
+{pic}
 <h3>{e(s['name'])}</h3>
 <p>{e(s['tagline'])}. {e(s['for'])}.</p>
 <span class="go">Web design for {e(s['short'].lower())} {ARROW}</span>
@@ -163,7 +197,7 @@ def other_card(root, contact_href):
     return f"""<a class="scard other" href="{contact_href}" style="--c:#F2F0EB">
 <span class="row"><span>+</span><b>Your industry</b></span>
 <h3>Not on the list?</h3>
-<p>Every sector here started with one project. Tell me about your business and yours can be next.</p>
+<p>Tell me what your business does. If I can build for it, yours can be the next page here.</p>
 <span class="go">Tell me about it {ARROW}</span>
 </a>"""
 
@@ -233,7 +267,10 @@ def jsonld(obj):
 # ---------------------------------------------------------------- sector page
 def sector_page(s, idx):
     root = "../../"
-    ps = in_sector(s["slug"])
+    own = in_sector(s["slug"])
+    rel = [] if own else related(s)
+    ps = own or [p for p, _ in rel]
+    why = {p["slug"]: w for p, w in rel}
     path = f"sectors/{s['slug']}/"
     image = ps[0]["img"] if ps else "assets/img/strata.jpg"
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -244,9 +281,11 @@ def sector_page(s, idx):
                "serviceType": "Website design and development", "url": BASE + path, "description": s["seoDesc"],
                "audience": {"@type": "BusinessAudience", "name": s["for"]}, "areaServed": "Worldwide",
                "provider": {"@type": "Person", "name": SITE["person"], "url": BASE, "email": SITE["email"], "telephone": SITE["phone"]}}
-    work = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{s['name']} projects",
+    work = {"@context": "https://schema.org", "@type": "ItemList",
+            "name": f"{s['name']} projects" if own else f"Work related to {s['name'].lower()}",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["n"],
                                  "url": BASE + path + "#" + p["slug"]} for i, p in enumerate(ps)]}
+    dm = s.get("demo")
     extra = jsonld(crumbs) + jsonld(service) + jsonld(work)
 
     needs = "".join(f"""<article class="need reveal" data-d="{i*90}"><span class="n">{i+1:02d}</span><h3>{e(n['t'])}</h3><p>{e(n['d'])}</p></article>"""
@@ -263,7 +302,7 @@ def sector_page(s, idx):
 <button type="button" class="open" data-open="{p['slug']}" aria-label="Open {e(p['n'])} big"></button></div>
 <div class="pinfo"><span class="num">{i+1:02d} / {len(ps):02d}</span>
 <h3><a href="{root}work/{p['slug']}/">{e(p['n'])}</a></h3><div><span class="cat">{e(p['c'])}</span>{badge}</div>
-<p>{e(p['d'])}</p><div class="chips">{chips}</div>
+{f'<p class="why"><b>What it brings to a {e(s["noun"])} site</b>{e(why[p["slug"]])}</p>' if p["slug"] in why else f'<p>{e(p["d"])}</p>'}<div class="chips">{chips}</div>
 <div class="pact"><a class="btn light sm" href="{root}work/{p['slug']}/">Case study {ARROW}</a><button type="button" class="btn sm" data-open="{p['slug']}">{watch} ↗</button>{live}</div></div>
 </article>""")
     notes = []
@@ -281,11 +320,22 @@ def sector_page(s, idx):
     steps = "".join(f"""<div class="step"><span class="n">{i+1:02d}</span><h3>{e(st['t'])}</h3><p>{e(st['d'])}</p></div>"""
                     for i, st in enumerate(s["steps"]))
     faq = "".join(f"<details><summary>{e(q['q'])}</summary><p>{e(q['a'])}</p></details>" for q in s["faq"])
-    others = "".join(sector_card(o, root, j + 1) for j, o in enumerate(SECTORS) if o["slug"] != s["slug"])
+    others = "".join(sector_card(o, root, j + 1) for j, o in enumerate(SECTORS) if o["slug"] != s["slug"]) + other_card(root, "#contact")
     sdata = json.dumps([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "type", "live")}
                         | {"x": explore_path(p)} for p in ps], ensure_ascii=False).replace("</", "<\\/")
-    count = plural(len(ps), "project")
-    return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra)}
+    count = (plural(len(own), "project") if own else "New").replace(" ", "\u00a0")
+    if own:
+        work_head = (f"{e(s['name'])}, built.", f"{plural(len(own), 'project')} in this sector. Tap any screen to watch it move, or open the case study.")
+    else:
+        work_head = ("The closest work.", f"There's no {e(s['noun'])} site in the portfolio yet. These are the projects nearest to it, and what each one brings.")
+    stage = (f'''<div class="try" data-try aria-label="{e(dm['title'])}, working sample"></div>
+<script type="application/json" id="tdata">{json.dumps(dm, ensure_ascii=False).replace("</", "<\\/")}</script>''' if dm else
+             f'<div class="deck" data-deck tabindex="0" aria-label="{e(s["name"])} projects. Use the arrow keys to browse."></div>')
+    # Bangla line for visitors from Bangladesh, with the starting price once sectors[].from is filled in
+    price = f'<b>শুরু {e(s["from"])} টাকা থেকে।</b> ' if s.get("from") else ""
+    bangla = f'''<div class="bn fade" lang="bn" style="--d:.62s"><p>{price}{e(s["bn"])}</p>
+<a href="{e(wa_link(s["bnwa"]))}">WhatsApp-এ বাংলায় লিখুন ↗</a></div>''' if s.get("bn") else ""
+    return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra, fonts=FONTS_BN)}
 <body class="sp" data-root="{root}" style="--s:{s['acc']}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, 'sectors')}
@@ -299,9 +349,10 @@ def sector_page(s, idx):
 <h1>{headline(s['headline'])}</h1>
 <p class="lead fade" style="--d:.55s">{e(s['lead'])}</p>
 <div class="ctas fade" style="--d:.7s"><a class="btn pri" href="{e(wa_link(s['wa']))}">Start your {e(s['noun'])} site ↗</a><a class="btn" href="#work">See the work</a></div>
+{bangla}
 <p class="forl fade" style="--d:.85s"><b>For</b> {e(s['for'].lower())}.</p>
 </div>
-<div class="deck" data-deck tabindex="0" aria-label="{e(s['name'])} projects. Use the arrow keys to browse."></div>
+{stage}
 </div>
 </section>
 
@@ -315,8 +366,8 @@ def sector_page(s, idx):
 
 <section class="sec" id="work" style="background:#07080B">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">02 / The work</p><h2>{e(s['name'])}, built.</h2></div>
-<p>{count} in this sector. Tap any screen to watch it move, or open the case study.</p></div>
+<div class="shead reveal"><div><p class="eyebrow">02 / The work</p><h2>{work_head[0]}</h2></div>
+<p>{work_head[1]}</p></div>
 <div class="work">{''.join(rows)}</div>
 {concept_note}
 </div>
@@ -359,8 +410,9 @@ def sector_page(s, idx):
 {footer(root)}
 {viewer()}
 <script type="application/json" id="sdata">{sdata}</script>
+<script src="{root}js/menu.js"></script>
 <script src="{root}js/sector.js"></script>
-</body>
+{f'<script src="{root}js/try.js"></script>' if dm else ""}</body>
 </html>
 """
 
@@ -516,6 +568,7 @@ def work_page(p, idx):
 {footer(root)}
 {viewer()}
 <script type="application/json" id="sdata">{sjson}</script>
+<script src="{root}js/menu.js"></script>
 <script src="{root}js/sector.js"></script>
 </body>
 </html>
@@ -609,7 +662,7 @@ def sectors_index():
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": BASE + f"sectors/{s['slug']}/"}
                                for i, s in enumerate(SECTORS)]}
     title = "Web Design by Industry | Nayeem Hoshen"
-    desc = ("Websites for restaurants, clinics, fashion stores, food and drink brands, architects, schools, "
+    desc = ("Websites for restaurants, clinics, gyms, salons, fashion stores, food brands, architects, schools, "
             "software products, car brands and luxury houses. Pick your industry to see the work.")
     return f"""{head(title, desc, 'sectors/', 'assets/img/strata.jpg', root, jsonld(crumbs) + jsonld(lst))}
 <body class="sp" data-root="{root}" style="--s:#3B5BFF">
@@ -622,7 +675,7 @@ def sectors_index():
 <ol class="crumbs fade" style="--d:.1s"><li><a href="{root}">Home</a></li><li aria-current="page">Sectors</li></ol>
 <p class="eyebrow fade" style="--d:.15s">{len(SECTORS)} sectors · {total} projects</p>
 <h1 style="max-width:13ch">{headline(['Pick your', 'industry.'])}</h1>
-<p class="lead fade" style="--d:.55s">Each sector has its own page: the work I've built for it, what a site in that field has to do, what's included and how we'd build yours.</p>
+<p class="lead fade" style="--d:.55s">Each sector has its own page: the work, what a site in that field has to do, what's included and how we'd build yours.</p>
 </div>
 </section>
 <section class="sec" style="padding-top:clamp(8px,1.5vw,20px)">
@@ -631,6 +684,7 @@ def sectors_index():
 </main>
 {contact_band(root, "Let's build yours.", "Tell me about your business on WhatsApp. I'll reply with ideas and a plan for your site.", "Hi Nayeem, I'd like a website for my business.")}
 {footer(root)}
+<script src="{root}js/menu.js"></script>
 <script src="{root}js/sector.js"></script>
 </body>
 </html>
@@ -660,7 +714,7 @@ def inject_home():
     s, n = re.subn(r"<!-- SECTORS:START.*?<!-- SECTORS:END -->", home_hub(), s, flags=re.S)
     assert n == 1, "sector markers missing in index.html"
     s = re.sub(r"(<span data-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(PROJECTS)}{m.group(2)}", s)
-    s = re.sub(r"(<span data-sector-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(SECTORS)}{m.group(2)}", s)
+    s = re.sub(r"(<span data-sector-count>)\d+(</span>)", lambda m: f"{m.group(1)}{sum(1 for x in SECTORS if in_sector(x["slug"]))}{m.group(2)}", s)
     p.write_text(s, encoding="utf-8")
 
 

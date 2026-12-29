@@ -45,6 +45,8 @@ questions and a WhatsApp link that already says which sector the visitor is from
 | --- | --- |
 | Restaurants & Cafés | `sectors/restaurants/` |
 | Healthcare & Clinics | `sectors/healthcare/` |
+| Gyms & Fitness | `sectors/gyms/` |
+| Salons & Beauty | `sectors/salons/` |
 | Fashion & Retail | `sectors/fashion-retail/` |
 | Food & Drink Brands | `sectors/food-brands/` |
 | Architecture & Interiors | `sectors/architecture/` |
@@ -111,6 +113,14 @@ Copy one entry in `sectors` in `data/portfolio.json`, give it a new `slug`, and 
 text (needs, includes, steps, FAQ). Write each sector from scratch: pages that only swap a
 word read as duplicates to visitors and to Google. Then run `python3 tools/build.py`.
 
+Extra fields in a sector:
+
+- `"bn"`: the Bangla line under the first text, `"bnwa"`: the Bangla WhatsApp message behind its link.
+- `"from"`: the starting price, e.g. `"২০,০০০"`. Shows "শুরু ২০,০০০ টাকা থেকে।" before the Bangla line. Leave it out and no price shows.
+- `"related"` and `"demo"`: for a sector without its own project yet (gyms, salons). `related` lists the closest
+  projects and what each one brings; `demo` is the working sample on the first screen (`js/try.js`, kinds `week` and `book`).
+  Add a real project to the sector and the page switches to that project by itself; remove `demo` to get the project deck back.
+
 ## Structure
 
 ```
@@ -131,6 +141,8 @@ css/cinema.css        home page "Now showing": the cinema with the film strip of
 js/main.js            3D showroom ring with sector filter, the six layers, the cinema, shelf, hero WebGL
 js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
+js/menu.js            menu button on phones
+js/try.js             working samples on the gym and salon pages
 js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording
 assets/img            project stills and portrait
 assets/video          project screen recordings

@@ -18,6 +18,22 @@ window.PORTFOLIO = {
    "count": 1
   },
   {
+   "slug": "gyms",
+   "name": "Gyms & Fitness",
+   "short": "Gyms",
+   "acc": "#38C6FF",
+   "tagline": "Timetables that fill classes",
+   "count": 0
+  },
+  {
+   "slug": "salons",
+   "name": "Salons & Beauty",
+   "short": "Salons",
+   "acc": "#FF9BC8",
+   "tagline": "Bookings without the phone call",
+   "count": 0
+  },
+  {
    "slug": "fashion-retail",
    "name": "Fashion & Retail",
    "short": "Fashion",

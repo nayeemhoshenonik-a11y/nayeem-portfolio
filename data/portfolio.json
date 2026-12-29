@@ -7,7 +7,7 @@
     "phone": "+8801950648154",
     "phoneLabel": "01950648154",
     "whatsapp": "8801950648154",
-    "updated": "2026-12-10"
+    "updated": "2026-12-29"
   },
   "sectors": [
     {
@@ -100,7 +100,9 @@
       "seoDesc": "Restaurant and café websites with photo menus, one-tap ordering, table booking and Google Maps, designed with motion and built fast for phones.",
       "noun": "restaurant",
       "owners": "restaurant owners",
-      "customer": "guest"
+      "customer": "guest",
+      "bn": "মেনু, দাম, ঠিকানা আর অর্ডারের বোতাম এক জায়গায়। কাস্টমারকে আর ইনবক্সে দাম জিজ্ঞেস করতে হবে না।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার রেস্টুরেন্টের জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "healthcare",
@@ -193,7 +195,427 @@
       "seoDesc": "Websites for dental clinics and medical practices: plain-language treatment pages, appointment requests, doctor profiles and 3D explainers that build patient trust.",
       "noun": "clinic",
       "owners": "clinic owners",
-      "customer": "patient"
+      "customer": "patient",
+      "bn": "কোন ডাক্তার কবে বসেন, কী চিকিৎসা হয় আর সিরিয়াল কীভাবে নিতে হয়, রোগী ফোন করার আগেই সব জেনে যাবেন।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ক্লিনিকের জন্য একটা ওয়েবসাইট দরকার।"
+    },
+    {
+      "slug": "gyms",
+      "name": "Gyms & Fitness",
+      "short": "Gyms",
+      "acc": "#38C6FF",
+      "word": "FITNESS",
+      "tagline": "Timetables that fill classes",
+      "for": "Gyms, fitness studios, martial arts clubs, yoga and personal trainers",
+      "headline": [
+        "Websites that",
+        "fill the gym."
+      ],
+      "lead": "Before anyone joins a gym they want three answers: when it's open, what it costs and who trains there. I build gym sites that give all three on the first screen and turn them into a free trial.",
+      "needsTitle": "What a gym site has to do.",
+      "needs": [
+        {
+          "t": "The timetable, always right",
+          "d": "Classes by day, with the trainer and the level. Change a class from your phone and the page follows."
+        },
+        {
+          "t": "Fees without the phone call",
+          "d": "Monthly, quarterly and yearly plans side by side, with the admission fee and what's included, so nobody has to ask in the inbox."
+        },
+        {
+          "t": "Trainers with a face",
+          "d": "Who they are, what they teach and their certificates. A new member is choosing a person as much as a place."
+        },
+        {
+          "t": "A trial that's easy to ask for",
+          "d": "Pick a class, send the request, get an answer on WhatsApp. One small step instead of a long form."
+        }
+      ],
+      "includes": [
+        "Weekly timetable by day, class and trainer",
+        "Women-only hours, clearly marked",
+        "Membership plans with admission fee and what's included",
+        "Free trial request that lands on your WhatsApp",
+        "Trainer profiles with photos and certificates",
+        "Photos and short videos of your floor and equipment",
+        "Opening hours, Google Maps and click-to-call",
+        "Phone-first, fast build on your own domain"
+      ],
+      "addons": [
+        "Member login with plan expiry date",
+        "Fee payment by bKash, Nagad or card",
+        "A page for each branch",
+        "Bangla and English pages"
+      ],
+      "steps": [
+        {
+          "t": "Walk the floor",
+          "d": "What you offer, who trains there and what new members ask first."
+        },
+        {
+          "t": "Timetable and plans",
+          "d": "Classes, hours and fees, put in an order a newcomer understands."
+        },
+        {
+          "t": "Design and motion",
+          "d": "A look with your gym's energy, and one moment that makes people want to move."
+        },
+        {
+          "t": "Launch and trials",
+          "d": "Go live, connect Google Maps and show your front desk how trial requests arrive."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I change the timetable myself?",
+          "a": "Yes. Classes, times and trainers sit in a simple list you can edit from your phone, or I can update it for you every month."
+        },
+        {
+          "q": "Can members pay their fees online?",
+          "a": "Yes, as an add-on. bKash, Nagad and card payments need a merchant account in your gym's name; I connect it once that's approved."
+        },
+        {
+          "q": "We have separate hours for women. Can the site show that?",
+          "a": "Yes. Women-only hours get their own mark in the timetable, and visitors can switch to see only those."
+        },
+        {
+          "q": "Have you built a gym site before?",
+          "a": "Not yet, yours would be the first. The timetable at the top of this page is a working sample I made for this field, and the projects on this page show how I design and build."
+        }
+      ],
+      "ctaTitle": "Running a gym? Let's build yours.",
+      "wa": "Hi Nayeem, I run a gym and I'd like a website.",
+      "seoTitle": "Gym & Fitness Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for gyms, fitness studios and trainers: weekly timetables, women-only hours, membership plans, trainer profiles and free trial requests on WhatsApp.",
+      "noun": "gym",
+      "owners": "gym owners",
+      "customer": "member",
+      "bn": "ক্লাসের সময়, ট্রেইনার, ফি আর মেয়েদের আলাদা সময়, সব এক পাতায়। ফ্রি ট্রায়ালের রিকোয়েস্ট সরাসরি আপনার WhatsApp-এ।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার জিমের জন্য একটা ওয়েবসাইট দরকার।",
+      "related": [
+        {
+          "slug": "froth",
+          "why": "You build a drink and the price follows. A membership works the same way: pick the plan and the add-ons, see the fee."
+        },
+        {
+          "slug": "mr-wala",
+          "why": "One system carries five restaurants with five looks. That's how several branches can share one site and keep their own page."
+        },
+        {
+          "slug": "strata",
+          "why": "Colour, speed and one strong product on screen. It's the energy a gym's first screen needs."
+        }
+      ],
+      "demo": {
+        "kind": "week",
+        "title": "Gym timetable",
+        "days": [
+          {
+            "d": "Sat",
+            "c": [
+              [
+                "7:00 AM",
+                "Strength basics",
+                "Beginner",
+                0
+              ],
+              [
+                "10:00 AM",
+                "Zumba",
+                "Women only",
+                1
+              ],
+              [
+                "6:30 PM",
+                "Boxing",
+                "All levels",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Sun",
+            "c": [
+              [
+                "6:30 AM",
+                "Morning yoga",
+                "All levels",
+                0
+              ],
+              [
+                "11:00 AM",
+                "Core and stretch",
+                "Women only",
+                1
+              ],
+              [
+                "7:00 PM",
+                "Leg day",
+                "Intermediate",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Mon",
+            "c": [
+              [
+                "7:00 AM",
+                "HIIT 30",
+                "Intermediate",
+                0
+              ],
+              [
+                "10:00 AM",
+                "Zumba",
+                "Women only",
+                1
+              ],
+              [
+                "6:30 PM",
+                "Strength basics",
+                "Beginner",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Tue",
+            "c": [
+              [
+                "6:30 AM",
+                "Morning yoga",
+                "All levels",
+                0
+              ],
+              [
+                "11:00 AM",
+                "Light weights",
+                "Women only",
+                1
+              ],
+              [
+                "7:00 PM",
+                "Boxing",
+                "All levels",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Wed",
+            "c": [
+              [
+                "7:00 AM",
+                "Strength basics",
+                "Beginner",
+                0
+              ],
+              [
+                "10:00 AM",
+                "Zumba",
+                "Women only",
+                1
+              ],
+              [
+                "6:30 PM",
+                "Pull day",
+                "Intermediate",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Thu",
+            "c": [
+              [
+                "6:30 AM",
+                "HIIT 30",
+                "Intermediate",
+                0
+              ],
+              [
+                "11:00 AM",
+                "Core and stretch",
+                "Women only",
+                1
+              ],
+              [
+                "7:00 PM",
+                "Boxing",
+                "All levels",
+                0
+              ]
+            ]
+          },
+          {
+            "d": "Fri",
+            "c": [
+              [
+                "9:00 AM",
+                "Open floor",
+                "All levels",
+                0
+              ],
+              [
+                "4:00 PM",
+                "Yoga",
+                "Women only",
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "salons",
+      "name": "Salons & Beauty",
+      "short": "Salons",
+      "acc": "#FF9BC8",
+      "word": "BEAUTY",
+      "tagline": "Bookings without the phone call",
+      "for": "Hair salons, beauty parlours, barbers, spas, makeup and mehndi artists",
+      "headline": [
+        "Websites that keep the",
+        "chairs full."
+      ],
+      "lead": "A client wants to know what you do, what it costs and when you're free. I build salon sites that show all three, with your own work as the gallery and a booking that waits on WhatsApp while your hands are busy.",
+      "needsTitle": "What a salon site has to do.",
+      "needs": [
+        {
+          "t": "A price list you can scan",
+          "d": "Services in groups, with the price and the time next to each one, so clients choose before they call."
+        },
+        {
+          "t": "Your work, not stock photos",
+          "d": "Hair, makeup and nails you did yourself, sorted by service and shown only with the client's permission."
+        },
+        {
+          "t": "Booking between clients",
+          "d": "They pick the services, a day and a time. The request waits on WhatsApp until you're free to confirm it."
+        },
+        {
+          "t": "Comfort before the first visit",
+          "d": "Who works there, whether it's women-only, which products you use and what the room looks like."
+        }
+      ],
+      "includes": [
+        "Service menu with prices and duration",
+        "Booking request with services, day and time",
+        "Gallery sorted by hair, makeup, nails and skin",
+        "Bridal and party packages page",
+        "Team profiles and who does what",
+        "Women-only or family hours, clearly marked",
+        "Location, opening hours and click-to-call",
+        "Phone-first, fast build on your own domain"
+      ],
+      "addons": [
+        "Full calendar that blocks taken slots",
+        "Gift cards and seasonal offers",
+        "Bangla and English pages",
+        "Monthly gallery and price updates"
+      ],
+      "steps": [
+        {
+          "t": "Sit in the chair",
+          "d": "Your services, your regulars and what people ask before they book."
+        },
+        {
+          "t": "Menu and booking path",
+          "d": "Group the services, set the times and decide what a booking message should say."
+        },
+        {
+          "t": "Design and gallery",
+          "d": "A look that feels like your salon, built around photos of your own work."
+        },
+        {
+          "t": "Launch and share",
+          "d": "Go live, connect Google Maps and put the booking link on your Facebook and Instagram."
+        }
+      ],
+      "faq": [
+        {
+          "q": "My clients come from Facebook. Why a website?",
+          "a": "Keep using Facebook. The site is where the price list, the gallery and the booking stay in one place, so you answer the same questions less often."
+        },
+        {
+          "q": "Can two clients book the same time?",
+          "a": "With booking requests you confirm each one yourself, so you decide who gets the slot. The full calendar add-on blocks a slot as soon as it's taken."
+        },
+        {
+          "q": "Do I have to show every price?",
+          "a": "No. Each service can show a fixed price, a 'starting from' price or 'ask us'."
+        },
+        {
+          "q": "Have you built a salon site before?",
+          "a": "Not yet, yours would be the first. The booking at the top of this page is a working sample I made for this field, and the projects on this page show how I design and build."
+        }
+      ],
+      "ctaTitle": "Running a salon? Let's build yours.",
+      "wa": "Hi Nayeem, I run a salon and I'd like a website.",
+      "seoTitle": "Salon & Beauty Parlour Website Design | Nayeem Hoshen",
+      "seoDesc": "Websites for hair salons, beauty parlours, spas and makeup artists: service menus with prices, galleries of your own work and booking requests on WhatsApp.",
+      "noun": "salon",
+      "owners": "salon and parlour owners",
+      "customer": "client",
+      "bn": "সার্ভিস, দাম আর সময় দেখে ক্লায়েন্ট নিজেই বুকিং পাঠাবেন। ফোন ধরতে গিয়ে আর কাজ থামাতে হবে না।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সেলুন/পার্লারের জন্য একটা ওয়েবসাইট দরকার।",
+      "related": [
+        {
+          "slug": "solune",
+          "why": "Slow, polished and close-up, with a private viewing you can book. The same calm suits a bridal or spa page."
+        },
+        {
+          "slug": "froth",
+          "why": "Pick the parts and the total follows. A client can put a haircut and a facial together the same way."
+        },
+        {
+          "slug": "hale",
+          "why": "Plain, honest notes next to every piece. That's how a service list should read: what it is, how long it takes."
+        }
+      ],
+      "demo": {
+        "kind": "book",
+        "title": "Book your visit",
+        "services": [
+          [
+            "Haircut",
+            45
+          ],
+          [
+            "Hair colour",
+            120
+          ],
+          [
+            "Facial",
+            60
+          ],
+          [
+            "Party makeup",
+            90
+          ],
+          [
+            "Mehndi",
+            60
+          ]
+        ],
+        "days": [
+          "Today",
+          "Tomorrow",
+          "Friday"
+        ],
+        "times": [
+          "11:00 AM",
+          "2:30 PM",
+          "4:00 PM",
+          "6:30 PM"
+        ],
+        "pick": [
+          0,
+          2
+        ]
+      }
     },
     {
       "slug": "fashion-retail",
@@ -286,7 +708,9 @@
       "seoDesc": "Clothing, sneaker and accessory stores with size guides, cash on delivery and bKash checkout, courier-ready orders and 3D product moments.",
       "noun": "fashion",
       "owners": "fashion brands",
-      "customer": "customer"
+      "customer": "customer",
+      "bn": "ছবি, সাইজ, দাম আর অর্ডার, সব আপনার নিজের অনলাইন দোকানে। ক্রেতা রাত দুইটাতেও অর্ডার দিতে পারবেন।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার দোকানের জন্য একটা অনলাইন স্টোর দরকার।"
     },
     {
       "slug": "food-brands",
@@ -374,7 +798,9 @@
       "seoDesc": "Websites for food and drink brands: flavour-by-flavour design, 3D product moments, ingredients and nutrition, where-to-buy and distributor enquiries.",
       "noun": "food brand",
       "owners": "food and drink brands",
-      "customer": "buyer"
+      "customer": "buyer",
+      "bn": "আপনার পণ্যে কী আছে, কেন আলাদা আর কোথায় পাওয়া যায়, পুরো গল্পটা এক পাতায়।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার খাবারের ব্র্যান্ডের জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "architecture",
@@ -462,7 +888,9 @@
       "seoDesc": "Portfolio websites for architects and interior designers: projects told as stories, filters by type, team and process, and enquiry forms that qualify leads.",
       "noun": "studio",
       "owners": "architects and designers",
-      "customer": "client"
+      "customer": "client",
+      "bn": "আপনার কাজগুলো বড় ছবিতে, গুছিয়ে সাজানো। ক্লায়েন্ট দেখা করার আগেই কাজের মান বুঝে যাবেন।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার আর্কিটেকচার/ইন্টেরিয়র প্রতিষ্ঠানের জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "education",
@@ -550,7 +978,9 @@
       "seoDesc": "Websites for schools, coaching centres, courses and children's brands: clear fees and schedules for parents, playful interactive pages for kids, and easy enrolment.",
       "noun": "school",
       "owners": "schools and teachers",
-      "customer": "student"
+      "customer": "student",
+      "bn": "ভর্তি, কোর্স, ফি আর ক্লাসের সময়, অভিভাবক যা জানতে চান তার সব উত্তর এক জায়গায়।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার স্কুল/কোচিংয়ের জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "tech",
@@ -638,7 +1068,9 @@
       "seoDesc": "Websites for SaaS and tech products: features shown in motion, clear pricing, answers to buyer questions and sign-up flows that work.",
       "noun": "product",
       "owners": "founders and product teams",
-      "customer": "user"
+      "customer": "user",
+      "bn": "আপনার সফটওয়্যার কী কাজে লাগে, এক স্ক্রলেই যেন বোঝা যায়। তারপর সরাসরি ডেমো বা সাইনআপ।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সফটওয়্যারের জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "automotive",
@@ -726,7 +1158,9 @@
       "seoDesc": "Websites for car brands, dealers, drivers and race teams: 3D and close-up views, specs that hit, booking forms, calendars and partner pages.",
       "noun": "motoring",
       "owners": "car brands, dealers and drivers",
-      "customer": "buyer or fan"
+      "customer": "buyer or fan",
+      "bn": "গাড়ির ছবি, ফিচার আর দাম এমনভাবে দেখানো, যেন শোরুমে আসার আগেই পছন্দ হয়ে যায়।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার গাড়ির ব্যবসার জন্য একটা ওয়েবসাইট দরকার।"
     },
     {
       "slug": "luxury",
@@ -814,7 +1248,9 @@
       "seoDesc": "Websites for luxury brands and real estate: full-screen media, collections and listings, craft and story, and private appointment and viewing requests.",
       "noun": "luxury",
       "owners": "luxury brands and agencies",
-      "customer": "buyer"
+      "customer": "buyer",
+      "bn": "দামি জিনিস দামি ভাবেই দেখানো দরকার। শান্ত ডিজাইন, বড় ছবি আর আগ্রহী ক্রেতার জন্য সরাসরি যোগাযোগ।",
+      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ব্র্যান্ড/প্রপার্টি ব্যবসার জন্য একটা ওয়েবসাইট দরকার।"
     }
   ],
   "projects": [

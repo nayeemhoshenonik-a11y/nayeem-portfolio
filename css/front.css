@@ -1,11 +1,11 @@
 /* The first screen: a cinema at dusk, with the name as its sign (js/front.js).
    .fr-set is the picture, 2.2 : 1. Things that hang on the building are placed in % of it. */
-.fr{--fh:max(100svh,47vw,640px);--lit:0;position:relative;height:100svh;min-height:640px;max-height:1180px;overflow:hidden;overflow:clip;background:linear-gradient(#1C2466,#2A3378 40%,#0B1030 82%);color:#F8EEDB;isolation:isolate}
+.fr{--fh:max(100svh,calc(46.4vw + 40px),640px);--lit:0;position:relative;height:100svh;min-height:640px;max-height:1180px;overflow:hidden;overflow:clip;background:linear-gradient(#1C2466,#2A3378 40%,#0B1030 82%);color:#F8EEDB;isolation:isolate}
 .fr-set{position:absolute;z-index:0;top:58px;height:calc(var(--fh) - 34px);aspect-ratio:2.2;left:calc(40vw - (var(--fh) - 34px)*.8994);-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
 .fr-still,.fr-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fr-cv{opacity:0}
 .fr-cv.on{opacity:1}
-.fr::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:34%;background:linear-gradient(transparent,#070B24B8 62%,#070B24);pointer-events:none}
+.fr::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:44%;background:radial-gradient(56% 86% at 20% 96%,#070B24E6 20%,#070B2499 55%,transparent),linear-gradient(transparent 62%,#070B2480 88%,#080C24);pointer-events:none}
 
 /* the letters on the marquee */
 .fr-board{position:absolute;left:18.417%;top:29.892%;width:44.927%;height:9.149%;display:grid;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;font:800 calc((var(--fh) - 34px)*.0385)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.115em;text-transform:uppercase;white-space:nowrap;color:#12143A;text-shadow:0 1px 0 #FFF6E0,0 0 10px #FFD48A;opacity:calc(.35 + var(--lit)*.65)}
@@ -20,9 +20,9 @@
 .fr-me img{width:100%;height:100%;display:block;filter:brightness(calc(.34 + var(--lit)*.56)) saturate(.94) contrast(1.03)}
 .fr-me i{position:absolute;inset:0;-webkit-mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat;mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat;opacity:var(--lit)}
 .fr-me .w{background:linear-gradient(98deg,#FFB05E 0,#FF9A3C66 26%,transparent 52%,#1B2A8C59 84%);mix-blend-mode:soft-light}
-.fr-me .d{background:linear-gradient(transparent 52%,#0A0E2CCC 100%);opacity:1}
-.fr-me .r,.fr-me .b{background:#FFC27A;mix-blend-mode:screen;filter:blur(.7px);-webkit-mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat,url(../assets/front/me.webp) 5px 2px/100% 100% no-repeat;-webkit-mask-composite:source-out;mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat,url(../assets/front/me.webp) 5px 2px/100% 100% no-repeat;mask-composite:subtract;opacity:calc(var(--lit)*.85)}
-.fr-me .b{background:#7F97FF;-webkit-mask-position:0 0,-4px 2px;mask-position:0 0,-4px 2px;opacity:calc(var(--lit)*.6)}
+.fr-me .d{background:linear-gradient(transparent 60%,#0A0E2C99 100%);opacity:1}
+.fr-me .r,.fr-me .b{background:#FFC27A;mix-blend-mode:screen;filter:blur(1px);-webkit-mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat,url(../assets/front/me.webp) 2.5px 1.5px/100% 100% no-repeat;-webkit-mask-composite:source-out;mask:url(../assets/front/me.webp) 0 0/100% 100% no-repeat,url(../assets/front/me.webp) 2.5px 1.5px/100% 100% no-repeat;mask-composite:subtract;opacity:calc(var(--lit)*.6)}
+.fr-me .b{background:#7F97FF;-webkit-mask-position:0 0,-2.5px 1.5px;mask-position:0 0,-2.5px 1.5px;opacity:calc(var(--lit)*.5)}
 
 /* the top bar */
 .fr-nav{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,5vw,80px)}
@@ -51,11 +51,11 @@
 @media (min-width:821px){.fr h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 @media (max-width:820px){
-  .fr{--fh:calc(92vw + 34px);height:auto;max-height:none;min-height:0;padding-top:calc(92vw + 74px + 62vw);background:linear-gradient(#1C2466,#2A3378 30vw,#0B1030 120vw,#070B24)}
+  .fr{--fh:calc(92vw + 34px);height:auto;max-height:none;min-height:0;padding-top:calc(92vw + 74px + 46vw);background:linear-gradient(#1C2466,#2A3378 30vw,#0B1030 120vw,#070B24)}
   .fr-set{top:70px;left:calc(50vw - 92vw*.8994);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 78%,transparent)}
   .fr h1{font-size:clamp(34px,9.7vw,72px)}
   .fr::after{display:none}
-  .fr-me{left:50%;translate:-50% 0;top:calc(70px + 57vw);bottom:auto;height:112vw}
+  .fr-me{left:50%;translate:-50% 0;top:calc(70px + 57vw);bottom:auto;height:106vw}
   .fr-copy{position:relative;left:auto;bottom:auto;width:auto;margin:0;padding:64px 20px 40px;background:linear-gradient(transparent,#070B24E6 64px,#070B24 40%)}
   .fr-lede{margin-top:16px}
   .fr-menu{display:none}

@@ -30,8 +30,8 @@
     ' float n=u.x<.283?L[0]:u.x<.3451?L[1]:u.x<.4094?L[2]:u.x<.4674?L[3]:u.x<.5269?L[4]:L[5];',
     ' float all=(L[0]+L[1]+L[2]+L[3]+L[4]+L[5])/6.;n=mix(n,all,smoothstep(.33,.42,u.y));',
     ' vec3 o=g(A,r)*mix(1.25,1.,max(m,all))+g(S,r)*n+g(M,r)*m+g(P,r)*p;',
-    // the bulbs around the marquee run after each other
-    ' vec3 b=texture2D(B,r).rgb;o+=vec3(1.,.55,.22)*dot(b*b,c)*m*.9;',
+    // the bulbs around the marquee run after each other: every third one is dimmed in turn
+    ' vec3 b=texture2D(B,r).rgb;o*=1.-clamp(dot(b,c)*1.8,0.,1.)*m*vec3(.38,.62,.80);',
     ' o=o/(1.+.25*o);o=pow(o,vec3(1./2.2));o+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.012;gl_FragColor=vec4(o,1.);}'
   ].join('\n');
   function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { if (W.console) console.warn(gl.getShaderInfoLog(o)); return null; } return o; }
@@ -91,7 +91,7 @@
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h);
     gl.uniform2f(U.R, w, h); gl.uniform1f(U.T, reduce ? 2 : sec % 600); gl.uniform1f(U.m, m); gl.uniform1f(U.p, p); gl.uniform1fv(U.L, L);
-    var c = [0, 1, 2].map(function (k) { return reduce ? 0 : 1.1 * Math.pow(Math.max(0, Math.cos((sec * 0.95 - k / 3) * 6.2832)), 2) - 0.25; });
+    var c = [0, 1, 2].map(function (k) { return reduce ? 0 : Math.pow(Math.max(0, Math.cos((sec * 0.95 - k / 3) * 6.2832)), 2); });
     gl.uniform3f(U.c, c[0], c[1], c[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

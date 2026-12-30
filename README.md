@@ -146,8 +146,13 @@ data/portfolio.json   projects and sectors: edit this
 tools/build.py        builds sector pages, case studies, walkthroughs, js/data.js, sitemap.xml and robots.txt
 tools/serve.py        local preview server that lets videos seek
 css/style.css         animations and responsive rules
-css/hero.css          home page first screen (everything prefixed hx-)
-css/sector.css        sector pages and sector cards
+css/front.css         home page first screen: the cinema front at dusk
+css/lobby.css         home page showroom: the lobby with the revolving stage
+css/props.css         the wall of turning objects, one per industry
+css/cut.css           "Keep moving. Keep building.": the film on the light table, under a loupe
+css/ticket.css        the contact form as a cinema ticket, and the closing shot, on every page
+css/inner.css         sector pages and case studies in the look of the home page
+css/sector.css        sector pages
 css/work.css          case study pages
 css/explore.css       walkthrough pages
 css/layers.css        home page "What I do": one site pulled apart into six layers as you scroll
@@ -157,11 +162,14 @@ css/booth.css         home page about section: the projector and the film cans (
 css/process.css       home page "From idea to final site": one page at four stages
 tools/thumbs.py       small stills for the row along the stage; run it after adding a project image
 tools/scenes/         the Blender (bpy) scripts behind the theatre and the projector renders
-js/main.js            3D showroom ring with sector filter, the six layers, the theatre, the four stages, hero WebGL
-js/hero.js            home page first screen: it builds itself on arrival, layer by layer
-js/sector.js          sector and case study pages: project deck, lazy videos, viewer
+js/main.js            3D showroom ring with sector filter, the six layers, the theatre, the four stages
+js/front.js           first screen: switches the lamps of the cinema on, one group after another
+js/cut.js             the loupe on the light table
+js/props.js           plays the turning objects while you can see them
+js/stage.js           case studies: the film in the theatre
+js/sector.js          sector and case study pages: lazy videos, viewer
 js/menu.js            menu button on phones
-js/lead.js            contact form: writes the WhatsApp message or e-mail
+js/lead.js            contact form: writes the WhatsApp message or e-mail, and fills in the stub of the ticket
 js/try.js             working samples on the gym and salon pages
 js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording
 assets/img            project stills and portrait

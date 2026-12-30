@@ -715,8 +715,8 @@ def sectors_index():
     title = "Web Design by Industry | Nayeem Hoshen"
     desc = ("Websites for restaurants, clinics, gyms, salons, fashion stores, food brands, architects, schools, "
             "software products, car brands and luxury houses. Pick your industry to see the work.")
-    return f"""{head(title, desc, 'sectors/', 'assets/img/strata.jpg', root, jsonld(crumbs) + jsonld(lst))}
-<body class="sp" data-root="{root}" style="{accent('s', '#3B5BFF')}">
+    return f"""{head(title, desc, 'sectors/', 'assets/img/share.jpg', root, jsonld(crumbs) + jsonld(lst))}
+<body class="sp" data-root="{root}" style="{accent('s', '#3B5BFF')};--tc:var(--ink)">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, 'sectors')}
 <main>

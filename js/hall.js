@@ -43,7 +43,7 @@ window.makeHall = function (cv, dir, onReady) {
     '  }',
     ' }',
     // dust in the light
-    ' float du=mote(q,26.,.05)+mote(q+3.7,41.,.08)*.7;c+=near*E*du*.17*exp(-d*3.)*smoothstep(.72,.5,u.y)*(1.-sc*.85);',
+    ' float du=mote(q,26.,.05)+mote(q+3.7,41.,.08)*.7;c+=near*E*du*.17*exp(-d*3.)*smoothstep(.72,.5,u.y)*(1.-sc*.97);',
     ' c=c/(1.+.28*c);c=pow(max(c,0.),vec3(1./2.2));',
     ' c+=(hash(gl_FragCoord.xy+fract(T)*61.)-.5)*.014*al;',
     ' gl_FragColor=vec4(c,al);',

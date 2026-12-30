@@ -178,7 +178,7 @@
     var d = ((-i * step - ang) % 360 + 540) % 360 - 180;
     target = ang + d;
   }
-  function nudge(dir) { hold = Date.now(); target = Math.round(ang / step) * step + dir * step; }
+  function nudge(dir) { hold = Date.now(); target = Math.round((target === null ? ang : target) / step) * step + dir * step; }
   function ringTick() {
     if (!drag) {
       if (target !== null) {

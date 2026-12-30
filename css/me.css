@@ -1,0 +1,25 @@
+/* 7. About: a real portrait on a flat blue-grey field, the tools as one plain sentence, and the way here as lines that grow. */
+.me{position:relative;overflow:hidden;background:#D5E0EC;color:var(--ink)}
+.me-a{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 clamp(28px,5vw,90px);min-height:min(100svh,860px);padding:clamp(80px,9vw,150px) var(--pad) 0}
+.me-t{align-self:center;padding-bottom:clamp(64px,8vw,120px)}
+.me-t h2{font-size:clamp(44px,6.6vw,116px)}
+.me-t>p{max-width:50ch;margin-top:26px;font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:#22324A}
+.me-p{position:relative;align-self:end;justify-self:center;width:min(100%,396px)}
+.me-p::before{content:"";position:absolute;left:50%;bottom:0;width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#F4F8FC,#F4F8FC00);transform:translateX(-50%)}
+.me-p img{position:relative;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
+.me-k{margin-top:clamp(30px,3.4vw,52px)!important;max-width:30ch!important;font:600 clamp(25px,2.5vw,42px)/1.18 var(--hd)!important;letter-spacing:-.025em;color:#5C7089!important}
+.me-k b{font-weight:620;color:var(--ink)}
+.me-w{background:var(--ink);color:#fff;padding:clamp(64px,7.5vw,120px) var(--pad)}
+.me-w h2{font-size:clamp(30px,3vw,50px);color:#A9B8CB}
+.me-w ol{margin-top:clamp(24px,3vw,44px)}
+.me-w li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40ch);gap:8px clamp(24px,5vw,80px);align-items:end;padding:clamp(16px,1.7vw,26px) 0;border-top:1px solid #FFFFFF2B}
+.me-w h3{font:620 calc(clamp(24px,2.2vw,38px)*var(--g))/1 var(--hd);letter-spacing:-.035em}
+.me-w p{font-size:17px;line-height:1.45;color:#C3CEDC}
+.me-w p b{display:block;font-weight:600;color:#fff}
+@media (max-width:860px){
+  .me-a{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:88px}
+  .me-t{padding-bottom:36px}
+  .me-p{width:min(78%,340px)}
+  .me-w li{grid-template-columns:minmax(0,1fr);gap:12px}
+  .me-w h3{font-size:calc(26px*(1 + (var(--g) - 1)*.72))}
+}

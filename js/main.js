@@ -2,24 +2,13 @@
 (function () {
   'use strict';
 
-  var ACCENT = '#3B5BFF';
-  var I = 'assets/img/', V = 'assets/video/';
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var mix = function (a, b, t) {
-    var p = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); };
-    var x = p(a), y = p(b);
-    return '#' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0'); }).join('');
-  };
 
-  // ---------------------------------------------------------------- projects and sectors (js/data.js, built from data/portfolio.json)
+  // ---------------------------------------------------------------- projects (js/data.js, built from data/portfolio.json)
   var DATA = window.PORTFOLIO || { sectors: [], projects: [] };
-  var ALL = DATA.projects, SEC = {};
-  DATA.sectors.forEach(function (x) { SEC[x.slug] = x; });
-  var P = ALL.slice(), N = P.length;
-  var secOf = function (p) { return SEC[p.sectors && p.sectors[0]]; };
+  var ALL = DATA.projects;
 
   // ---------------------------------------------------------------- videos
   // Muted, inline, and only playing while visible.
@@ -66,189 +55,42 @@
   var KIND = { concept: 'Concept', unofficial: 'Unofficial concept' };
   function goLink(a, p, liveLabel) {
     if (p.live) { a.href = p.live; a.target = '_blank'; a.rel = 'noopener'; a.textContent = liveLabel; a.hidden = false; }
-    else if (p.x) { a.href = p.x; a.removeAttribute('target'); a.textContent = 'Explore the site ↗'; a.hidden = false; }
+    else if (p.x) { a.href = p.x; a.removeAttribute('target'); a.textContent = 'Scroll through it'; a.hidden = false; }
     else a.hidden = true;
   }
 
   // ---------------------------------------------------------------- project viewer
-  var room = $('#room'), roomMedia = $('#roomMedia');
+  var room = $('#room'), roomMedia = $('#rMedia'), lastFocus = null;
+  function tell(on) { document.dispatchEvent(new CustomEvent('room', { detail: on })); Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), sync); }
   function openRoom(p) {
     if (!p) return;
-    $('#roomName').textContent = p.n;
-    $('#roomCat').textContent = p.c + (KIND[p.type] ? ' · ' + KIND[p.type] : '');
-    goLink($('#roomLive'), p, 'Open live site ↗');
-    $('#roomCase').href = 'work/' + p.slug + '/';
-    var sc = secOf(p), rs = $('#roomSector');
-    if (sc) { rs.href = 'sectors/' + sc.slug + '/'; rs.textContent = sc.name + ' ↗'; rs.hidden = false; } else rs.hidden = true;
-    $('#roomDesc').textContent = p.d;
-    $('#roomFrame').style.boxShadow = '0 60px 120px -40px ' + p.acc + '80';
+    lastFocus = document.activeElement;
+    $('#rName').textContent = p.n;
+    $('#rCat').textContent = p.c + (KIND[p.type] ? ', ' + KIND[p.type].toLowerCase() : '');
+    goLink($('#rLive'), p, 'Open the live site');
+    $('#rCase').href = 'work/' + p.slug + '/'; $('#rCase').hidden = false;
+    $('#rDesc').textContent = p.d;
     freeVideo($('video', roomMedia)); roomMedia.innerHTML = '';
     if (p.v) { var v = makeVideo(p, 'room', 'contain'); v.controls = true; roomMedia.appendChild(v); }
     else roomMedia.appendChild(makeImg(p, p.n + ' screen', 'contain'));
-    room.hidden = false; roomOpen = true;
-    Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), sync);
-    var c = room.querySelector('[data-act="close"]:not([aria-label])') || room.querySelector('[data-act="close"]');
-    if (c) c.focus({ preventScroll: true });
+    room.hidden = false; roomOpen = true; document.documentElement.style.overflow = 'hidden'; tell(true);
+    $('#rClose').focus({ preventScroll: true });
   }
   function closeRoom() {
-    room.hidden = true; roomOpen = false; freeVideo($('video', roomMedia)); roomMedia.innerHTML = '';
-    Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), sync);
+    if (room.hidden) return;
+    room.hidden = true; roomOpen = false; document.documentElement.style.overflow = ''; freeVideo($('video', roomMedia)); roomMedia.innerHTML = ''; tell(false);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
-  room.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRoom(); });
-
-  // ---------------------------------------------------------------- 3D showroom ring
-  var ringEl = $('[data-ring]'), stage = $('[data-stage]');
-  var step = 360 / N, ang = 0, vel = 0, target = null, drag = false, hover = false, hold = 0, front = -1, suppress = false, ringVis = !window.IntersectionObserver;
-  var cards = [];
-  // Twelve places on the stage. Each one shows a project of the current list; a place gets its next project
-  // while it is at the back, turned away from you, so the row is as long as it needs to be.
-  var slots = 12, fv = 0; // fv: the running number of the front place, never wrapped
-  function buildRing(list) {
-    if (front >= 0) ringStop();
-    P = list; N = P.length;
-    step = 360 / slots;
-    ringEl.innerHTML = ''; front = -1; ang = 0; vel = 0; target = null; hold = Date.now(); fv = 0;
-    cards = [];
-    for (var j = 0; j < slots; j++) cards.push(makeCard(j));
-    fill(true);
-    ringTick();
-  }
-  function mod(a, n) { return ((a % n) + n) % n; }
-  function makeCard(i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'lb-c';
-    b.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(calc(var(--u) * 6))';
-    b.innerHTML = '<span class="lb-f"><span class="lb-v" data-media></span><span class="lb-l"><b></b><i></i></span></span>';
-    b.addEventListener('click', function () { if (suppress) return; if (i === front) openRoom(P[b.__p]); else goTo(i); });
-    ringEl.appendChild(b);
-    return b;
-  }
-  function fill(all) {
-    for (var k = -5; k <= 6; k++) {
-      var v = fv + k, c = cards[mod(v, slots)], pi = mod(v, N);
-      if (c.__v === v || (!all && Math.abs(k) < 3 && c.__v !== undefined && c.__p === pi)) { c.__v = v; continue; }
-      c.__v = v; c.__p = pi;
-      var p = P[pi], m = $('[data-media]', c);
-      m.textContent = ''; m.appendChild(makeImg(p));
-      $('b', c).textContent = p.n; $('i', c).textContent = pad(pi + 1);
-      c.setAttribute('aria-label', 'Open ' + p.n);
-      c.tabIndex = Math.abs(k) < 3 ? 0 : -1;
-    }
-  }
-  var ringT = 0;
-  function ringStop() {
-    clearTimeout(ringT);
-    var c = cards[front], v = c && $('video', c);
-    if (v) { freeVideo(v); v.parentNode.removeChild(v); }
-  }
-  function ringPlay() {
-    clearTimeout(ringT);
-    ringT = setTimeout(function () {
-      var p = cards[front] && P[cards[front].__p], m = cards[front] && $('[data-media]', cards[front]);
-      if (!p || !p.v || !m || !ringVis || $('video', m)) return;
-      var v = makeVideo(p, 'ring'); // laid over the still, and shown once it moves
-      v.removeAttribute('poster'); v.style.opacity = '0'; v.style.transition = 'opacity .3s';
-      v.addEventListener('timeupdate', function () { if (v.currentTime > 0) v.style.opacity = '1'; });
-      if (reduce) v.style.opacity = '1';
-      m.appendChild(v);
-    }, 350);
-  }
-  function setFront(i) {
-    if (i === front) return;
-    if (front >= 0) { cards[front].classList.remove('on'); ringStop(); }
-    front = i;
-    var c = cards[i], pi = c.__p, p = P[pi];
-    c.classList.add('on');
-    ringPlay();
-    $('#work').style.setProperty('--acc', p.acc);
-    $('#spNum').textContent = pad(pi + 1) + ' / ' + pad(N);
-    $('#spName').textContent = p.n;
-    $('#spCat').textContent = p.c;
-    $('#spDesc').textContent = p.d;
-    var tp = $('#spType'); tp.hidden = !KIND[p.type]; tp.textContent = KIND[p.type] || '';
-    var sc = secOf(p), sl = $('#spSector');
-    if (sc) { sl.href = 'sectors/' + sc.slug + '/'; sl.textContent = 'More ' + sc.name.toLowerCase(); sl.hidden = false; } else sl.hidden = true;
-    goLink($('#spLive'), p, 'Live site ↗');
-    $('#spCase').href = 'work/' + p.slug + '/';
-    var info = $('#spInfo');
-    info.style.animation = 'none'; void info.offsetWidth; info.style.animation = 'swap .5s ease both';
-  }
-  function goTo(i) {
-    hold = Date.now();
-    var d = ((-i * step - ang) % 360 + 540) % 360 - 180;
-    target = ang + d;
-  }
-  function nudge(dir) { hold = Date.now(); target = Math.round((target === null ? ang : target) / step) * step + dir * step; }
-  function ringTick() {
-    if (!drag) {
-      if (target !== null) {
-        var diff = target - ang;
-        ang += diff * 0.09; vel = 0;
-        if (Math.abs(diff) < 0.05) { ang = target; target = null; }
-      } else {
-        var idle = !reduce && !hover && N > 1 && Date.now() - hold > 2500;
-        vel += ((idle ? -0.075 : 0) - vel) * 0.03;
-        ang += vel;
-      }
-    }
-    ringEl.style.transform = 'rotateY(' + ang.toFixed(3) + 'deg)';
-    var v = Math.round(-ang / step);
-    if (v !== fv) { fv = v; fill(); }
-    setFront(mod(v, slots));
-  }
-  (function bindStage() {
-    var lastX = 0, moved = 0;
-    stage.addEventListener('pointerdown', function (e) { drag = true; lastX = e.clientX; moved = 0; target = null; vel = 0; stage.style.cursor = 'grabbing'; });
-    window.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-      ang += dx * 0.2; vel = dx * 0.2;
-      if (moved > 6) suppress = true;
-    }, { passive: true });
-    var up = function () { if (!drag) return; drag = false; hold = Date.now(); stage.style.cursor = 'grab'; setTimeout(function () { suppress = false; }, 50); };
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', up);
-    stage.addEventListener('pointerenter', function () { hover = true; });
-    stage.addEventListener('pointerleave', function () { hover = false; });
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { ringVis = es[0].isIntersecting; if (ringVis) ringPlay(); else ringStop(); }).observe(stage);
-  })();
-
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-act]');
-    if (!a) return;
-    var act = a.getAttribute('data-act');
-    if (act === 'prev') nudge(1);
-    else if (act === 'next') nudge(-1);
-    else if (act === 'open') openRoom(P[cards[front].__p]);
-    else if (act === 'close') closeRoom();
+  room.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeRoom();
+    if (e.key !== 'Tab') return; // keep focus inside
+    var f = Array.prototype.filter.call(room.querySelectorAll('a[href],button,video'), function (x) { return x.offsetParent !== null && x.tabIndex >= 0; });
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
 
-  // ---------------------------------------------------------------- sector chips: rebuild the ring for one sector
-  var chipsEl = $('#spChips'), chipBtns = [];
-  var secLink = document.createElement('a');
-  secLink.className = 'lb-all';
-  function setFilter(slug) {
-    buildRing(slug === 'all' ? ALL.slice() : ALL.filter(function (p) { return p.sectors.indexOf(slug) >= 0; }));
-    chipBtns.forEach(function (b) {
-      var on = b.getAttribute('data-f') === slug;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var sc = SEC[slug];
-    if (sc) { secLink.href = 'sectors/' + sc.slug + '/'; secLink.textContent = 'Open the ' + sc.short.toLowerCase() + ' page'; }
-    else { secLink.href = '#sectors'; secLink.textContent = 'All sectors'; }
-  }
-  if (chipsEl) {
-    [{ slug: 'all', short: 'All work', count: ALL.length, acc: '#3B5BFF' }].concat(DATA.sectors).forEach(function (c) {
-      if (!c.count) return;
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-f', c.slug); b.setAttribute('data-acc', c.acc);
-      b.innerHTML = esc(c.short) + ' <span>' + c.count + '</span>';
-      b.addEventListener('click', function () { setFilter(c.slug); });
-      chipsEl.appendChild(b); chipBtns.push(b);
-    });
-    chipsEl.appendChild(secLink);
-  }
-  setFilter('all');
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeRoom(); });
+  window.openProject = openRoom; // js/list.js opens the viewer too
 
   // ---------------------------------------------------------------- 03 what I do: one site, pulled apart into six layers
   // Scrolling drives it: --e goes from 0 (one flat site) to 1 (layers apart), then the stack opens over each service in turn.
@@ -262,7 +104,7 @@
     var items = Array.prototype.slice.call(sec.querySelectorAll('.ly-list li'));
     var bars = Array.prototype.slice.call(sec.querySelectorAll('.ly-bars i'));
     var count = $('.ly-count b', sec);
-    var TINT = ['#E4EAFF', '#FFE6DC', '#FFF1C7', '#ECE5FF', '#DAF3E8', '#EDF3CF'];
+    var TINT = ['#E6EDFB', '#FBE8E1', '#FBF1D3', '#ECE8FB', '#DDF1E8', '#EEF3D9'];
     var A = 0.04, B = 0.27, C = 0.94; // apart between A and B; six services between B and C
     var vis = false, shown = -1, cur = -1, focus = null, gap = layers.map(function () { return -0.5; });
     sec.classList.add('live');
@@ -372,7 +214,7 @@
       $('#cnName').textContent = p.n;
       $('#cnDesc').textContent = p.d;
       $('#cnCase').href = 'work/' + p.slug + '/';
-      goLink($('#cnGo'), p, 'Open live site ↗');
+      goLink($('#cnGo'), p, 'Open the live site');
       screen.setAttribute('aria-label', 'Watch ' + p.n + ' big');
       if (rolled) roll(p);
       else { film.textContent = ''; film.appendChild(makeImg(p, '')); }
@@ -557,10 +399,8 @@
   // ---------------------------------------------------------------- frame loop
   function loop(now) {
     requestAnimationFrame(loop);
-    if (ringVis) ringTick();
     if (lyTick) lyTick();
     if (hallTick) hallTick(now);
   }
-  ringTick();
   requestAnimationFrame(loop);
 })();

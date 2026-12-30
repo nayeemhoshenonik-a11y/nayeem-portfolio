@@ -1,38 +1,38 @@
 /* 03 What I do: one site, pulled apart into six layers.
    js/main.js adds .live and drives --e (0 = one flat site, 1 = layers apart) and, per layer, --k (lift) and --dim.
    Without JS, or with reduced motion, it is one static screen with the layers apart and every service listed. */
-.ly{--e:1;--tint:#E4EAFF;position:relative;background:var(--tint);color:#12183F;transition:background-color .8s ease}
+.ly{--e:1;--tint:#E6EDFB;position:relative;background:var(--tint);color:#0E1A2B;transition:background-color .8s ease}
 .ly.live{height:360vh}
-.ly-pin{position:relative;box-sizing:border-box;min-height:100svh;display:grid;grid-template-columns:minmax(330px,.78fr) 1.22fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head stage" "info stage";column-gap:clamp(24px,4vw,64px);padding:clamp(56px,7vh,88px) clamp(20px,5vw,80px) clamp(36px,5vh,56px);overflow:hidden}
+.ly-pin{position:relative;box-sizing:border-box;min-height:100svh;display:grid;grid-template-columns:minmax(330px,.78fr) 1.22fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head stage" "info stage";column-gap:clamp(24px,4vw,64px);padding:clamp(76px,10vh,110px) var(--pad) clamp(36px,5vh,56px);overflow:hidden}
 .ly.live .ly-pin{position:sticky;top:0;height:100svh}
-.ly-pin::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#12183F1F 1.1px,transparent 1.5px);background-size:22px 22px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 80%,transparent)}
+.ly-pin::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0E1A2B1F 1.1px,transparent 1.5px);background-size:22px 22px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 80%,transparent)}
 
 /* words */
 .ly-head{grid-area:head;position:relative;align-self:end}
-.ly h2{margin:16px 0 0;font:700 clamp(46px,6.2vw,104px)/.88 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}
-.ly-lead{max-width:34ch;margin:20px 0 0;font-size:16px;line-height:1.55;color:#12183FB3}
+.ly h2{margin:0;font:620 clamp(46px,6.2vw,104px)/.88 var(--hd);letter-spacing:-.035em}
+.ly-lead{max-width:34ch;margin:20px 0 0;font-size:16px;line-height:1.55;color:#0E1A2BB3}
 .ly-info{grid-area:info;position:relative;align-self:start;margin-top:clamp(24px,4vh,44px)}
-.ly-list{margin:0;padding:0;list-style:none;border-top:1px solid #12183F2E}
-.ly-list li{border-bottom:1px solid #12183F2E}
-.ly-list button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border:0;background:none;color:#12183FA6;font:700 clamp(17px,1.45vw,21px)/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:color .3s}
-.ly-list button:hover{color:#12183F}
-.ly-list .n{display:grid;place-items:center;flex:none;width:38px;height:26px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--c);color:#12183F;font:600 14px/1 Inter,sans-serif;transition:background-color .3s,color .3s}
+.ly-list{margin:0;padding:0;list-style:none;border-top:1px solid #0E1A2B2E}
+.ly-list li{border-bottom:1px solid #0E1A2B2E}
+.ly-list button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border:0;background:none;color:#0E1A2BA6;font:620 clamp(17px,1.45vw,21px)/1.15 var(--hd);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:color .3s}
+.ly-list button:hover{color:#0E1A2B}
+.ly-list .n{display:grid;place-items:center;flex:none;width:38px;height:26px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--c);color:#0E1A2B;font:600 14px/1 var(--tx);transition:background-color .3s,color .3s}
 .ly-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .ly-more>div{min-height:0;overflow:hidden}
-.ly-more p{margin:0 0 0 52px;font-size:15px;line-height:1.5;color:#12183FCC}
-.ly-more .tags{margin-bottom:6px;font:600 15px/1.4 Inter,sans-serif;color:#12183F}
+.ly-more p{margin:0 0 0 52px;font-size:15px;line-height:1.5;color:#0E1A2BCC}
+.ly-more .tags{margin-bottom:6px;font:600 15px/1.4 var(--tx);color:#0E1A2B}
 .ly-more p:last-child{padding-bottom:16px}
-.ly-list li.on button{color:#12183F}
+.ly-list li.on button{color:#0E1A2B}
 .ly-list li.on .n{background:var(--c);color:#FFFFFF;box-shadow:none}
 .ly-list li.on .ly-more{grid-template-rows:1fr}
 .ly:not(.live) .ly-more{grid-template-rows:1fr}
 .ly-foot{display:flex;align-items:center;gap:16px;margin-top:22px}
-.ly-count{flex:none;font:800 22px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap}
-.ly-count{color:#12183F99}.ly-count b{color:#12183F}
+.ly-count{flex:none;font:620 22px/1 var(--hd);white-space:nowrap}
+.ly-count{color:#0E1A2B99}.ly-count b{color:#0E1A2B}
 .ly-bars{display:flex;gap:4px}
-.ly-bars i{width:22px;height:4px;border-radius:2px;background:#12183F26;transition:background-color .4s}
-.ly-bars i.on{background:#12183F}
-.ly-cta{margin-left:auto;display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:14px;background:#12183F;color:#FFFFFF;font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.ly-bars i{width:22px;height:4px;border-radius:2px;background:#0E1A2B26;transition:background-color .4s}
+.ly-bars i.on{background:#0E1A2B}
+.ly-cta{margin-left:auto;display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:99px;background:#0E1A2B;color:#FFFFFF;font:600 15px var(--tx);text-decoration:none;white-space:nowrap}
 .ly:not(.live) .ly-count,.ly:not(.live) .ly-bars{display:none}
 
 /* the stage */
@@ -49,23 +49,23 @@
 .ly-face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#FFFFFF2E,#FFFFFF00 34%);box-shadow:inset 0 0 0 calc(var(--lw) / 52 * .16) color-mix(in srgb,var(--c) 85%,transparent);pointer-events:none}
 .ly-face{transition:filter .5s ease}
 .ly-l.dim .ly-face{filter:saturate(.4) brightness(1.06) contrast(.9)}
-.ly-floor{position:absolute;inset:-8% -4%;border-radius:40%;background:radial-gradient(closest-side,#12183F3D,transparent);transform:translateZ(calc(var(--e) * (-2.5 * var(--gap) - 46px)));opacity:var(--e)}
+.ly-floor{position:absolute;inset:-8% -4%;border-radius:40%;background:radial-gradient(closest-side,#0E1A2B3D,transparent);transform:translateZ(calc(var(--e) * (-2.5 * var(--gap) - 46px)));opacity:var(--e)}
 
 /* labels that stay upright beside each layer */
-.ly-tag{position:absolute;left:100%;top:100%;display:flex;align-items:center;gap:8px;white-space:nowrap;transform-origin:0 50%;transform:translate(16px,-50%) rotateZ(calc(var(--e) * 38deg)) rotateX(calc(var(--e) * -56deg));opacity:calc((var(--e) - .55) * 2.3);font:600 15px/1 Inter,sans-serif;font-style:normal;color:#12183F;pointer-events:none}
-.ly-tag b{display:grid;place-items:center;min-width:30px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--c);color:#12183F;font-weight:600;transition:background-color .3s,color .3s}
+.ly-tag{position:absolute;left:100%;top:100%;display:flex;align-items:center;gap:8px;white-space:nowrap;transform-origin:0 50%;transform:translate(16px,-50%) rotateZ(calc(var(--e) * 38deg)) rotateX(calc(var(--e) * -56deg));opacity:calc((var(--e) - .55) * 2.3);font:600 15px/1 var(--tx);font-style:normal;color:#0E1A2B;pointer-events:none}
+.ly-tag b{display:grid;place-items:center;min-width:30px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--c);color:#0E1A2B;font-weight:600;transition:background-color .3s,color .3s}
 .ly-tag span{transition:opacity .4s}
 .ly-l.dim .ly-tag span{opacity:.5}
 .ly-l.on .ly-tag b{background:var(--c);color:#FFFFFF;box-shadow:none}
 
-.ly-hint{position:absolute;left:50%;bottom:4px;margin:0;translate:-50% 0;font:500 15px/1 Inter,sans-serif;color:#12183FB3;white-space:nowrap;opacity:calc(1 - var(--e) * 2.5);pointer-events:none}
+.ly-hint{position:absolute;left:50%;bottom:4px;margin:0;translate:-50% 0;font:500 15px/1 var(--tx);color:#0E1A2BB3;white-space:nowrap;opacity:calc(1 - var(--e) * 2.5);pointer-events:none}
 .ly-hint span{display:inline-block;animation:lyHint 1.4s ease-in-out infinite}
 @keyframes lyHint{50%{transform:translateY(4px)}}
 .ly:not(.live) .ly-hint{display:none}
 
 /* shorter laptop screens: tighter words so the list and the button fit */
 @media (min-width:861px) and (max-height:820px){
-  .ly-pin{padding-top:40px;padding-bottom:28px}
+  .ly-pin{padding-top:56px;padding-bottom:28px}
   .ly h2{margin-top:12px;font-size:clamp(40px,5vw,76px)}
   .ly-lead{display:none}
   .ly-info{margin-top:18px}
@@ -75,7 +75,7 @@
 }
 /* phones and narrow windows: words on top, the stack in the middle, one service at a time below */
 @media (max-width:860px){
-  .ly-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "stage" "info";row-gap:8px;padding:28px 20px 24px}
+  .ly-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "stage" "info";row-gap:8px;padding:76px 20px 24px}
   .ly h2{font-size:clamp(38px,11vw,56px)}
   .ly-lead{margin-top:12px;font-size:15px}
   .ly-stage{padding-right:56px;perspective:1300px}

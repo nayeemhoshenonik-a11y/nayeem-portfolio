@@ -104,7 +104,29 @@
       "owners": "restaurant owners",
       "customer": "guest",
       "offer": "Get a site built around your menu: your best dish moving on the first screen, prices people can read and one tap to order.",
-      "cta": "Get my menu site"
+      "cta": "Get my menu site",
+      "look": {
+        "img": "burger",
+        "word": "HUNGRY",
+        "font": "wBowlby",
+        "cap": 0.42,
+        "h": 0.72,
+        "y": 0.03,
+        "bg": [
+          "#FFD34D",
+          "#FFB300",
+          "#F59A00"
+        ],
+        "chip": "#FFB300",
+        "ink": "#4A0D02",
+        "on": "#FFFFFF",
+        "name": "#D9230A",
+        "shadow": "rgba(110,40,0,.45)",
+        "go": "See restaurant websites",
+        "credit": "mr-wala",
+        "obj": "Double smash burger from the MR. WALA site"
+      },
+      "run": "a restaurant or café"
     },
     {
       "slug": "healthcare",
@@ -199,7 +221,30 @@
       "owners": "clinic owners",
       "customer": "patient",
       "offer": "Get a calm site that explains your treatments, shows your doctors' hours and sends appointment requests to your front desk.",
-      "cta": "Get my clinic site"
+      "cta": "Get my clinic site",
+      "look": {
+        "img": "tooth",
+        "word": "Care",
+        "font": "wInter",
+        "cap": 0.52,
+        "h": 0.88,
+        "y": 0.02,
+        "rot": 8,
+        "bg": [
+          "#E4FBF6",
+          "#AEE9DF",
+          "#7FD3C7"
+        ],
+        "chip": "#AEE9DF",
+        "ink": "#06302E",
+        "on": "#FFFFFF",
+        "name": "#0B6A63",
+        "shadow": "rgba(6,70,64,.35)",
+        "go": "See clinic websites",
+        "credit": "dentex",
+        "obj": "Dental implant from the DENTEX site"
+      },
+      "run": "a clinic"
     },
     {
       "slug": "gyms",
@@ -468,7 +513,31 @@
         ]
       },
       "offer": "Get a timetable members can rely on, your plans side by side and free trial requests on your WhatsApp.",
-      "cta": "Get my gym site"
+      "cta": "Get my gym site",
+      "look": {
+        "img": "trainer",
+        "word": "FITNESS",
+        "font": "wAnybody",
+        "cap": 0.44,
+        "w": 0.46,
+        "y": -0.01,
+        "x": 0.02,
+        "rot": -10,
+        "bg": [
+          "#3A44C4",
+          "#232A8C",
+          "#161A5C"
+        ],
+        "chip": "#2B329C",
+        "ink": "#FFFFFF",
+        "on": "#161A5C",
+        "name": "#FFE53B",
+        "shadow": "rgba(4,6,40,.6)",
+        "go": "See the gym page",
+        "credit": "kerb",
+        "obj": "Knit trainer from the KERB site"
+      },
+      "run": "a gym"
     },
     {
       "slug": "salons",
@@ -617,7 +686,28 @@
         ]
       },
       "offer": "Get a service menu, a gallery of your own work and a booking link you can put on Facebook and Instagram.",
-      "cta": "Get my salon site"
+      "cta": "Get my salon site",
+      "look": {
+        "img": "drop",
+        "word": "Beauty",
+        "font": "wFraunces",
+        "cap": 0.46,
+        "at": "top",
+        "bg": [
+          "#FBEFE9",
+          "#F1D9D0",
+          "#E3BFB4"
+        ],
+        "chip": "#F1D9D0",
+        "ink": "#4C1526",
+        "on": "#FFFFFF",
+        "name": "#8E2440",
+        "shadow": "rgba(0,0,0,0)",
+        "go": "See the salon page",
+        "credit": "solune",
+        "obj": "Drop of liquid gold from the Solune site"
+      },
+      "run": "a salon"
     },
     {
       "slug": "fashion-retail",
@@ -712,7 +802,32 @@
       "owners": "fashion brands",
       "customer": "customer",
       "offer": "Get an online store where every product has its moment, with sizes, cart and checkout ready to use.",
-      "cta": "Get my online store"
+      "cta": "Get my online store",
+      "look": {
+        "img": "shoe",
+        "word": "FASHION",
+        "font": "wArchivo",
+        "cap": 0.42,
+        "w": 0.5,
+        "x": 0.045,
+        "y": -0.03,
+        "rot": -11,
+        "bl": 0.57,
+        "bg": [
+          "#5D8A12",
+          "#33500F",
+          "#17230B"
+        ],
+        "chip": "#33500F",
+        "ink": "#FFFFFF",
+        "on": "#17230B",
+        "name": "#D3F52C",
+        "shadow": "rgba(0,0,0,.55)",
+        "go": "See fashion and shop websites",
+        "credit": "strata",
+        "obj": "Running shoe from the STRATA site"
+      },
+      "run": "a clothing brand"
     },
     {
       "slug": "food-brands",
@@ -802,7 +917,30 @@
       "owners": "food and drink brands",
       "customer": "buyer",
       "offer": "Get a product site where the pack, the taste and the places to buy it do the selling.",
-      "cta": "Get my product site"
+      "cta": "Get my product site",
+      "look": {
+        "img": "bottle",
+        "word": "FLAVOUR",
+        "font": "wAnton",
+        "cap": 0.46,
+        "h": 0.92,
+        "y": 0.02,
+        "rot": 7,
+        "bg": [
+          "#FFC3DE",
+          "#FF9CC7",
+          "#FB7FB4"
+        ],
+        "chip": "#FF9CC7",
+        "ink": "#0B3B1B",
+        "on": "#FFFFFF",
+        "name": "#0F6A2C",
+        "shadow": "rgba(140,20,80,.38)",
+        "go": "See food and drink websites",
+        "credit": "bubba",
+        "obj": "Bottle of BUBBA lime"
+      },
+      "run": "a food or drink brand"
     },
     {
       "slug": "architecture",
@@ -892,7 +1030,25 @@
       "owners": "architects and designers",
       "customer": "client",
       "offer": "Get a portfolio that gives every project its own page, with large images and a short story beside them.",
-      "cta": "Get my portfolio site"
+      "cta": "Get my portfolio site",
+      "look": {
+        "img": "villa",
+        "word": "Spaces",
+        "font": "wLexend",
+        "cap": 0.3,
+        "at": "floor",
+        "bl": 0.4,
+        "bg": "linear-gradient(#A9C8E4,#DCE6EA 52%,#F3DFC8 74%)",
+        "chip": "#A9C8E4",
+        "ink": "#FFFFFF",
+        "on": "#12283F",
+        "name": "#FFFFFF",
+        "shadow": "rgba(0,0,0,0)",
+        "go": "See architecture websites",
+        "credit": "le-cercle",
+        "obj": "Low villa with a pool from the Le Cercle site"
+      },
+      "run": "an architecture studio"
     },
     {
       "slug": "education",
@@ -982,7 +1138,30 @@
       "owners": "schools and teachers",
       "customer": "student",
       "offer": "Get one place for courses, admission and class times, so parents and students find the answer without calling.",
-      "cta": "Get my school site"
+      "cta": "Get my school site",
+      "look": {
+        "img": "book",
+        "word": "learning",
+        "font": "wCaprasimo",
+        "cap": 0.5,
+        "h": 0.62,
+        "y": 0,
+        "rot": -5,
+        "bg": [
+          "#C6EAFF",
+          "#93D3FB",
+          "#66B9EE"
+        ],
+        "chip": "#93D3FB",
+        "ink": "#0F2C5C",
+        "on": "#FFFFFF",
+        "name": "#1B4596",
+        "shadow": "rgba(10,50,100,.42)",
+        "go": "See the education website",
+        "credit": "little-big-habits",
+        "obj": "Open picture book from the Little Big Habits site"
+      },
+      "run": "a school or course"
     },
     {
       "slug": "tech",
@@ -1072,7 +1251,29 @@
       "owners": "founders and product teams",
       "customer": "user",
       "offer": "Get a landing page that shows what your product does in one scroll and leads straight to a demo or sign-up.",
-      "cta": "Get my product page"
+      "cta": "Get my product page",
+      "look": {
+        "img": "phones",
+        "word": "Launch",
+        "font": "wInter",
+        "cap": 0.46,
+        "h": 0.86,
+        "y": 0,
+        "bg": [
+          "#F7CDB6",
+          "#E9A98C",
+          "#D58A6B"
+        ],
+        "chip": "#E9A98C",
+        "ink": "#40190E",
+        "on": "#FFFFFF",
+        "name": "#FFF3EA",
+        "shadow": "rgba(94,34,14,.42)",
+        "go": "See tech websites",
+        "credit": "aria-max",
+        "obj": "Headphones from the Aria Max site"
+      },
+      "run": "a software company"
     },
     {
       "slug": "automotive",
@@ -1162,7 +1363,31 @@
       "owners": "car brands, dealers and drivers",
       "customer": "buyer or fan",
       "offer": "Get a showroom page where every car can be turned, compared and asked about from a phone.",
-      "cta": "Get my showroom site"
+      "cta": "Get my showroom site",
+      "look": {
+        "img": "car",
+        "word": "SPEED",
+        "font": "wArchivo",
+        "cap": 0.5,
+        "w": 0.6,
+        "y": 0.03,
+        "x": 0.02,
+        "bl": 0.56,
+        "bg": [
+          "#FF4A3D",
+          "#DE1F26",
+          "#A80E1C"
+        ],
+        "chip": "#DE1F26",
+        "ink": "#FFFFFF",
+        "on": "#A80E1C",
+        "name": "#FFFFFF",
+        "shadow": "rgba(60,0,4,.6)",
+        "go": "See car websites",
+        "credit": "two-300",
+        "obj": "Silver sports car from the TWO/300 site"
+      },
+      "run": "a car business"
     },
     {
       "slug": "luxury",
@@ -1252,7 +1477,25 @@
       "owners": "luxury brands and agencies",
       "customer": "buyer",
       "offer": "Get a quiet, slow-moving site that gives one piece or one property the whole screen and brings private enquiries to you.",
-      "cta": "Get my private showcase"
+      "cta": "Get my private showcase",
+      "look": {
+        "img": "watch",
+        "word": "LUXURY",
+        "font": "wLexend",
+        "cap": 0.4,
+        "h": 0.84,
+        "y": -0.01,
+        "bg": "linear-gradient(118deg,#F5F5F4,#D8DADC 55%,#C0C3C6)",
+        "chip": "#D8DADC",
+        "ink": "#141516",
+        "on": "#FFFFFF",
+        "name": "#111214",
+        "shadow": "rgba(30,34,40,.38)",
+        "go": "See luxury websites",
+        "credit": "vauclair",
+        "obj": "Steel watch from the Vauclair site"
+      },
+      "run": "a luxury brand"
     }
   ],
   "projects": [

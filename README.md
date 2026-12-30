@@ -100,7 +100,7 @@ Every project gets a case study page at `work/<slug>/`: the brief, the idea, key
 ### Walkthroughs
 
 A project with a recording and no live demo gets a walkthrough page at `work/<slug>/explore/`,
-linked as "Explore the site" wherever a live demo would be. It shows the recording in a browser
+linked as "Scroll through it" wherever a live demo would be. It shows the recording in a browser
 window: it plays on its own, and scrolling, swiping, the arrow keys or dragging the bar move through
 it like scrolling the real page. The chapters come from `cs.mt`. These pages are kept out of the
 sitemap and point search engines to the case study.
@@ -109,10 +109,10 @@ Only describe what the recording shows. No invented clients, reviews or results.
 
 ### Change the site's colours
 
-They are all at the top of `css/style.css`: `--bg` is the page, `--bg2` the quieter bands, `--card` the cards, `--ink` the
-headings and dark buttons, `--hall` the dark cinema. The walkthrough pages have the same list at the top of `css/explore.css`.
-Sector and project colours come from `acc` in `data/portfolio.json`; `tools/build.py` works out a darker version of each one
-for text, so bright yellows and limes stay readable. Run `python3 tools/build.py` after a change.
+They are all at the top of `css/style.css`: `--bg` is the page, `--bg2` the quieter bands, `--ink` the headings and dark
+buttons, `--hi` links. The walkthrough pages have the same list at the top of `css/explore.css`. A project's colour is `acc` in
+`data/portfolio.json`; `tools/build.py` works out whether dark or white text reads better on it. An industry's colours are in its
+`look` (see below). Run `python3 tools/build.py` after a change.
 
 ### Results, client words and calls
 
@@ -130,51 +130,52 @@ word read as duplicates to visitors and to Google. Then run `python3 tools/build
 
 Extra fields in a sector:
 
-- `"offer"` and `"cta"`: the line and the button of the contact block at the bottom of the page.
+- `"look"`: how it appears on the home page, on its own page and as a tile. `img` is a cut-out picture in `assets/things/` (WebP
+  with a transparent background, taken from one of the projects), `credit` that project's slug, `word` the big word behind it and
+  `font` its letters (a small font file in `assets/fonts` that holds only the letters of its words: a new word needs a new
+  file). `bg` is three colours from the middle out, or a CSS gradient; `name` colours the word, `ink` the text, `on` the text on
+  the button. `h` or `w` is the size of the thing in screen heights or widths, `x`, `y`, `rot` nudge it, `cap` is the tallest the
+  word may get. `at` is `top` for something that hangs from the top edge, or `floor` for a picture that fills the bottom.
+- `"run"`: how it reads in the contact sentence ("I run a clinic").
+- `"offer"` and `"cta"`: the line and the button of the contact block.
 - `"related"` and `"demo"`: for a sector without its own project yet (gyms, salons). `related` lists the closest
-  projects and what each one brings; `demo` is the working sample on the first screen (`js/try.js`, kinds `week` and `book`).
-  Add a real project to the sector and the page switches to that project by itself; remove `demo` to get the project deck back.
+  projects and what each one brings; `demo` is a working sample (`js/try.js`, kinds `week` and `book`).
+  Add a real project to the sector and the page switches to that project by itself.
 
 ## Structure
 
 ```
-index.html            home page (sector hub between the SECTORS markers is generated)
-sectors/              sector pages (generated)
+index.html            home page (the blocks between START and END markers are generated)
+sectors/              industry pages (generated)
 work/                 one case study per project, plus work/<slug>/explore/ walkthroughs (generated)
 demos/                live demos (Dentex, BUBBA)
 data/portfolio.json   projects and sectors: edit this
-tools/build.py        builds sector pages, case studies, walkthroughs, js/data.js, sitemap.xml and robots.txt
+tools/build.py        builds everything above, js/data.js, sitemap.xml and robots.txt
 tools/serve.py        local preview server that lets videos seek
-css/style.css         animations and responsive rules
-css/front.css         home page first screen: the cinema front at dusk
-css/lobby.css         home page showroom: the lobby with the revolving stage
-css/props.css         the wall of turning objects, one per industry
-css/cut.css           "Keep moving. Keep building.": the film on the light table, under a loupe
-css/ticket.css        the contact form as a cinema ticket, and the closing shot, on every page
-css/inner.css         sector pages and case studies in the look of the home page
-css/sector.css        sector pages
-css/work.css          case study pages
-css/explore.css       walkthrough pages
-css/layers.css        home page "What I do": one site pulled apart into six layers as you scroll
-css/cinema.css        home page "Work that speaks": the theatre, with every project along the stage
-js/hall.js            draws the theatre and lights it with the colours of the film that is playing
-css/booth.css         home page about section: the projector and the film cans (skills), and the last line of the page
-css/process.css       home page "From idea to final site": one page at four stages
-tools/thumbs.py       small stills for the row along the stage; run it after adding a project image
-tools/scenes/         the Blender (bpy) scripts behind the theatre and the projector renders
-js/main.js            3D showroom ring with sector filter, the six layers, the theatre, the four stages
-js/front.js           first screen: switches the lamps of the cinema on, one group after another
-js/cut.js             the loupe on the light table
-js/props.js           plays the turning objects while you can see them
-js/stage.js           case studies: the film in the theatre
-js/sector.js          sector and case study pages: lazy videos, viewer
-js/menu.js            menu button on phones
-js/lead.js            contact form: writes the WhatsApp message or e-mail, and fills in the stub of the ticket
-js/try.js             working samples on the gym and salon pages
-js/explore.js         walkthrough pages: scroll, swipe, keys and drag move through the recording
+tools/wall.py         the picture sheet of the first screen; run it after a project's still changes
+tools/thumbs.py       small stills for the row along the stage of the theatre; run it after adding a project
+tools/scenes/         the Blender (bpy) scripts behind the theatre
+
+css/style.css         colours, letters, buttons, menu, the full-screen viewer: every page
+css/wall.css          home 1: two curved bands of real sites around the headline        js/wall.js (WebGL)
+css/list.css          home 2: every project as a name, the one you're on plays          js/list.js
+css/sell.css          home 3 and sector pages: a colour, a word and a product           js/sell.js
+css/layers.css        home 4: one site pulled apart into six layers as you scroll       js/main.js
+css/cinema.css        home 5: the theatre, lit by the film that is playing              js/hall.js, js/main.js
+css/process.css       home 6: one page at four stages                                   js/main.js
+css/me.css            home 7: about
+css/say.css           contact: one sentence with gaps, on every page                    js/lead.js
+css/letters.css       the end of every page: NAYEEM, each letter a running site         js/letters.js
+css/page.css          sector pages, the sector index and case studies                   js/sector.js, js/try.js
+css/explore.css       walkthrough pages                                                 js/explore.js
+js/menu.js            the floating menu
+
 assets/img            project stills and portrait
 assets/video          project screen recordings
-assets/fonts          the letters of the big name on the first screen (Fraunces, SIL Open Font License). Headings are
-                      Bricolage Grotesque, text is Inter, labels are JetBrains Mono, all from Google Fonts
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
+assets/wall           first screen: the picture sheet, and the same view as a still
+assets/things         the products, cut out of the projects' own pictures
+assets/letters        short, small films for the closing letters and the wall
+assets/fonts          Instrument Sans (text, and a narrow cut for headings) and the letters of the big words. All SIL Open
+                      Font License, see assets/fonts/LICENSE.txt
 ```

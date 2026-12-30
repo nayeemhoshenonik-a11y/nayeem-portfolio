@@ -1,0 +1,43 @@
+/* 3. What do you sell? Eleven industries, each with its own colour, word and real product (js/sell.js).
+   The same looks dress the top of every sector page and the tiles on sectors/. They come from "look" in data/portfolio.json. */
+@font-face{font-family:wBowlby;src:url(../assets/fonts/w-bowlby.woff2);font-display:block}
+@font-face{font-family:wAnton;src:url(../assets/fonts/w-anton.woff2);font-display:block}
+@font-face{font-family:wArchivo;src:url(../assets/fonts/w-archivo.woff2);font-display:block}
+@font-face{font-family:wCaprasimo;src:url(../assets/fonts/w-caprasimo.woff2);font-display:block}
+@font-face{font-family:wFraunces;src:url(../assets/fonts/w-fraunces.woff2);font-display:block}
+@font-face{font-family:wLexend;src:url(../assets/fonts/w-lexend.woff2);font-display:block}
+@font-face{font-family:wInter;src:url(../assets/fonts/w-inter.woff2);font-display:block}
+@font-face{font-family:wAnybody;src:url(../assets/fonts/w-anybody.woff2);font-display:block}
+.sl{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;color:var(--ki,var(--ink));transition:color .5s .15s;touch-action:pan-y}
+.wd{position:absolute;inset:0;background:var(--kb);clip-path:circle(0 at 50% 50%);visibility:hidden}
+.wd.on{visibility:visible}
+.wd-w{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;line-height:1;color:var(--kw);will-change:transform}
+.wd-w i{display:inline-block;font-style:normal}
+.th{position:absolute;z-index:5;left:50%;top:50%;width:0;height:0;visibility:hidden;pointer-events:none}
+.th.on{visibility:visible}
+.th>div{position:absolute;transform:translate(-50%,-50%);will-change:transform}
+.th img{width:100%;height:100%;max-width:none;filter:drop-shadow(0 30px 30px var(--ks))}
+.th.flat img{filter:none}
+.th i{position:absolute;inset:0;mix-blend-mode:soft-light;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:radial-gradient(circle at var(--sx,40%) var(--sy,20%),#FFFFFFF2,#FFF0 46%)}
+.sl h2{margin-bottom:4px;font:600 clamp(18px,1.45vw,23px)/1.3 var(--tx);letter-spacing:0}
+.sl-t{position:absolute;z-index:8;left:var(--pad);bottom:36px;width:min(400px,29vw)}
+.sl-t h3{font:620 clamp(30px,3.1vw,54px)/1 var(--hd);letter-spacing:-.03em}
+.sl-t p{margin:10px 0 18px;font-size:17px;line-height:1.45;max-width:30ch}
+.sl .b{background:var(--ki);color:var(--ko);transition:background-color .5s .15s,color .5s .15s,transform .25s}
+.sl-r{position:absolute;z-index:8;right:var(--pad);bottom:36px;text-align:right}
+.sl-c{margin-bottom:16px;font-size:16px;line-height:1.4}
+.sl-c b{font-weight:680}
+.sl-n{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:350px}
+.sl-n a{position:relative;width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #FFFFFF99;overflow:hidden;transition:width .45s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+.sl-n img{position:absolute;left:50%;top:50%;height:74%;width:auto;max-width:none;transform:translate(-50%,-50%)}
+.sl-n .wide img{width:82%;height:auto}
+.sl-n [aria-current=true]{width:74px;border-radius:99px;box-shadow:0 0 0 3px #fff}
+.sl-n .wide[aria-current=true] img{width:62%}
+.tx{transition:opacity .22s}.tx.sw{opacity:0}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .sl-t{right:var(--pad);bottom:96px;width:auto}.sl-t h3{font-size:clamp(32px,8.6vw,52px)}.sl-t p{margin:6px 0 14px}
+  .sl-c{display:none}
+  .sl-r{left:0;right:0;bottom:22px;text-align:left}
+  .sl-n{flex-wrap:nowrap;max-width:none;justify-content:flex-start;padding:4px var(--pad);overflow-x:auto;scrollbar-width:none}.sl-n::-webkit-scrollbar{display:none}
+  .sl-n a{flex:none}
+}

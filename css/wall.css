@@ -1,0 +1,16 @@
+/* 1. First screen: two curved bands of real sites drift past the headline (js/wall.js). The picture behind is the same
+   view, still: it shows before the canvas is ready, without WebGL and with reduced motion. */
+.wl{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#fff 0,#F2F5F8 45%,#D8DFE7 100%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.wl.d{cursor:grabbing}
+.wl-s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.wl.on .wl-s{opacity:0}
+.wl canvas{position:absolute;inset:0;width:100%;height:100%}
+.wl-t{position:absolute;left:50%;top:51.5%;width:min(92vw,1100px);transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.wl h1{font:640 clamp(38px,5.2vw,96px)/.98 var(--hd);letter-spacing:-.038em}
+.wl p{max-width:46ch;margin:.9em auto 0;font-size:clamp(16.5px,1.25vw,21px);line-height:1.45;color:var(--body)}
+.wl-a{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px}
+.wl-a>*{pointer-events:auto}
+.wl-i{position:absolute;z-index:3;left:0;top:0;padding:9px 15px;border-radius:12px;background:var(--ink);color:#fff;font-size:15.5px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.wl-i b{display:block;font-weight:650}
+@media (max-height:700px) and (min-width:861px){.wl h1{font-size:clamp(38px,4.7vw,66px)}.wl p{display:none}}
+@media (max-width:760px),(max-aspect-ratio:1/1){.wl h1{font-size:min(11.2vw,84px)}.wl p{max-width:32ch}.wl-a{gap:20px}}

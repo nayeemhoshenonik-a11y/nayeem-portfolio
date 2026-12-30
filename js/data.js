@@ -3,101 +3,57 @@ window.PORTFOLIO = {
  "sectors": [
   {
    "slug": "restaurants",
-   "name": "Restaurants & Cafés",
    "short": "Restaurants",
-   "acc": "#FF5A3C",
-   "tagline": "Menus that make people hungry",
-   "at": "#C61E00",
    "count": 7
   },
   {
    "slug": "healthcare",
-   "name": "Healthcare & Clinics",
    "short": "Healthcare",
-   "acc": "#4FD1C5",
-   "tagline": "Calm, clear sites that book patients",
-   "at": "#1D6F67",
    "count": 1
   },
   {
    "slug": "gyms",
-   "name": "Gyms & Fitness",
    "short": "Gyms",
-   "acc": "#38C6FF",
-   "tagline": "Timetables that fill classes",
-   "at": "#006994",
    "count": 0
   },
   {
    "slug": "salons",
-   "name": "Salons & Beauty",
    "short": "Salons",
-   "acc": "#FF9BC8",
-   "tagline": "Bookings without the phone call",
-   "at": "#C40058",
    "count": 0
   },
   {
    "slug": "fashion-retail",
-   "name": "Fashion & Retail",
    "short": "Fashion",
-   "acc": "#D4F534",
-   "tagline": "Stores with a walk-in feeling",
-   "at": "#5B6C05",
    "count": 7
   },
   {
    "slug": "food-brands",
-   "name": "Food & Drink Brands",
    "short": "Food brands",
-   "acc": "#FFB547",
-   "tagline": "Product sites you can almost taste",
-   "at": "#8E5500",
    "count": 4
   },
   {
    "slug": "architecture",
-   "name": "Architecture & Interiors",
    "short": "Architecture",
-   "acc": "#8CC97A",
-   "tagline": "Portfolios that let the work breathe",
-   "at": "#337021",
    "count": 1
   },
   {
    "slug": "education",
-   "name": "Education & Kids",
    "short": "Education",
-   "acc": "#B28CFF",
-   "tagline": "Learning that feels like play",
-   "at": "#7530FF",
    "count": 1
   },
   {
    "slug": "tech",
-   "name": "Tech & SaaS",
    "short": "Tech & SaaS",
-   "acc": "#5B8CFF",
-   "tagline": "Products explained in one scroll",
-   "at": "#044FFF",
    "count": 3
   },
   {
    "slug": "automotive",
-   "name": "Automotive & Motorsport",
    "short": "Automotive",
-   "acc": "#FF3D5E",
-   "tagline": "Machines that move on screen",
-   "at": "#CC0023",
    "count": 2
   },
   {
    "slug": "luxury",
-   "name": "Luxury & Real Estate",
    "short": "Luxury",
-   "acc": "#E3C896",
-   "tagline": "Calm, slow and worth the price",
-   "at": "#815F22",
    "count": 3
   }
  ],
@@ -124,7 +80,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "",
-   "at": "#4E6D0F"
+   "pa": "#A6E22E",
+   "on": "#0E1A2B"
   },
   {
    "slug": "solune",
@@ -148,7 +105,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/solune/explore/",
-   "at": "#7B5E24"
+   "pa": "#B08D45",
+   "on": "#0E1A2B"
   },
   {
    "slug": "vauclair",
@@ -170,7 +128,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/vauclair/explore/",
-   "at": "#646464"
+   "pa": "#CFCFCF",
+   "on": "#0E1A2B"
   },
   {
    "slug": "chai-theory",
@@ -193,7 +152,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/chai-theory/explore/",
-   "at": "#A14C2F"
+   "pa": "#A56049",
+   "on": "#FFFFFF"
   },
   {
    "slug": "stack-shack",
@@ -215,7 +175,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/stack-shack/explore/",
-   "at": "#CA0418"
+   "pa": "#E3051B",
+   "on": "#FFFFFF"
   },
   {
    "slug": "weeby",
@@ -237,7 +198,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/weeby/explore/",
-   "at": "#C1125C"
+   "pa": "#E2156B",
+   "on": "#FFFFFF"
   },
   {
    "slug": "keel",
@@ -259,7 +221,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/keel/explore/",
-   "at": "#3649FF"
+   "pa": "#4A5BFF",
+   "on": "#FFFFFF"
   },
   {
    "slug": "two-300",
@@ -281,7 +244,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/two-300/explore/",
-   "at": "#C8143C"
+   "pa": "#C8143C",
+   "on": "#FFFFFF"
   },
   {
    "slug": "le-cercle",
@@ -303,7 +267,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/le-cercle/explore/",
-   "at": "#885827"
+   "pa": "#C9A27A",
+   "on": "#0E1A2B"
   },
   {
    "slug": "aria-max",
@@ -325,7 +290,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/aria-max/explore/",
-   "at": "#6643E3"
+   "pa": "#B9A9F2",
+   "on": "#0E1A2B"
   },
   {
    "slug": "joes-coffee",
@@ -347,7 +313,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/joes-coffee/explore/",
-   "at": "#875A27"
+   "pa": "#C69C6D",
+   "on": "#0E1A2B"
   },
   {
    "slug": "hamilton-44",
@@ -369,7 +336,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/hamilton-44/explore/",
-   "at": "#CD0500"
+   "pa": "#E10600",
+   "on": "#FFFFFF"
   },
   {
    "slug": "flowbase",
@@ -391,7 +359,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/flowbase/explore/",
-   "at": "#7E42C8"
+   "pa": "#B491DF",
+   "on": "#0E1A2B"
   },
   {
    "slug": "dentex",
@@ -415,7 +384,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "",
-   "at": "#164CFF"
+   "pa": "#2A5CFF",
+   "on": "#FFFFFF"
   },
   {
    "slug": "mr-wala",
@@ -438,7 +408,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/mr-wala/explore/",
-   "at": "#875C0E"
+   "pa": "#E9A831",
+   "on": "#0E1A2B"
   },
   {
    "slug": "volta",
@@ -460,7 +431,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/volta/explore/",
-   "at": "#B53B19"
+   "pa": "#E2552E",
+   "on": "#0E1A2B"
   },
   {
    "slug": "strata",
@@ -482,7 +454,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/strata/explore/",
-   "at": "#5B6C05"
+   "pa": "#D4F534",
+   "on": "#0E1A2B"
   },
   {
    "slug": "hale",
@@ -505,7 +478,8 @@ window.PORTFOLIO = {
    ],
    "ar": "720 / 496",
    "x": "work/hale/explore/",
-   "at": "#845B26"
+   "pa": "#CDBBA4",
+   "on": "#0E1A2B"
   },
   {
    "slug": "wok-wave",
@@ -528,7 +502,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/wok-wave/explore/",
-   "at": "#CA0022"
+   "pa": "#FF3B5C",
+   "on": "#0E1A2B"
   },
   {
    "slug": "bm-shell",
@@ -551,7 +526,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/bm-shell/explore/",
-   "at": "#5F38FF"
+   "pa": "#7456F0",
+   "on": "#FFFFFF"
   },
   {
    "slug": "tumble",
@@ -573,7 +549,8 @@ window.PORTFOLIO = {
    ],
    "ar": "720 / 496",
    "x": "work/tumble/explore/",
-   "at": "#925429"
+   "pa": "#C9773F",
+   "on": "#0E1A2B"
   },
   {
    "slug": "kerb",
@@ -595,7 +572,8 @@ window.PORTFOLIO = {
    ],
    "ar": "720 / 496",
    "x": "work/kerb/explore/",
-   "at": "#B0410B"
+   "pa": "#F26B2A",
+   "on": "#0E1A2B"
   },
   {
    "slug": "verdant",
@@ -617,7 +595,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/verdant/explore/",
-   "at": "#337021"
+   "pa": "#8CC97A",
+   "on": "#0E1A2B"
   },
   {
    "slug": "crosta",
@@ -639,7 +618,8 @@ window.PORTFOLIO = {
    ],
    "ar": "720 / 496",
    "x": "work/crosta/explore/",
-   "at": "#5B46D6"
+   "pa": "#5B46D6",
+   "on": "#FFFFFF"
   },
   {
    "slug": "colour-drop",
@@ -662,7 +642,8 @@ window.PORTFOLIO = {
    ],
    "ar": "720 / 496",
    "x": "work/colour-drop/explore/",
-   "at": "#1E54EB"
+   "pa": "#3D6AE7",
+   "on": "#FFFFFF"
   },
   {
    "slug": "froth",
@@ -684,7 +665,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1152 / 720",
    "x": "work/froth/explore/",
-   "at": "#8E5500"
+   "pa": "#FFB547",
+   "on": "#0E1A2B"
   },
   {
    "slug": "vitrine",
@@ -707,7 +689,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1120 / 770",
    "x": "work/vitrine/explore/",
-   "at": "#805D25"
+   "pa": "#D8C29E",
+   "on": "#0E1A2B"
   },
   {
    "slug": "little-big-habits",
@@ -729,7 +712,8 @@ window.PORTFOLIO = {
    ],
    "ar": "1080 / 678",
    "x": "work/little-big-habits/explore/",
-   "at": "#1B7442"
+   "pa": "#2DBE6C",
+   "on": "#0E1A2B"
   }
  ]
 };

@@ -57,7 +57,7 @@
       "addons": [
         "Online ordering with cart and delivery areas",
         "QR menu for tables",
-        "Bangla and English menu",
+        "Menu in two languages",
         "Monthly menu and offer updates"
       ],
       "steps": [
@@ -103,8 +103,6 @@
       "noun": "restaurant",
       "owners": "restaurant owners",
       "customer": "guest",
-      "bn": "মেনু, দাম, ঠিকানা আর অর্ডারের বোতাম এক জায়গায়। কাস্টমারকে আর ইনবক্সে দাম জিজ্ঞেস করতে হবে না।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার রেস্টুরেন্টের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a site built around your menu: your best dish moving on the first screen, prices people can read and one tap to order.",
       "cta": "Get my menu site"
     },
@@ -153,7 +151,7 @@
       ],
       "addons": [
         "Live 3D treatment explainers, like Dentex",
-        "Bangla and English pages",
+        "Pages in two languages",
         "Appointment reminder messages",
         "Before/after gallery with patient consent"
       ],
@@ -200,8 +198,6 @@
       "noun": "clinic",
       "owners": "clinic owners",
       "customer": "patient",
-      "bn": "কোন ডাক্তার কবে বসেন, কী চিকিৎসা হয় আর সিরিয়াল কীভাবে নিতে হয়, রোগী ফোন করার আগেই সব জেনে যাবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ক্লিনিকের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a calm site that explains your treatments, shows your doctors' hours and sends appointment requests to your front desk.",
       "cta": "Get my clinic site"
     },
@@ -251,7 +247,7 @@
         "Member login with plan expiry date",
         "Fee payment by bKash, Nagad or card",
         "A page for each branch",
-        "Bangla and English pages"
+        "Pages in two languages"
       ],
       "steps": [
         {
@@ -296,8 +292,6 @@
       "noun": "gym",
       "owners": "gym owners",
       "customer": "member",
-      "bn": "ক্লাসের সময়, ট্রেইনার, ফি আর মেয়েদের আলাদা সময়, সব এক পাতায়। ফ্রি ট্রায়ালের রিকোয়েস্ট সরাসরি আপনার WhatsApp-এ।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার জিমের জন্য একটা ওয়েবসাইট দরকার।",
       "related": [
         {
           "slug": "froth",
@@ -521,7 +515,7 @@
       "addons": [
         "Full calendar that blocks taken slots",
         "Gift cards and seasonal offers",
-        "Bangla and English pages",
+        "Pages in two languages",
         "Monthly gallery and price updates"
       ],
       "steps": [
@@ -567,8 +561,6 @@
       "noun": "salon",
       "owners": "salon and parlour owners",
       "customer": "client",
-      "bn": "সার্ভিস, দাম আর সময় দেখে ক্লায়েন্ট নিজেই বুকিং পাঠাবেন। ফোন ধরতে গিয়ে আর কাজ থামাতে হবে না।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সেলুন/পার্লারের জন্য একটা ওয়েবসাইট দরকার।",
       "related": [
         {
           "slug": "solune",
@@ -719,8 +711,6 @@
       "noun": "fashion",
       "owners": "fashion brands",
       "customer": "customer",
-      "bn": "ছবি, সাইজ, দাম আর অর্ডার, সব আপনার নিজের অনলাইন দোকানে। ক্রেতা রাত দুইটাতেও অর্ডার দিতে পারবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার দোকানের জন্য একটা অনলাইন স্টোর দরকার।",
       "offer": "Get an online store where every product has its moment, with sizes, cart and checkout ready to use.",
       "cta": "Get my online store"
     },
@@ -811,8 +801,6 @@
       "noun": "food brand",
       "owners": "food and drink brands",
       "customer": "buyer",
-      "bn": "আপনার পণ্যে কী আছে, কেন আলাদা আর কোথায় পাওয়া যায়, পুরো গল্পটা এক পাতায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার খাবারের ব্র্যান্ডের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a product site where the pack, the taste and the places to buy it do the selling.",
       "cta": "Get my product site"
     },
@@ -861,7 +849,7 @@
       "addons": [
         "3D model or walkthrough of a project",
         "Before/after slider for renovations",
-        "Bangla and English",
+        "Pages in two languages",
         "Updates for each new project"
       ],
       "steps": [
@@ -903,8 +891,6 @@
       "noun": "studio",
       "owners": "architects and designers",
       "customer": "client",
-      "bn": "আপনার কাজগুলো বড় ছবিতে, গুছিয়ে সাজানো। ক্লায়েন্ট দেখা করার আগেই কাজের মান বুঝে যাবেন।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার আর্কিটেকচার/ইন্টেরিয়র প্রতিষ্ঠানের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a portfolio that gives every project its own page, with large images and a short story beside them.",
       "cta": "Get my portfolio site"
     },
@@ -953,7 +939,7 @@
       "addons": [
         "Online course area with videos",
         "Online fee payment with bKash",
-        "Bangla and English",
+        "Pages in two languages",
         "Student result lookup"
       ],
       "steps": [
@@ -984,8 +970,8 @@
           "a": "Yes. bKash or card payments can be added through a payment gateway, with a receipt by SMS or email."
         },
         {
-          "q": "Can the site be in Bangla?",
-          "a": "Yes. Pages can be in Bangla, English or both, with a simple language switch."
+          "q": "Can the site be in more than one language?",
+          "a": "Yes. Every page can come in two languages, with a simple switch between them."
         }
       ],
       "ctaTitle": "Teaching something? Let's build where it starts.",
@@ -995,8 +981,6 @@
       "noun": "school",
       "owners": "schools and teachers",
       "customer": "student",
-      "bn": "ভর্তি, কোর্স, ফি আর ক্লাসের সময়, অভিভাবক যা জানতে চান তার সব উত্তর এক জায়গায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার স্কুল/কোচিংয়ের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get one place for courses, admission and class times, so parents and students find the answer without calling.",
       "cta": "Get my school site"
     },
@@ -1045,7 +1029,7 @@
       "addons": [
         "Interactive product demo",
         "Docs or help centre",
-        "Bangla and English",
+        "Pages in two languages",
         "Launch page for each new feature"
       ],
       "steps": [
@@ -1087,8 +1071,6 @@
       "noun": "product",
       "owners": "founders and product teams",
       "customer": "user",
-      "bn": "আপনার সফটওয়্যার কী কাজে লাগে, এক স্ক্রলেই যেন বোঝা যায়। তারপর সরাসরি ডেমো বা সাইনআপ।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার সফটওয়্যারের জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a landing page that shows what your product does in one scroll and leads straight to a demo or sign-up.",
       "cta": "Get my product page"
     },
@@ -1137,7 +1119,7 @@
       "addons": [
         "Car configurator",
         "Results that update after each race",
-        "Bangla and English",
+        "Pages in two languages",
         "Social feed"
       ],
       "steps": [
@@ -1179,8 +1161,6 @@
       "noun": "motoring",
       "owners": "car brands, dealers and drivers",
       "customer": "buyer or fan",
-      "bn": "গাড়ির ছবি, ফিচার আর দাম এমনভাবে দেখানো, যেন শোরুমে আসার আগেই পছন্দ হয়ে যায়।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার গাড়ির ব্যবসার জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a showroom page where every car can be turned, compared and asked about from a phone.",
       "cta": "Get my showroom site"
     },
@@ -1271,8 +1251,6 @@
       "noun": "luxury",
       "owners": "luxury brands and agencies",
       "customer": "buyer",
-      "bn": "দামি জিনিস দামি ভাবেই দেখানো দরকার। শান্ত ডিজাইন, বড় ছবি আর আগ্রহী ক্রেতার জন্য সরাসরি যোগাযোগ।",
-      "bnwa": "হ্যালো, আপনার ওয়েবসাইট দেখে লিখছি। আমার ব্র্যান্ড/প্রপার্টি ব্যবসার জন্য একটা ওয়েবসাইট দরকার।",
       "offer": "Get a quiet, slow-moving site that gives one piece or one property the whole screen and brings private enquiries to you.",
       "cta": "Get my private showcase"
     }
@@ -2323,7 +2301,7 @@
           },
           {
             "h": "Story band",
-            "p": "Mr. Chinesewala. “One wok. Full flame. No shortcuts.” A sideways scroll along the burner, with Bangla labels next to the English."
+            "p": "Mr. Chinesewala. “One wok. Full flame. No shortcuts.” A sideways scroll along the burner, with small Hindi labels next to the English."
           },
           {
             "h": "Heat picker",

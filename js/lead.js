@@ -1,5 +1,5 @@
 /* Short contact form: three answers become a WhatsApp message or an e-mail. Nothing is stored or sent from here;
-   the visitor sees the message in their own app and presses send. */
+   the visitor sees the message in their own app and presses send. The form is a ticket: its stub shows the answers. */
 (function () {
   'use strict';
   var f = document.querySelector('[data-lead]');
@@ -15,10 +15,24 @@
     return f.reportValidity();
   }
   f.elements.name.addEventListener('input', function () { this.setCustomValidity(''); });
+  // the stub fills itself in while you write
+  var stub = f.querySelector('.tk-b');
+  function put(k, v) { var el = stub && stub.querySelector('[data-tk=' + k + ']'); if (el) el.textContent = v; }
+  function print() {
+    var need = f.querySelector('[name=need]:checked');
+    put('name', f.elements.name.value.trim() || 'Your name');
+    put('what', need ? need.nextElementSibling.textContent : '');
+    put('biz', f.elements.business.value);
+  }
+  f.addEventListener('input', print);
+  f.addEventListener('change', print);
+  print();
+  function tear() { if (!stub) return; f.classList.remove('torn'); void f.offsetWidth; f.classList.add('torn'); setTimeout(function () { f.classList.remove('torn'); }, 2600); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!ok()) return;
     var url = 'https://wa.me/' + f.getAttribute('data-wa') + '?text=' + encodeURIComponent(text());
+    tear();
     window.open(url, '_blank', 'noopener');
   });
   f.querySelector('[data-by-mail]').addEventListener('click', function () {

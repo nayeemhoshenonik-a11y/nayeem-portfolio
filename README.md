@@ -130,7 +130,6 @@ word read as duplicates to visitors and to Google. Then run `python3 tools/build
 
 Extra fields in a sector:
 
-- `"bn"`: the Bangla line under the first text, `"bnwa"`: the Bangla WhatsApp message behind its link.
 - `"offer"` and `"cta"`: the line and the button of the contact block at the bottom of the page.
 - `"related"` and `"demo"`: for a sector without its own project yet (gyms, salons). `related` lists the closest
   projects and what each one brings; `demo` is the working sample on the first screen (`js/try.js`, kinds `week` and `book`).

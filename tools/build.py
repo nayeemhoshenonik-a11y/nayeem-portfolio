@@ -24,7 +24,6 @@ BASE = SITE["base"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800'
          '&family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
-FONTS_BN = FONTS.replace("&display=swap", "&family=Anek+Bangla:wght@400..700&display=swap")
 ARROW = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 CHECK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" '
@@ -152,7 +151,7 @@ def jpeg_size(rel):
 
 
 # ---------------------------------------------------------------- shared pieces
-def head(title, desc, path, image, root, extra="", og="website", fonts=FONTS):
+def head(title, desc, path, image, root, extra="", og="website", fonts=FONTS, more=""):
     canon = BASE + path
     return f"""<!doctype html>
 <html lang="en">
@@ -173,6 +172,9 @@ def head(title, desc, path, image, root, extra="", og="website", fonts=FONTS):
 {fonts}
 <link rel="stylesheet" href="{root}css/style.css">
 <link rel="stylesheet" href="{root}css/sector.css">
+<link rel="stylesheet" href="{root}css/props.css">
+<link rel="stylesheet" href="{root}css/ticket.css">
+{more}<link rel="stylesheet" href="{root}css/inner.css">
 {extra}</head>"""
 
 
@@ -182,59 +184,37 @@ def topbar(root, current):
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for t, h, k in links)
     return f"""<header class="top">
-<a class="logo" href="{root}">nayeem<span>.</span></a>
+<a class="logo" href="{root}">Nayeem Hoshen</a>
 <nav class="navs" aria-label="Main">{nav}</nav>
-<a class="btn light sm" href="#contact">Let's talk ↗</a>
+<a class="btn light sm" href="#contact">Let's talk</a>
 <details class="mm"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu">{nav}</nav></details>
 </header>"""
 
 
-def sketch(s):
-    """Card picture for a sector without its own project: two small screens drawn from its working sample."""
-    dm = s["demo"]
-    row = lambda a, b, on="": f'<span class="skr{on}"><b>{e(a)}</b><small>{e(b)}</small></span>'
-    if dm["kind"] == "week":
-        a, b = dm["days"][0], dm["days"][2]
-        screens = [(a["d"], [row(c[1], c[0]) for c in a["c"]]), (b["d"], [row(c[1], c[0], " on" if c[3] else "") for c in b["c"]])]
-    else:
-        sv = dm["services"]
-        screens = [("Times", [row(t, dm["days"][2]) for t in dm["times"][:3]]),
-                   ("Services", [row(n, minutes(m), " on" if j in dm["pick"] else "") for j, (n, m) in enumerate(sv[:3])])]
-    return "".join(f'<span class="skc"><em>{e(t)}</em>{"".join(rows)}</span>' for t, rows in screens)
+PROP = {"restaurants": "#D8391D", "healthcare": "#2C8E88", "gyms": "#2B79C4", "salons": "#E0628E", "fashion-retail": "#8FA91F", "food-brands": "#EE9423",
+        "architecture": "#5C8A4C", "education": "#7E57BE", "tech": "#2F4DE8", "automotive": "#C32A3C", "luxury": "#234F47", "other": "#DCCBA8"}
+PROP_OBJ = {"restaurants": "burger", "healthcare": "capsule", "gyms": "kettlebell", "salons": "hair dryer", "fashion-retail": "handbag", "food-brands": "soda can",
+            "architecture": "model house", "education": "alphabet blocks", "tech": "old computer", "automotive": "toy racing car", "luxury": "diamond ring", "other": "question mark"}
 
 
-def minutes(m):
-    h, r = divmod(m, 60)
-    return " ".join(x for x in (f"{h} hr" if h else "", f"{r} min" if r else "") if x)
+def turning(slug, root):
+    return f'''<video data-turn="{root}assets/props/{slug}.mp4" poster="{root}assets/props/{slug}.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>'''
 
 
-def sector_card(s, root, idx):
-    ps = in_sector(s["slug"])
-    if not ps:
-        label, pic = "New", f'<span class="thumbs sk" aria-hidden="true">{sketch(s)}</span>'
-        return card_html(s, root, idx, label, pic)
-    imgs = "".join(f'<img src="{root}{e(p["img"])}" alt="" loading="lazy" style="object-position:{e(p["pos"])}">' for p in ps[:3])
-    one = " one" if len(ps) == 1 else ""
-    return card_html(s, root, idx, plural(len(ps), "project"), f'<span class="thumbs{one}" aria-hidden="true">{imgs}</span>')
+def prop(slug, root, href, name, text, count):
+    c = f"<span>{count}</span>" if count else ""
+    return f"""<a class="pp{' dk' if slug == 'other' else ''}" href="{href}" style="--pc:{PROP[slug]}">{turning(slug, root)}
+<span class="pp-t"><b>{e(name)}</b>{c}</span><span class="pp-d">{e(text)}</span></a>"""
 
 
-def card_html(s, root, idx, label, pic):
-    return f"""<a class="scard" href="{root}sectors/{s['slug']}/" style="{accent('c', s['acc'])}">
-<span class="row"><span>{idx:02d}</span><b>{label}</b></span>
-{pic}
-<h3>{e(s['name'])}</h3>
-<p>{e(s['tagline'])}. {e(s['for'])}.</p>
-<span class="go">Web design for {e(s['short'].lower())} {ARROW}</span>
-</a>"""
-
-
-def other_card(root, contact_href):
-    return f"""<a class="scard other" href="{contact_href}" style="{accent('c', '#3B5BFF')}">
-<span class="row"><span>+</span><b>Your industry</b></span>
-<h3>Not on the list?</h3>
-<p>Tell me what your business does. If I can build for it, yours can be the next page here.</p>
-<span class="go">Tell me about it {ARROW}</span>
-</a>"""
+def props(root, skip="", contact="#contact"):
+    out = []
+    for s in SECTORS:
+        if s["slug"] != skip:
+            n = len(in_sector(s["slug"]))
+            out.append(prop(s["slug"], root, f"{root}sectors/{s['slug']}/", s["name"], s["tagline"] + ".", plural(n, "project") if n else ""))
+    out.append(prop("other", root, contact, "Not on the list?", "Tell me what your business does. If I can build for it, yours can be the next one here.", ""))
+    return f'<div class="pp-wall">{"".join(out)}</div>'
 
 
 NEEDS = [("One-page site", "a one-page site"), ("Full website", "a full website"), ("Online store", "an online store"),
@@ -248,31 +228,44 @@ def lead_form(slug="", button="Send on WhatsApp"):
                     for i, (n, v) in enumerate(NEEDS))
     call = (f'<a href="{e(SITE["booking"])}" target="_blank" rel="noopener">Book a free 20-minute call</a>' if SITE.get("booking") else "")
     return f"""<form class="lf" data-lead data-wa="{SITE['whatsapp']}" data-mail="{SITE['email']}">
+<div class="tk-a">
 <div class="f"><label for="lfName">Your name</label><input id="lfName" name="name" type="text" autocomplete="name" maxlength="60" required></div>
 <div class="f"><label for="lfBiz">Your business</label><select id="lfBiz" name="business" required>{'' if slug else '<option value="" selected disabled>Choose one</option>'}{opts}<option>Something else</option></select></div>
 <fieldset class="f"><legend>What do you need?</legend><div class="ch">{chips}</div></fieldset>
-<button class="go" type="submit">{e(button)} ↗</button>
+<button class="go" type="submit">{e(button)}</button>
 <div class="alt"><button type="button" data-by-mail>Send by email instead</button>{call}</div>
 <small>Opens WhatsApp with your message written. You press send. I reply within 24 hours.</small>
+</div>
+<div class="tk-b" aria-hidden="true">
+<p>Admit one</p>
+<p class="tk-no"><small>Project</small>{len(PROJECTS) + 1}</p>
+<div class="tk-for"><b data-tk="name">Your name</b><span data-tk="what">A full website</span><span data-tk="biz">{e(next((x["name"] for x in SECTORS if x["slug"] == slug), ""))}</span></div>
+<div class="tk-bar"></div>
+</div>
 </form>"""
 
 
-def contact_band(root, title, lead, wa_text, eyebrow="Let's connect", slug="", button="Send on WhatsApp"):
-    return f"""<section id="contact" class="wrap" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)">
-<div class="scta reveal lf-grid">
-<div class="lf-w">
-<p class="eyebrow">{e(eyebrow)}</p>
-<h2>{e(title)}</h2>
-<p class="lead">{e(lead)}</p>
-</div>
-<div class="lf-list">
-<a href="mailto:{SITE['email']}"><span>Email</span><b>{SITE['email']} ↗</b></a>
-<a href="tel:{SITE['phone']}"><span>Phone</span><b>{SITE['phoneLabel']} ↗</b></a>
-<a href="{e(wa_link(wa_text))}"><span>WhatsApp</span><b>Chat with me ↗</b></a>
-</div>
-<div class="lf-f">{lead_form(slug, button)}</div>
+def ticket(title, lead, wa_text, slug="", button="Send on WhatsApp", colour=""):
+    """The contact section, the same on every page."""
+    st = ""
+    if colour:
+        st = f' style="--tb:{colour};--ton:{on_colour(colour)}"'
+    return f"""<section id="contact" class="tk"{st} aria-labelledby="tkTitle">
+<div class="tk-in">
+<div class="tk-w"><h2 id="tkTitle">{e(title)}</h2><p>{e(lead)}</p></div>
+<ul class="tk-l">
+<li><a href="{e(wa_link(wa_text))}"><small>WhatsApp</small>{SITE['phoneLabel']}</a></li>
+<li><a href="mailto:{SITE['email']}"><small>Email</small>{SITE['email']}</a></li>
+<li><a href="tel:{SITE['phone']}"><small>Phone</small>{SITE['phoneLabel']}</a></li>
+<li><span><small>Based in</small>Bangladesh, working worldwide</span></li>
+</ul>
+<div class="tk-f">{lead_form(slug, button)}</div>
 </div>
 </section>"""
+
+
+def contact_band(root, title, lead, wa_text, eyebrow="", slug="", button="Send on WhatsApp"):
+    return ticket(title, lead, wa_text, slug, button, PROP.get(slug, ""))
 
 
 def quotes():
@@ -285,12 +278,13 @@ def quotes():
     return f'<section class="quotes" aria-label="What clients say"><h2>What clients say.</h2>{figs}</section>'
 
 
-def footer(root, accent_word="real."):
-    return f"""<footer class="sf">
-<p class="big reveal">Make it<br>feel <span>{accent_word}</span></p>
-<div class="bar">
-<span>© 2026 {e(SITE['person'])}. Designed &amp; built by me.</span>
-<nav aria-label="Footer"><a href="{root}">Home</a><a href="{root}#work">Work</a><a href="{root}sectors/">Sectors</a><a href="#contact">Contact</a></nav>
+def footer(root, accent_word=""):
+    return f"""<footer class="end">
+<p class="end-big">Make it feel real.</p>
+<div class="end-pic" aria-hidden="true"><img src="{root}assets/front/end-off.webp" width="1800" height="818" alt="" loading="lazy"><img class="l" src="{root}assets/front/end-on.webp" width="1800" height="818" alt="" loading="lazy"><div class="end-board"><span>Thanks for watching</span><span>See you at the next one</span></div></div>
+<div class="end-bar">
+<span>© 2026 {e(SITE['person'])}. Designed and built by me.</span>
+<nav aria-label="Footer"><a href="{root or '#top'}">Home</a><a href="{root}#work">Work</a><a href="{root}sectors/">Sectors</a><a href="{root}#about">About</a><a href="#contact">Contact</a></nav>
 </div>
 </footer>"""
 
@@ -347,7 +341,7 @@ def sector_page(s, idx):
     dm = s.get("demo")
     extra = jsonld(crumbs) + jsonld(service) + jsonld(work)
 
-    needs = "".join(f"""<article class="need reveal" data-d="{i*90}"><span class="n">{i+1:02d}</span><h3>{e(n['t'])}</h3><p>{e(n['d'])}</p></article>"""
+    needs = "".join(f"""<article class="need reveal" data-d="{i*90}"><h3>{e(n['t'])}</h3><p>{e(n['d'])}</p></article>"""
                     for i, n in enumerate(s["needs"]))
     rows = []
     for i, p in enumerate(ps):
@@ -376,10 +370,9 @@ def sector_page(s, idx):
     concept_note = f'<p class="forl" style="margin-top:36px">{" ".join(notes)}</p>' if notes else ""
     incs = "".join(f"<li><i>{CHECK}</i><span>{e(t)}</span></li>" for t in s["includes"])
     addons = "".join(f'<span class="chip">+ {e(a)}</span>' for a in s["addons"])
-    steps = "".join(f"""<div class="step"><span class="n">{i+1:02d}</span><h3>{e(st['t'])}</h3><p>{e(st['d'])}</p></div>"""
+    steps = "".join(f"""<div class="step"><h3>{e(st['t'])}</h3><p>{e(st['d'])}</p></div>"""
                     for i, st in enumerate(s["steps"]))
     faq = "".join(f"<details><summary>{e(q['q'])}</summary><p>{e(q['a'])}</p></details>" for q in s["faq"])
-    others = "".join(sector_card(o, root, j + 1) for j, o in enumerate(SECTORS) if o["slug"] != s["slug"]) + other_card(root, "#contact")
     sdata = json.dumps([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "type", "live")}
                         | {"x": explore_path(p)} for p in ps], ensure_ascii=False).replace("</", "<\\/")
     count = (plural(len(own), "project") if own else "New").replace(" ", "\u00a0")
@@ -387,44 +380,38 @@ def sector_page(s, idx):
         work_head = (f"{e(s['name'])}, built.", f"{plural(len(own), 'project')} in this sector. Tap any screen to watch it move, or open the case study.")
     else:
         work_head = ("The closest work.", f"There's no {e(s['noun'])} site in the portfolio yet. These are the projects nearest to it, and what each one brings.")
-    stage = (f'''<div class="try" data-try aria-label="{e(dm['title'])}, working sample"></div>
-<script type="application/json" id="tdata">{json.dumps(dm, ensure_ascii=False).replace("</", "<\\/")}</script>''' if dm else
-             f'<div class="deck" data-deck tabindex="0" aria-label="{e(s["name"])} projects. Use the arrow keys to browse."></div>')
-    # Bangla line for visitors from Bangladesh
-    bangla = f'''<div class="bn fade" lang="bn" style="--d:.62s"><p>{e(s["bn"])}</p>
-<a href="{e(wa_link(s["bnwa"]))}">WhatsApp-এ বাংলায় লিখুন ↗</a></div>''' if s.get("bn") else ""
-    return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra, fonts=FONTS_BN)}
-<body class="sp" data-root="{root}" style="{accent('s', s['acc'])}">
+    stage = (f'''<section class="sec tryit"><div class="wrap"><div class="reveal"><h2>Try a small piece of it.</h2>
+<p>A working sample of what your visitors would use. Tap around: the message at the bottom is what reaches you on WhatsApp.</p></div>
+<div class="try" data-try aria-label="{e(dm['title'])}, working sample"></div>
+<script type="application/json" id="tdata">{json.dumps(dm, ensure_ascii=False).replace("</", "<\\/")}</script></div></section>''' if dm else "")
+    return f"""{head(s['seoTitle'], s['seoDesc'], path, image, root, extra, fonts=FONTS)}
+<body class="sp" data-root="{root}" style="{accent('s', s['acc'])};--pc:{PROP[s['slug']]};--pon:{on_colour(PROP[s['slug']])}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
-{topbar(root, 'sectors')}
 <main>
-<section class="shero">
-<div class="bgword" aria-hidden="true"><span>{e(s['word'])}</span><span>{e(s['word'])}</span></div>
-<div class="wrap hgrid">
-<div>
+<section class="sh">
+{topbar(root, 'sectors')}
+<div class="sh-v" role="img" aria-label="{e(('A' if PROP_OBJ[s['slug']][0] not in 'ao' else 'An') + ' ' + PROP_OBJ[s['slug']])} turning on a stand">{turning(s['slug'], root)}</div>
+<div class="sh-in"><div class="sh-t">
 <ol class="crumbs fade" style="--d:.1s"><li><a href="{root}">Home</a></li><li><a href="{root}sectors/">Sectors</a></li><li aria-current="page">{e(s['name'])}</li></ol>
-<p class="eyebrow fade" style="--d:.15s">Sector {idx:02d} · {e(s['name'])} · {count}</p>
 <h1>{headline(s['headline'])}</h1>
 <p class="lead fade" style="--d:.55s">{e(s['lead'])}</p>
-<div class="ctas fade" style="--d:.7s"><a class="btn pri" href="{e(wa_link(s['wa']))}">Start your {e(s['noun'])} site ↗</a><a class="btn" href="#work">See the work</a></div>
-{bangla}
-<p class="forl fade" style="--d:.85s"><b>For</b> {e(s['for'].lower())}.</p>
-</div>
-{stage}
-</div>
+<div class="ctas fade" style="--d:.7s"><a class="btn pri" href="{e(wa_link(s['wa']))}">Start your {e(s['noun'])} site</a><a class="btn" href="#work">See the work</a></div>
+<p class="forl fade" style="--d:.85s"><b>For</b> {e(s['for'][0].lower() + s['for'][1:])}.</p>
+</div></div>
 </section>
 
+{stage}
 <section class="sec" id="needs">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">01 / What it takes</p><h2>{e(s['needsTitle'])}</h2></div>
+<div class="shead reveal"><div><h2>{e(s['needsTitle'])}</h2></div>
 <p>{e(s['tagline'])}. These four jobs decide whether a visitor becomes a {e(s['customer'])}.</p></div>
 <div class="needs">{needs}</div>
 </div>
 </section>
 
-<section class="sec" id="work" style="background:var(--bg2)">
+<section class="sec dk" id="work">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">02 / The work</p><h2>{work_head[0]}</h2></div>
+<div class="shead reveal"><div><h2>{work_head[0]}</h2></div>
 <p>{work_head[1]}</p></div>
 <div class="work">{''.join(rows)}</div>
 {concept_note}
@@ -433,16 +420,16 @@ def sector_page(s, idx):
 
 <section class="sec" id="included">
 <div class="wrap pack">
-<div class="side reveal"><p class="eyebrow">03 / What's included</p><h2>Everything a {e(s['noun'])} site needs.</h2>
+<div class="side reveal"><h2>Everything a {e(s['noun'])} site needs.</h2>
 <p>Every {e(s['noun'])} project comes with these. Add what you need on top.</p>
-<div class="addons"><p class="eyebrow">Add-ons</p><div class="chips">{addons}</div></div></div>
+<div class="addons"><p class="lbl">Add-ons</p><div class="chips">{addons}</div></div></div>
 <ul class="inc">{incs}</ul>
 </div>
 </section>
 
 <section class="sec" id="process">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">04 / How we'll build it</p><h2>From first chat to launch.</h2></div>
+<div class="shead reveal"><div><h2>From first chat to launch.</h2></div>
 <p>Four steps, with a look at the design before any code.</p></div>
 <div class="steps">{steps}</div>
 </div>
@@ -450,7 +437,7 @@ def sector_page(s, idx):
 
 <section class="sec" id="faq">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">05 / Questions</p><h2>Asked by {e(s['owners'])}.</h2></div></div>
+<div class="shead reveal"><div><h2>Asked by {e(s['owners'])}.</h2></div></div>
 <div class="faq reveal">{faq}</div>
 </div>
 </section>
@@ -458,11 +445,11 @@ def sector_page(s, idx):
 
 {contact_band(root, s['ctaTitle'], s['offer'], s['wa'], "06 / Start yours", s['slug'], s['cta'])}
 
-<section class="sec" style="border-top:1px solid var(--line)">
+<section class="sec others">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">More sectors</p><h2>Other industries I build for.</h2></div></div>
-<div class="sgrid">{others}</div>
+<div class="shead reveal"><div><h2>Other industries I build for.</h2></div></div>
 </div>
+{props(root, s["slug"])}
 </section>
 
 {footer(root)}
@@ -470,6 +457,7 @@ def sector_page(s, idx):
 <script type="application/json" id="sdata">{sdata}</script>
 <script src="{root}js/menu.js"></script>
 <script src="{root}js/lead.js"></script>
+<script src="{root}js/props.js"></script>
 <script src="{root}js/sector.js"></script>
 {f'<script src="{root}js/try.js"></script>' if dm else ""}</body>
 </html>
@@ -500,7 +488,7 @@ def work_page(p, idx):
     if p.get("v"):
         work["video"] = {"@type": "VideoObject", "name": f"{p['n']}: screen recording", "description": p["d"],
                          "contentUrl": BASE + p["v"], "thumbnailUrl": BASE + p["img"], "uploadDate": SITE["updated"]}
-    extra = jsonld(crumbs) + jsonld(work) + f'<link rel="stylesheet" href="{root}css/work.css">\n'
+    extra = jsonld(crumbs) + jsonld(work)
 
     meta = [("Sector", f'<a href="{root}sectors/{sec["slug"]}/">{e(sec["name"])}</a>'), ("Project", e(p["c"]))]
     if cs.get("where"):
@@ -517,12 +505,11 @@ def work_page(p, idx):
     xp = explore_path(p)
     note = recording_note(p) + (f' <a href="{root}{xp}">Scroll through it yourself ↗</a>' if xp else "")
 
-    num = iter(range(1, 20))
     sections = []
     sections.append(f"""<section class="sec" id="brief">
 <div class="wrap duo">
-<div class="reveal"><p class="eyebrow">{next(num):02d} / The challenge</p><p class="say">{e(cs['brief'])}</p></div>
-<div class="reveal" data-d="120"><p class="eyebrow">{next(num):02d} / The solution</p><p class="say">{e(cs['idea'])}</p></div>
+<div class="reveal"><h2 class="sm">The challenge</h2><p class="say">{e(cs['brief'])}</p></div>
+<div class="reveal" data-d="120"><h2 class="sm">The solution</h2><p class="say">{e(cs['idea'])}</p></div>
 </div>
 </section>""")
 
@@ -542,7 +529,7 @@ def work_page(p, idx):
 </article>""")
         sections.append(f"""<section class="sec" id="kitchens" style="background:var(--bg2)">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">{next(num):02d} / The kitchens</p><h2>{COUNT.get(len(cs["kitchens"]), len(cs["kitchens"]))} restaurants, one build.</h2></div>
+<div class="shead reveal"><div><h2>{COUNT.get(len(cs["kitchens"]), len(cs["kitchens"]))} restaurants, one build.</h2></div>
 <p>Each kitchen is a full site of its own. Tap a screen to watch it.</p></div>
 <div class="kits">{''.join(cards)}</div>
 </div>
@@ -554,11 +541,11 @@ def work_page(p, idx):
         w, h = jpeg_size(src)
         figs.append(f"""<figure class="mom reveal" data-d="{(j % 2) * 120}">
 <div class="shot"><img src="{root}{src}" width="{w}" height="{h}" alt="{e(p['n'])}: {e(m['h'])}" loading="lazy"></div>
-<figcaption><span class="n">{j+1:02d}</span><div><h3>{e(m['h'])}</h3><p>{e(m['p'])}</p></div></figcaption>
+<figcaption><div><h3>{e(m['h'])}</h3><p>{e(m['p'])}</p></div></figcaption>
 </figure>""")
-    sections.append(f"""<section class="sec" id="moments">
+    sections.append(f"""<section class="sec dk" id="moments">
 <div class="wrap">
-<div class="shead reveal"><div><p class="eyebrow">{next(num):02d} / Key moments</p><h2>Frame by frame.</h2></div>
+<div class="shead reveal"><div><h2>Frame by frame.</h2></div>
 <p>Stills from the recording, in the order you meet them.</p></div>
 <div class="moms">{''.join(figs)}</div>
 </div>
@@ -567,7 +554,7 @@ def work_page(p, idx):
     sw = "".join(f'<div class="sw" style="--c:{c}"><i></i><span>{c}</span></div>' for c in cs.get("palette", []))
     sections.append(f"""<section class="sec" id="system">
 <div class="wrap duo">
-<div class="reveal"><p class="eyebrow">{next(num):02d} / Colour and type</p><h2>The look.</h2><p class="say">{e(cs['type'])}</p></div>
+<div class="reveal"><h2>The look.</h2><p class="say">{e(cs['type'])}</p></div>
 <div class="reveal" data-d="120"><div class="sws">{sw}</div><p class="fine">Colours sampled from the recording.</p></div>
 </div>
 </section>""")
@@ -575,7 +562,7 @@ def work_page(p, idx):
     incs = "".join(f"<li><i>{CHECK}</i><span>{e(t)}</span></li>" for t in cs["built"])
     sections.append(f"""<section class="sec" id="built">
 <div class="wrap pack">
-<div class="side reveal"><p class="eyebrow">{next(num):02d} / On the site</p><h2>What it does.</h2>
+<div class="side reveal"><h2>What it does.</h2>
 <p>Everything on this list is in the recording above.</p></div>
 <ul class="inc">{incs}</ul>
 </div>
@@ -584,41 +571,39 @@ def work_page(p, idx):
     wa = wa_intro(f"I saw the {p['n']} case study.", sec)
     sections.append(f"""<section class="sec" id="live">
 <div class="wrap duo">
-<div class="reveal"><p class="eyebrow">{next(num):02d} / Taking it live</p><h2>What a real launch needs.</h2></div>
+<div class="reveal"><h2>What a real launch needs.</h2></div>
 <div class="reveal" data-d="120"><p class="say">{e(cs['next'])}</p>
 <div class="ctas" style="margin-top:28px"><a class="btn pri" href="{e(wa_link(wa))}">Build one like this ↗</a><a class="btn" href="{root}sectors/{sec['slug']}/">More {e(sec['short'].lower())} work</a></div></div>
 </div>
 </section>""")
 
     nav = f"""<nav class="wnext" aria-label="More case studies">
-<a class="wn prev" href="{root}work/{prev_p['slug']}/"><span>← Previous</span><b>{e(prev_p['n'])}</b><small>{e(prev_p['c'])}</small></a>
-<a class="wn next" href="{root}work/{next_p['slug']}/" style="--pa:{next_p['acc']}"><img src="{root}{e(next_p['img'])}" alt="" loading="lazy"><span>Next case study →</span><b>{e(next_p['n'])}</b><small>{e(next_p['c'])}</small></a>
+<a class="wn prev" href="{root}work/{prev_p['slug']}/"><img src="{root}{e(prev_p['img'])}" alt="" loading="lazy"><span>Previous showing</span><b>{e(prev_p['n'])}</b><small>{e(prev_p['c'])}</small></a>
+<a class="wn next" href="{root}work/{next_p['slug']}/" style="--pa:{next_p['acc']}"><img src="{root}{e(next_p['img'])}" alt="" loading="lazy"><span>Next showing</span><b>{e(next_p['n'])}</b><small>{e(next_p['c'])}</small></a>
 </nav>"""
 
     sjson = json.dumps(sdata, ensure_ascii=False).replace("</", "<\\/")
-    return f"""{head(title, desc, path, p['img'], root, extra, og="article")}
+    return f"""{head(title, desc, path, p['img'], root, extra, og="article", more=''.join(f'<link rel="stylesheet" href="{root}css/{c}.css">' + chr(10) for c in ("cinema", "work")))}
 <body class="sp wp" data-root="{root}" style="{accent('s', sec['acc'])};{accent('pa', p['acc'])}">
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
-{topbar(root, "case")}
 <main>
-<section class="whero">
-<div class="glow" aria-hidden="true"></div>
-<div class="wrap">
-<ol class="crumbs fade" style="--d:.1s"><li><a href="{root}">Home</a></li><li><a href="{root}sectors/{sec['slug']}/">{e(sec['name'])}</a></li><li aria-current="page">{e(p['n'])}</li></ol>
-<p class="eyebrow fade" style="--d:.15s">Case study {idx+1:02d} / {n_all:02d}</p>
-<h1 class="wt fade" style="--d:.25s">{e(p['n'])}</h1>
-<p class="lead fade" style="--d:.4s">{e(cs['line'])}</p>
-<dl class="meta fade" style="--d:.55s">{meta_html}</dl>
-{results}
-{f'<div class="ctas fade" style="--d:.65s">{live}</div>' if live else ''}
+<section class="cn cs" style="--acc:{p['acc']}">
+{topbar(root, "case")}
+<div class="cn-set" data-hall="{root}assets/hall/" data-acc="{p['acc']}">
+<button type="button" class="cn-screen" data-open="{p['slug']}" aria-label="Watch {e(p['n'])} big"><span class="cn-film"{f' data-v="{root}{e(p["v"])}"' if p.get("v") else ""}><img src="{root}{e(p['img'])}" alt="" fetchpriority="high"></span><span class="cn-big" aria-hidden="true">Watch big ↗</span></button>
+<canvas class="cn-gl" aria-hidden="true"></canvas>
 </div>
-</section>
-
-<section class="wfilm" id="film">
-<div class="wrap">
-<div class="pm reveal"><div class="bar"><i></i><i></i><i></i><span>{e(p['n'].lower())}</span></div>
-<div class="media" data-media="{p['slug']}" style="aspect-ratio:{p['ar']}"><img src="{root}{e(p['img'])}" alt="{e(p['n'])}, {e(p['c'])}" style="object-position:{e(p['pos'])}"></div>
-<button type="button" class="open" data-open="{p['slug']}" aria-label="Open {e(p['n'])} big"></button></div>
+<div class="cn-info">
+<div>
+<ol class="crumbs"><li><a href="{root}">Home</a></li><li><a href="{root}sectors/{sec['slug']}/">{e(sec['name'])}</a></li><li aria-current="page">{e(p['n'])}</li></ol>
+<h1 class="wt">{e(p['n'])}</h1>
+</div>
+<div>
+<p class="lead">{e(cs['line'])}</p>
+<div class="ctas">{live}<button type="button" class="btn" data-open="{p['slug']}">Watch big ↗</button></div>
+</div>
+<dl class="meta">{meta_html}</dl>
+{results}
 <p class="fine">{note}</p>
 </div>
 </section>
@@ -633,7 +618,10 @@ def work_page(p, idx):
 <script type="application/json" id="sdata">{sjson}</script>
 <script src="{root}js/menu.js"></script>
 <script src="{root}js/lead.js"></script>
+<script src="{root}js/props.js"></script>
 <script src="{root}js/sector.js"></script>
+<script src="{root}js/hall.js"></script>
+<script src="{root}js/stage.js"></script>
 </body>
 </html>
 """
@@ -717,7 +705,6 @@ def explore_page(p):
 # ---------------------------------------------------------------- sectors index
 def sectors_index():
     root = "../"
-    cards = "".join(sector_card(s, root, i + 1) for i, s in enumerate(SECTORS)) + other_card(root, "#contact")
     total = len(PROJECTS)
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
@@ -733,23 +720,20 @@ def sectors_index():
 <div class="prog" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0)"></div>
 {topbar(root, 'sectors')}
 <main>
-<section class="shero" style="padding-bottom:clamp(24px,3vw,40px);border-bottom:0">
-<div class="bgword" aria-hidden="true"><span>SECTORS</span><span>SECTORS</span></div>
+<section class="ix">
 <div class="wrap">
 <ol class="crumbs fade" style="--d:.1s"><li><a href="{root}">Home</a></li><li aria-current="page">Sectors</li></ol>
-<p class="eyebrow fade" style="--d:.15s">{len(SECTORS)} sectors · {total} projects</p>
-<h1 style="max-width:13ch">{headline(['Pick your', 'industry.'])}</h1>
+<h1>{headline(['Pick your', 'industry.'])}</h1>
 <p class="lead fade" style="--d:.55s">Each sector has its own page: the work, what a site in that field has to do, what's included and how we'd build yours.</p>
 </div>
-</section>
-<section class="sec" style="padding-top:clamp(8px,1.5vw,20px)">
-<div class="wrap"><div class="sgrid">{cards}</div></div>
+{props(root)}
 </section>
 </main>
 {contact_band(root, "Let's build yours.", "Pick your business and what you need. Your message to me writes itself.", "Hi Nayeem, I'd like a website for my business.")}
 {footer(root)}
 <script src="{root}js/menu.js"></script>
 <script src="{root}js/lead.js"></script>
+<script src="{root}js/props.js"></script>
 <script src="{root}js/sector.js"></script>
 </body>
 </html>
@@ -758,16 +742,11 @@ def sectors_index():
 
 # ---------------------------------------------------------------- home page hub (injected into index.html)
 def home_hub():
-    cards = "".join(sector_card(s, "", i + 1) for i, s in enumerate(SECTORS)) + other_card("", "#contact")
     return f"""<!-- SECTORS:START (generated by tools/build.py; edit data/portfolio.json instead) -->
-<section id="sectors" style="position: relative; overflow: hidden; overflow: clip; border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 120px) 0">
-<div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(32px, 4vw, 52px)">
-<div>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">Pick your industry.<br>See what I'd build.</h2>
-</div>
-<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: var(--mut)">{len(SECTORS)} sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p>
-</div>
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px)"><div class="sgrid">{cards}</div></div>
+<section id="sectors" class="sx">
+<div class="sx-h rv"><h2>Pick your industry.<br>See what I'd build.</h2>
+<p>{len(SECTORS)} sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p></div>
+{props("")}
 </section>
 <!-- SECTORS:END -->"""
 
@@ -779,7 +758,8 @@ def inject_home():
     assert n == 1, "sector markers missing in index.html"
     s = re.sub(r"(<span data-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(PROJECTS)}{m.group(2)}", s)
     s = re.sub(r"(<span data-sector-count>)\d+(</span>)", lambda m: f"{m.group(1)}{sum(1 for x in SECTORS if in_sector(x["slug"]))}{m.group(2)}", s)
-    for tag, note, body in (("LEAD", "generated by tools/build.py", lead_form()),
+    for tag, note, body in (("LEAD", "generated by tools/build.py", ticket("Let's work together.", "Fill in the ticket and your message to me is written. I read every one myself.", SITE["waText"] if SITE.get("waText") else "Hi Nayeem, I saw your portfolio. I'd like a website for my business.")),
+                            ("END", "generated by tools/build.py", footer("")),
                             ("QUOTES", 'generated by tools/build.py from "testimonials"; nothing shows while that list is empty', quotes())):
         s, n = re.subn(rf"<!-- {tag}:START.*?<!-- {tag}:END -->", lambda m: f"<!-- {tag}:START ({note}) -->{body}<!-- {tag}:END -->", s, flags=re.S)
         assert n == 1, f"{tag} markers missing in index.html"

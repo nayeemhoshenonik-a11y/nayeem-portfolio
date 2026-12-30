@@ -15,104 +15,65 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=f2313a0e">
-<link rel="stylesheet" href="css/sector.css?v=b42275cb">
-<link rel="stylesheet" href="css/layers.css?v=8e055019">
+<link rel="stylesheet" href="css/layers.css?v=f7f82240">
 <link rel="stylesheet" href="css/booth.css?v=062fae35">
 <link rel="stylesheet" href="css/process.css?v=15a6673f">
 <link rel="stylesheet" href="css/cinema.css?v=a57a9f71">
-<link rel="preload" href="assets/fonts/fraunces-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/hero.css?v=24770c6e">
-<script>
-(function () {
-  var r = document.documentElement;
-  try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('nh-built')) {
-      r.classList.add('hx-building');
-      setTimeout(function () { r.classList.remove('hx-building'); }, 9000);
-    }
-  } catch (e) {}
-})();
-</script>
+<link rel="preload" href="assets/front/amb.webp" as="image">
+<link rel="stylesheet" href="css/front.css?v=c1110231">
+<link rel="stylesheet" href="css/lobby.css?v=b2314939">
+<link rel="stylesheet" href="css/props.css?v=6424f0e2">
+<link rel="stylesheet" href="css/cut.css?v=a290239f">
+<link rel="stylesheet" href="css/ticket.css?v=7917fb7a">
 </head>
 <body>
 <div style="--a: #3B5BFF; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; overflow-x: hidden; overflow-x: clip; min-width: 0">
 
 <div class="prog" aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: #3B5BFF; transform-origin: left; transform: scaleX(0)"></div>
 
-<!-- FIRST SCREEN: builds itself on arrival (css/hero.css, js/hero.js) -->
-<section class="hx" id="top" aria-label="Introduction">
-<div class="hx-mesh" aria-hidden="true"><i class="hx-m1"></i><i class="hx-m2"></i><i class="hx-m3"></i><i class="hx-m4"></i></div>
-<header class="hx-nav">
-<a class="hx-brand hx-ly" data-l="Logo" href="#top" aria-label="Nayeem Hoshen, back to top"><span class="hx-av"><img src="assets/img/nayeem-portrait.png" alt="" width="396" height="758"></span><span class="hx-nm">Nayeem Hoshen</span></a>
-<nav class="hx-menu hx-ly" data-l="Menu · 5 links" aria-label="Main"><a href="#work">Work</a><a href="#sectors">Sectors</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="hx-talk hx-ly" data-l="Button" href="#contact">Let's talk <svg class="hx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
-<details class="mm hx-mm"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="#work">Work</a><a href="#sectors">Sectors</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></details>
+<!-- FIRST SCREEN: the cinema front (css/front.css, js/front.js) -->
+<section class="fr" id="top" aria-label="Introduction">
+<header class="fr-nav">
+<a class="fr-brand" href="#top" aria-label="Nayeem Hoshen, back to top">Nayeem Hoshen</a>
+<nav class="fr-menu" aria-label="Main"><a href="#work">Work</a><a href="#sectors">Sectors</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="fr-talk" href="#contact">Let's talk</a>
+<details class="mm"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="#work">Work</a><a href="#sectors">Sectors</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></details>
 </header>
-<div class="hx-stage">
-<p class="hx-name hx-ly" data-l="Display" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">a</span><span style="--i:2">y</span><span style="--i:3">e</span><span style="--i:4">e</span><span style="--i:5">m</span></p>
-<div class="hx-fig">
-<img class="hx-me hx-ly" data-l="Image · cut-out" src="assets/img/nayeem-portrait.png" width="396" height="758" alt="Mohammad Nayeem Hoshen" fetchpriority="high">
-<span class="hx-chip hx-ly hx-c1" data-l="Comment" style="--c:#3B5BFF"><span class="hx-ci"><svg class="hx-cu" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.2 1.6 15.6 8.1 9.3 9.7 6.7 15.9z"/></svg><span class="hx-lb"><b>Nayeem</b><span>3D websites</span></span></span></span>
-<span class="hx-chip hx-ly hx-c2" data-l="Comment" style="--c:#7C5CFF"><span class="hx-ci"><svg class="hx-cu" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.2 1.6 15.6 8.1 9.3 9.7 6.7 15.9z"/></svg><span class="hx-lb"><b>Nayeem</b><span>Motion</span></span></span></span>
-<span class="hx-chip hx-ly hx-c3" data-l="Comment" style="--c:#1FA971"><span class="hx-ci"><svg class="hx-cu" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.2 1.6 15.6 8.1 9.3 9.7 6.7 15.9z"/></svg><span class="hx-lb"><b>Nayeem</b><span>Shopify</span></span></span></span>
-<span class="hx-chip hx-ly hx-c4" data-l="Comment" style="--c:#FF5A3C"><span class="hx-ci"><svg class="hx-cu" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.2 1.6 15.6 8.1 9.3 9.7 6.7 15.9z"/></svg><span class="hx-lb"><b>Nayeem</b><span>Laravel</span></span></span></span>
+<div class="fr-set" data-src="assets/front/" aria-hidden="true">
+<img class="fr-still" src="assets/front/amb.webp" data-lit="assets/front/lit.webp" width="2200" height="1000" alt="" fetchpriority="high">
+<canvas class="fr-cv"></canvas>
+<span class="fr-p" style="left:20.554%;top:49.749%;width:7.279%;height:17.794%"><img src="assets/front/p-aria-max.webp" width="360" height="396" alt=""></span><span class="fr-p" style="left:55.932%;top:49.749%;width:7.279%;height:17.794%"><img src="assets/front/p-weeby.webp" width="360" height="396" alt=""></span><span class="fr-p" style="left:8.202%;top:50.155%;width:7.112%;height:17.384%"><img src="assets/front/p-bubba.webp" width="360" height="396" alt=""></span><span class="fr-p" style="left:68.652%;top:50.155%;width:7.112%;height:17.384%"><img src="assets/front/p-vauclair.webp" width="360" height="396" alt=""></span><span class="fr-p" style="left:-3.888%;top:50.155%;width:7.112%;height:17.384%"><img src="assets/front/p-solune.webp" width="360" height="396" alt=""></span><span class="fr-p" style="left:80.742%;top:50.155%;width:7.112%;height:17.384%"><img src="assets/front/p-strata.webp" width="360" height="396" alt=""></span>
+<div class="fr-board"><span>Websites that move</span><span>Software that works</span></div>
 </div>
-</div>
-<div class="hx-intro">
-<p class="hx-open hx-ly" data-l="Status"><i></i>Available for new projects</p>
-<h1 class="hx-ly" data-l="Heading"><span class="hx-sr">Nayeem Hoshen. </span>Websites that <mark class="hx-box">move</mark>.<br>Software that <mark class="hx-hl">works</mark>.</h1>
-<p class="hx-lede hx-ly" data-l="Paragraph">I design and code 3D and motion websites and online stores, and build the Laravel software that runs the business behind them. One person, from the first sketch to launch day.</p>
-<div class="hx-btns hx-ly" data-l="Buttons"><a class="hx-b hx-dark" href="#work">See my work <svg class="hx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a><a class="hx-b" href="https://wa.me/8801950648154?text=Hi%20Nayeem%2C%20I%20saw%20your%20portfolio.%20I%27d%20like%20a%20website%20for%20my%20business.">WhatsApp me</a></div>
-</div>
-<div class="hx-aside">
-<p class="hx-hi hx-ly" data-l="Text">Web designer &amp; developer<span class="hx-tm">Bangladesh, <span data-clock>--:--</span> now</span></p>
-<ul class="hx-stats">
-<li class="hx-ly" data-l="Number"><b><span data-count>28</span></b><span>sites built</span></li>
-<li class="hx-ly" data-l="Number"><b><span data-sector-count>9</span></b><span>sectors</span></li>
-<li class="hx-ly" data-l="Number"><b>1</b><span>person, start to finish</span></li>
-</ul>
-</div>
-<button class="hx-replay" type="button" hidden><svg class="hx-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3.2 2.6v2.7h2.7"/></svg>Replay the build</button>
-</section>
-<div class="hx-status" aria-hidden="true"><i class="hx-dot"></i><span class="hx-st"></span><span class="hx-bar"><i></i></span></div>
-
-<!-- KINETIC TYPE BAND -->
-<section aria-label="Skills" style="overflow: hidden; border-bottom: 1px solid var(--line); padding: clamp(28px, 4vw, 52px) 0; display: flex; flex-direction: column; gap: 18px">
-<div class="mq" aria-hidden="true" style="display: flex; align-items: center; width: max-content; gap: 48px; white-space: nowrap; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 8vw, 128px); line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--line3)">
-<span>3D Websites</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Motion Design</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>UI/UX</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Software</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span>
-<span>3D Websites</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Motion Design</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>UI/UX</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Software</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span>
+<div class="fr-me"><img src="assets/front/me.webp" width="396" height="758" alt="Mohammad Nayeem Hoshen"><i class="w"></i><i class="r"></i><i class="b"></i><i class="d"></i></div>
+<div class="fr-copy">
+<h1>Websites that move.<br> Software that works.</h1>
+<p class="fr-lede">I design and build 3D websites, online stores and the Laravel software behind them. One person, from the first sketch to launch day.</p>
+<div class="fr-btns"><a class="fr-b" href="#work">See my work</a><a class="fr-b o" href="https://wa.me/8801950648154?text=Hi%20Nayeem%2C%20I%20saw%20your%20portfolio.%20I%27d%20like%20a%20website%20for%20my%20business.">WhatsApp me</a><p class="fr-open">Available for new projects</p></div>
 </div>
 </section>
 
-<!-- 01 SHOWROOM: real projects on a rotating 3D ring -->
-<section id="work" style="position: relative; overflow: hidden; overflow: clip; background: var(--bg2); padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 7vw, 90px); border-bottom: 1px solid var(--line)">
-<div id="spGlow" aria-hidden="true" style="position: absolute; left: 50%; top: 55%; width: 100vw; height: 70vw; max-height: 1000px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, #D4F53433, transparent)"></div>
-<div class="rv" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.92; letter-spacing: -0.04em"><span data-count>28</span> projects.<br>One spinning showroom.</h2>
-<p style="margin: 0; max-width: 290px; text-wrap: balance; font-size: 17px; line-height: 1.6; color: var(--mut)">Drag to spin the ring. The project facing you plays. Tap it to open it big.</p>
+<!-- 01 SHOWROOM: the lobby, with every project on a revolving stage (css/lobby.css, js/main.js) -->
+<section id="work" class="lb" aria-labelledby="lbTitle">
+<div class="lb-h rv">
+<h2 id="lbTitle"><span data-count>28</span> projects. One spinning showroom.</h2>
+<p>Drag to turn the stage. The project facing you plays. Tap it to open it big.</p>
 </div>
-<div id="spChips" class="sp-chips" role="group" aria-label="Show projects by sector" style="position: relative; z-index: 6; max-width: 1280px; margin: clamp(22px, 3vw, 34px) auto 0; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px"></div>
-
-<div data-stage="1" style="position: relative; height: clamp(300px, 37vw, 600px); margin-top: clamp(16px, 1.6vw, 26px); perspective: 1700px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
-<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 2%; width: min(1100px, 120vw); height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #12183F24, transparent)"></div>
-<div data-ring="1" style="--cw: clamp(150px, 18vw, 290px); --r: calc(var(--cw) * 2.5); position: absolute; left: 50%; top: 21%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(0deg)">
+<div id="spChips" class="lb-chips" role="group" aria-label="Show projects by sector"></div>
+<div class="lb-room" data-stage>
+<img class="lb-bg" src="assets/lobby/room.webp" width="1800" height="1250" alt="" loading="lazy" decoding="async">
+<i class="lb-glow" aria-hidden="true"></i>
+<div class="lb-ring" data-ring></div>
 </div>
+<div class="lb-card">
+<button type="button" class="lb-ar" data-act="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<div id="spInfo" class="lb-i">
+<p class="lb-m"><span id="spNum">01 / 28</span><span id="spCat"></span><span id="spType" hidden></span></p>
+<h3 id="spName"></h3>
+<p id="spDesc"></p>
 </div>
-
-<div style="position: relative; z-index: 5; max-width: 1080px; margin: clamp(8px, 2vw, 24px) auto 0; padding: 0 clamp(20px, 4vw, 40px)">
-<div class="sp-bar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding: 18px 20px; border-radius: 22px; background: var(--card); border: 1px solid var(--card-line)">
-<button type="button" data-act="prev" aria-label="Previous project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #12183F42; background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
-<div id="spInfo" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span id="spNum" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--hi)">01 / 16</span><span id="spName" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">STRATA</span><span id="spCat" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut)">Sneaker store</span><span id="spType" hidden style="padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hi); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hi)">Concept</span></div>
-<p id="spDesc" style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--body)"></p>
-<div id="spFeat" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"></div>
-<a id="spSector" href="sectors/" style="align-self: flex-start; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--hi); text-decoration: none">Sector ↗</a>
-</div>
-<a id="spLive" hidden href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #12183F64; color: inherit; font: 600 14px Inter, sans-serif; text-decoration: none">Live site ↗</a>
-<button type="button" data-act="open" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #12183F64; background: transparent; color: inherit; font: 600 14px Inter, sans-serif; cursor: pointer">Watch big ↗</button>
-<a id="spCase" href="#work" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 600 14px Inter, sans-serif; text-decoration: none">Case study ↗</a>
-<button type="button" data-act="next" aria-label="Next project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #12183F42; background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
-</div>
+<div class="lb-acts"><a id="spCase" class="lb-b d" href="#work">Case study</a><button type="button" class="lb-b" data-act="open">Watch big</button><a id="spLive" class="lb-b" hidden href="#" target="_blank" rel="noopener">Live site ↗</a><a id="spSector" class="lb-s" href="sectors/">Sector</a></div>
+<button type="button" class="lb-ar" data-act="next" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 </section>
 
@@ -130,85 +91,22 @@
 </div>
 
 <!-- SECTORS:START (generated by tools/build.py; edit data/portfolio.json instead) -->
-<section id="sectors" style="position: relative; overflow: hidden; overflow: clip; border-bottom: 1px solid var(--line); padding: clamp(72px, 9vw, 120px) 0">
-<div class="rv" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(32px, 4vw, 52px)">
-<div>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em">Pick your industry.<br>See what I'd build.</h2>
-</div>
-<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: var(--mut)">11 sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p>
-</div>
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px)"><div class="sgrid"><a class="scard" href="sectors/restaurants/" style="--c:#FF5A3C;--ct:#C61E00">
-<span class="row"><span>01</span><b>7 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/chai-theory.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/stack-shack.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/joes-coffee.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Restaurants &amp; Cafés</h3>
-<p>Menus that make people hungry. Restaurants, cafés, cloud kitchens, dessert and drinks shops.</p>
-<span class="go">Web design for restaurants <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/healthcare/" style="--c:#4FD1C5;--ct:#1D6F67">
-<span class="row"><span>02</span><b>1 project</b></span>
-<span class="thumbs one" aria-hidden="true"><img src="assets/img/dentex.jpg" alt="" loading="lazy" style="object-position:76% 50%"></span>
-<h3>Healthcare &amp; Clinics</h3>
-<p>Calm, clear sites that book patients. Dental clinics, medical centres, diagnostic labs, physiotherapy and wellness practices.</p>
-<span class="go">Web design for healthcare <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/gyms/" style="--c:#38C6FF;--ct:#006994">
-<span class="row"><span>03</span><b>New</b></span>
-<span class="thumbs sk" aria-hidden="true"><span class="skc"><em>Sat</em><span class="skr"><b>Strength basics</b><small>7:00 AM</small></span><span class="skr"><b>Zumba</b><small>10:00 AM</small></span><span class="skr"><b>Boxing</b><small>6:30 PM</small></span></span><span class="skc"><em>Mon</em><span class="skr"><b>HIIT 30</b><small>7:00 AM</small></span><span class="skr on"><b>Zumba</b><small>10:00 AM</small></span><span class="skr"><b>Strength basics</b><small>6:30 PM</small></span></span></span>
-<h3>Gyms &amp; Fitness</h3>
-<p>Timetables that fill classes. Gyms, fitness studios, martial arts clubs, yoga and personal trainers.</p>
-<span class="go">Web design for gyms <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/salons/" style="--c:#FF9BC8;--ct:#C40058">
-<span class="row"><span>04</span><b>New</b></span>
-<span class="thumbs sk" aria-hidden="true"><span class="skc"><em>Times</em><span class="skr"><b>11:00 AM</b><small>Friday</small></span><span class="skr"><b>2:30 PM</b><small>Friday</small></span><span class="skr"><b>4:00 PM</b><small>Friday</small></span></span><span class="skc"><em>Services</em><span class="skr on"><b>Haircut</b><small>45 min</small></span><span class="skr"><b>Hair colour</b><small>2 hr</small></span><span class="skr on"><b>Facial</b><small>1 hr</small></span></span></span>
-<h3>Salons &amp; Beauty</h3>
-<p>Bookings without the phone call. Hair salons, beauty parlours, barbers, spas, makeup and mehndi artists.</p>
-<span class="go">Web design for salons <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/fashion-retail/" style="--c:#D4F534;--ct:#5B6C05">
-<span class="row"><span>05</span><b>7 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/solune.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/strata.jpg" alt="" loading="lazy" style="object-position:55% 50%"><img src="assets/img/hale.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Fashion &amp; Retail</h3>
-<p>Stores with a walk-in feeling. Clothing labels, sneaker and streetwear shops, accessories and online stores.</p>
-<span class="go">Web design for fashion <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/food-brands/" style="--c:#FFB547;--ct:#8E5500">
-<span class="row"><span>06</span><b>4 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/bubba.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/weeby.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/tumble.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Food &amp; Drink Brands</h3>
-<p>Product sites you can almost taste. Packaged food, ice cream, beverages, snacks and dessert brands.</p>
-<span class="go">Web design for food brands <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/architecture/" style="--c:#8CC97A;--ct:#337021">
-<span class="row"><span>07</span><b>1 project</b></span>
-<span class="thumbs one" aria-hidden="true"><img src="assets/img/verdant.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
-<h3>Architecture &amp; Interiors</h3>
-<p>Portfolios that let the work breathe. Architecture studios, interior designers, landscape and construction firms.</p>
-<span class="go">Web design for architecture <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/education/" style="--c:#B28CFF;--ct:#7530FF">
-<span class="row"><span>08</span><b>1 project</b></span>
-<span class="thumbs one" aria-hidden="true"><img src="assets/img/little-big-habits.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Education &amp; Kids</h3>
-<p>Learning that feels like play. Schools, coaching centres, course creators, children&#x27;s books and learning brands.</p>
-<span class="go">Web design for education <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/tech/" style="--c:#5B8CFF;--ct:#044FFF">
-<span class="row"><span>09</span><b>3 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/keel.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/aria-max.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/flowbase.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Tech &amp; SaaS</h3>
-<p>Products explained in one scroll. SaaS startups, software teams, apps and consumer tech products.</p>
-<span class="go">Web design for tech &amp; saas <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/automotive/" style="--c:#FF3D5E;--ct:#CC0023">
-<span class="row"><span>10</span><b>2 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/two-300.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/hamilton-44.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Automotive &amp; Motorsport</h3>
-<p>Machines that move on screen. Car brands and dealers, tuning and detailing shops, drivers and race teams.</p>
-<span class="go">Web design for automotive <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard" href="sectors/luxury/" style="--c:#E3C896;--ct:#815F22">
-<span class="row"><span>11</span><b>3 projects</b></span>
-<span class="thumbs" aria-hidden="true"><img src="assets/img/solune.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/vauclair.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="assets/img/le-cercle.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
-<h3>Luxury &amp; Real Estate</h3>
-<p>Calm, slow and worth the price. Watch and jewellery houses, premium brands, real estate agencies and developers.</p>
-<span class="go">Web design for luxury <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a><a class="scard other" href="#contact" style="--c:#3B5BFF;--ct:#274AFF">
-<span class="row"><span>+</span><b>Your industry</b></span>
-<h3>Not on the list?</h3>
-<p>Tell me what your business does. If I can build for it, yours can be the next page here.</p>
-<span class="go">Tell me about it <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a></div></div>
+<section id="sectors" class="sx">
+<div class="sx-h rv"><h2>Pick your industry.<br>See what I'd build.</h2>
+<p>11 sectors, each with its own page: the work, what a site in that field has to do, and what's included.</p></div>
+<div class="pp-wall"><a class="pp" href="sectors/restaurants/" style="--pc:#D8391D"><video data-turn="assets/props/restaurants.mp4" poster="assets/props/restaurants.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Restaurants &amp; Cafés</b><span>7 projects</span></span><span class="pp-d">Menus that make people hungry.</span></a><a class="pp" href="sectors/healthcare/" style="--pc:#2C8E88"><video data-turn="assets/props/healthcare.mp4" poster="assets/props/healthcare.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Healthcare &amp; Clinics</b><span>1 project</span></span><span class="pp-d">Calm, clear sites that book patients.</span></a><a class="pp" href="sectors/gyms/" style="--pc:#2B79C4"><video data-turn="assets/props/gyms.mp4" poster="assets/props/gyms.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Gyms &amp; Fitness</b></span><span class="pp-d">Timetables that fill classes.</span></a><a class="pp" href="sectors/salons/" style="--pc:#E0628E"><video data-turn="assets/props/salons.mp4" poster="assets/props/salons.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Salons &amp; Beauty</b></span><span class="pp-d">Bookings without the phone call.</span></a><a class="pp" href="sectors/fashion-retail/" style="--pc:#8FA91F"><video data-turn="assets/props/fashion-retail.mp4" poster="assets/props/fashion-retail.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Fashion &amp; Retail</b><span>7 projects</span></span><span class="pp-d">Stores with a walk-in feeling.</span></a><a class="pp" href="sectors/food-brands/" style="--pc:#EE9423"><video data-turn="assets/props/food-brands.mp4" poster="assets/props/food-brands.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Food &amp; Drink Brands</b><span>4 projects</span></span><span class="pp-d">Product sites you can almost taste.</span></a><a class="pp" href="sectors/architecture/" style="--pc:#5C8A4C"><video data-turn="assets/props/architecture.mp4" poster="assets/props/architecture.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Architecture &amp; Interiors</b><span>1 project</span></span><span class="pp-d">Portfolios that let the work breathe.</span></a><a class="pp" href="sectors/education/" style="--pc:#7E57BE"><video data-turn="assets/props/education.mp4" poster="assets/props/education.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Education &amp; Kids</b><span>1 project</span></span><span class="pp-d">Learning that feels like play.</span></a><a class="pp" href="sectors/tech/" style="--pc:#2F4DE8"><video data-turn="assets/props/tech.mp4" poster="assets/props/tech.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Tech &amp; SaaS</b><span>3 projects</span></span><span class="pp-d">Products explained in one scroll.</span></a><a class="pp" href="sectors/automotive/" style="--pc:#C32A3C"><video data-turn="assets/props/automotive.mp4" poster="assets/props/automotive.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Automotive &amp; Motorsport</b><span>2 projects</span></span><span class="pp-d">Machines that move on screen.</span></a><a class="pp" href="sectors/luxury/" style="--pc:#234F47"><video data-turn="assets/props/luxury.mp4" poster="assets/props/luxury.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Luxury &amp; Real Estate</b><span>3 projects</span></span><span class="pp-d">Calm, slow and worth the price.</span></a><a class="pp dk" href="#contact" style="--pc:#DCCBA8"><video data-turn="assets/props/other.mp4" poster="assets/props/other.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<span class="pp-t"><b>Not on the list?</b></span><span class="pp-d">Tell me what your business does. If I can build for it, yours can be the next one here.</span></a></div>
 </section>
 <!-- SECTORS:END -->
 
@@ -235,12 +133,12 @@
 
 <div class="ly-info">
 <ol class="ly-list">
-<li style="--c:#3B5BFF"><button type="button"><span class="n">01</span><span class="h">3D Animated Websites</span></button><div class="ly-more"><div><p class="tags">Three.js · WebGL · Motion</p><p>The top layer, the one people remember: things that turn, pour and move as you scroll.</p></div></div></li>
-<li style="--c:#FF6B4A"><button type="button"><span class="n">02</span><span class="h">Custom Website Design</span></button><div class="ly-more"><div><p class="tags">UI/UX · Responsive · Brand</p><p>Layout, type and colour drawn around your brand, then checked on every screen size.</p></div></div></li>
+<li style="--c:#3B5BFF"><button type="button"><span class="n">01</span><span class="h">3D Animated Websites</span></button><div class="ly-more"><div><p class="tags">Three.js, WebGL, Motion</p><p>The top layer, the one people remember: things that turn, pour and move as you scroll.</p></div></div></li>
+<li style="--c:#FF6B4A"><button type="button"><span class="n">02</span><span class="h">Custom Website Design</span></button><div class="ly-more"><div><p class="tags">UI/UX, Responsive, Brand</p><p>Layout, type and colour drawn around your brand, then checked on every screen size.</p></div></div></li>
 <li style="--c:#F5B800"><button type="button"><span class="n">03</span><span class="h">Online Stores</span></button><div class="ly-more"><div><p class="tags">Product, cart &amp; checkout flows</p><p>Product pages, a cart and a checkout that make buying feel simple.</p></div></div></li>
-<li style="--c:#7B5CFF"><button type="button"><span class="n">04</span><span class="h">Software Development</span></button><div class="ly-more"><div><p class="tags">Laravel · PHP · MySQL</p><p>The engine underneath: logins, orders, data and everything the screens need.</p></div></div></li>
+<li style="--c:#7B5CFF"><button type="button"><span class="n">04</span><span class="h">Software Development</span></button><div class="ly-more"><div><p class="tags">Laravel, PHP, MySQL</p><p>The engine underneath: logins, orders, data and everything the screens need.</p></div></div></li>
 <li style="--c:#1FAF7A"><button type="button"><span class="n">05</span><span class="h">Running Software Solutions</span></button><div class="ly-more"><div><p class="tags">Business tools in daily use</p><p>Tools for the business side of the day: sales, dues and stock in one place.</p></div></div></li>
-<li style="--c:#9DBB1F"><button type="button"><span class="n">06</span><span class="h">Website Management</span></button><div class="ly-more"><div><p class="tags">Updates · Speed · Security</p><p>After launch: updates, speed checks, backups and security, so it keeps running.</p></div></div></li>
+<li style="--c:#9DBB1F"><button type="button"><span class="n">06</span><span class="h">Website Management</span></button><div class="ly-more"><div><p class="tags">Updates, Speed, Security</p><p>After launch: updates, speed checks, backups and security, so it keeps running.</p></div></div></li>
 </ol>
 <div class="ly-foot">
 <span class="ly-count" aria-hidden="true"><b>00</b> / 06</span>
@@ -319,56 +217,68 @@
 <li><button type="button"><b>The design</b><span>A unique interface where every section has its own moment.</span></button></li>
 <li><button type="button"><b>The launch</b><span>Fast, responsive build, then live. I stay to maintain it.</span></button></li>
 </ol>
-<div class="pc-j">
-<h2>Keep moving. Keep building.</h2>
-<ul>
-<li class="rv"><span>Today</span><div><h3>3D Web Designer &amp; Developer</h3><p>Building fully 3D animated websites like DENTEX and VOLTA for brands that want to stand out.</p></div></li>
-<li class="rv"><span>Ongoing</span><div><h3>Software Developer</h3><p>Business software and custom tools built with Laravel, PHP and MySQL, running in daily use.</p></div></li>
-<li class="rv"><span>Ongoing</span><div><h3>Website Management</h3><p>Building, customizing and maintaining client websites long after launch.</p></div></li>
-<li class="rv"><span>The start</span><div><h3>First lines of code</h3><p>HTML, CSS and JavaScript, where the love for building on the web began.</p></div></li>
-</ul>
+</div>
+</section>
+
+<!-- THE CUTTING ROOM: the way here, on one strip of film (css/cut.css, js/cut.js) -->
+<section class="ct" aria-labelledby="ctTitle">
+<div class="ct-in">
+<h2 id="ctTitle">Keep moving. Keep building.</h2>
+<div class="ct-table">
+<div class="ct-track">
+<div class="ct-film" aria-hidden="true"><img src="assets/cut/first.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="assets/cut/sites.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="assets/cut/laravel.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="assets/cut/today.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></div>
+<ol class="ct-notes"><li><span>The start</span><h3>First lines of code</h3><p>HTML, CSS and JavaScript, where the love for building on the web began.</p></li><li><span>Ongoing</span><h3>Website management</h3><p>Building, customizing and maintaining client websites long after launch.</p></li><li><span>Ongoing</span><h3>Software developer</h3><p>Business software and custom tools in Laravel, PHP and MySQL, running in daily use.</p></li><li><span>Today</span><h3>3D web designer and developer</h3><p>Fully 3D, animated websites like DENTEX and VOLTA, for brands that want to stand out.</p></li></ol>
+</div>
+<div class="ct-loupe" aria-hidden="true"><div class="ct-glass"></div><img src="assets/cut/loupe.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
 </div>
 </div>
 </section>
 
-<!-- 07 CONTACT -->
-<section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px) clamp(56px, 7vw, 96px)">
-<div class="rv lf-grid" style="position: relative; overflow: hidden; border-radius: 32px; background: #3B5BFF; color: #FFFFFF; padding: clamp(24px, 5vw, 68px)">
-<div class="orbit" aria-hidden="true" style="position: absolute; right: -140px; top: -200px; width: 400px; height: 400px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 26s linear infinite"><span style="position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 18px #FFFFFF"></span></div>
-<div class="orbit" aria-hidden="true" style="position: absolute; right: -60px; top: -120px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 16s linear infinite reverse"><span style="position: absolute; bottom: -4px; left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span></div>
-<div class="lf-w" style="position: relative; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(46px, 5.6vw, 84px); line-height: 0.92; letter-spacing: -0.045em">Let's work together.</h2>
-<p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.6">Three quick answers, and your message to me is written. I read every one myself.</p>
-</div>
-<div class="lf-list" style="position: relative"><a href="mailto:nayeemhoshenonik@gmail.com"><span>Email</span><b>nayeemhoshenonik@gmail.com ↗</b></a><a href="tel:+8801950648154"><span>Phone</span><b>01950648154 ↗</b></a><a href="https://wa.me/8801950648154"><span>WhatsApp</span><b>Chat with me ↗</b></a><div><span>Location</span><b>Bangladesh · Working worldwide</b></div></div>
-<div class="lf-f" style="position: relative">
-<!-- LEAD:START (generated by tools/build.py) --><form class="lf" data-lead data-wa="8801950648154" data-mail="nayeemhoshenonik@gmail.com">
+<!-- 07 CONTACT and the closing shot (css/ticket.css, js/lead.js) -->
+<!-- LEAD:START (generated by tools/build.py) --><section id="contact" class="tk" aria-labelledby="tkTitle">
+<div class="tk-in">
+<div class="tk-w"><h2 id="tkTitle">Let&#x27;s work together.</h2><p>Fill in the ticket and your message to me is written. I read every one myself.</p></div>
+<ul class="tk-l">
+<li><a href="https://wa.me/8801950648154?text=Hi%20Nayeem%2C%20I%20saw%20your%20portfolio.%20I%27d%20like%20a%20website%20for%20my%20business."><small>WhatsApp</small>01950648154</a></li>
+<li><a href="mailto:nayeemhoshenonik@gmail.com"><small>Email</small>nayeemhoshenonik@gmail.com</a></li>
+<li><a href="tel:+8801950648154"><small>Phone</small>01950648154</a></li>
+<li><span><small>Based in</small>Bangladesh, working worldwide</span></li>
+</ul>
+<div class="tk-f"><form class="lf" data-lead data-wa="8801950648154" data-mail="nayeemhoshenonik@gmail.com">
+<div class="tk-a">
 <div class="f"><label for="lfName">Your name</label><input id="lfName" name="name" type="text" autocomplete="name" maxlength="60" required></div>
 <div class="f"><label for="lfBiz">Your business</label><select id="lfBiz" name="business" required><option value="" selected disabled>Choose one</option><option>Restaurants &amp; Cafés</option><option>Healthcare &amp; Clinics</option><option>Gyms &amp; Fitness</option><option>Salons &amp; Beauty</option><option>Fashion &amp; Retail</option><option>Food &amp; Drink Brands</option><option>Architecture &amp; Interiors</option><option>Education &amp; Kids</option><option>Tech &amp; SaaS</option><option>Automotive &amp; Motorsport</option><option>Luxury &amp; Real Estate</option><option>Something else</option></select></div>
 <fieldset class="f"><legend>What do you need?</legend><div class="ch"><label><input type="radio" name="need" value="a one-page site"><span>One-page site</span></label><label><input type="radio" name="need" value="a full website" checked><span>Full website</span></label><label><input type="radio" name="need" value="an online store"><span>Online store</span></label><label><input type="radio" name="need" value="business software"><span>Business software</span></label><label><input type="radio" name="need" value="not sure yet"><span>Not sure yet</span></label></div></fieldset>
-<button class="go" type="submit">Send on WhatsApp ↗</button>
+<button class="go" type="submit">Send on WhatsApp</button>
 <div class="alt"><button type="button" data-by-mail>Send by email instead</button></div>
 <small>Opens WhatsApp with your message written. You press send. I reply within 24 hours.</small>
-</form><!-- LEAD:END -->
 </div>
+<div class="tk-b" aria-hidden="true">
+<p>Admit one</p>
+<p class="tk-no"><small>Project</small>29</p>
+<div class="tk-for"><b data-tk="name">Your name</b><span data-tk="what">A full website</span><span data-tk="biz"></span></div>
+<div class="tk-bar"></div>
 </div>
-</section>
-
-<!-- FOOTER -->
-<footer style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px) 40px">
-<p class="ft-big">Make it <br>feel real.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mut2)">
-<span>© 2026 Mohammad Nayeem Hoshen. Designed &amp; built by me.</span>
-<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="#work" style="text-decoration: none">Work</a><a href="sectors/" style="text-decoration: none">Sectors</a><a href="#services" style="text-decoration: none">Services</a><a href="#about" style="text-decoration: none">About</a><a href="#contact" style="text-decoration: none">Contact</a></nav>
+</form></div>
 </div>
-</footer>
+</section><!-- LEAD:END -->
+<!-- END:START (generated by tools/build.py) --><footer class="end">
+<p class="end-big">Make it feel real.</p>
+<div class="end-pic" aria-hidden="true"><img src="assets/front/end-off.webp" width="1800" height="818" alt="" loading="lazy"><img class="l" src="assets/front/end-on.webp" width="1800" height="818" alt="" loading="lazy"><div class="end-board"><span>Thanks for watching</span><span>See you at the next one</span></div></div>
+<div class="end-bar">
+<span>© 2026 Mohammad Nayeem Hoshen. Designed and built by me.</span>
+<nav aria-label="Footer"><a href="#top">Home</a><a href="#work">Work</a><a href="sectors/">Sectors</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div>
+</footer><!-- END:END -->
 
 </div>
 <script src="js/menu.js?v=21b8754a"></script>
-<script src="js/lead.js?v=5957ce88"></script>
-<script src="js/hero.js?v=7673ff22"></script>
+<script src="js/lead.js?v=66d8a3b2"></script>
+<script src="js/props.js?v=d707c588"></script>
+<script src="js/cut.js?v=93d6794e"></script>
+<script src="js/front.js?v=e5119fa6"></script>
 <script src="js/data.js?v=3d9e361f"></script>
 <script src="js/hall.js?v=0b6ca916"></script>
-<script src="js/main.js?v=451f4e01"></script>
+<script src="js/main.js?v=8e142cca"></script>
 </body>
 </html>

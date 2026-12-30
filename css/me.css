@@ -14,7 +14,7 @@
 .me-w ol{margin-top:clamp(24px,3vw,44px)}
 .me-w li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40ch);gap:8px clamp(24px,5vw,80px);align-items:end;padding:clamp(16px,1.7vw,26px) 0;border-top:1px solid #FFFFFF2B}
 .me-w h3{font:620 calc(clamp(24px,2.2vw,38px)*var(--g))/1 var(--hd);letter-spacing:-.035em}
-.me-w p{font-size:17px;line-height:1.45;color:#C3CEDC}
+.me-w p{line-height:1.45;color:#C3CEDC}
 .me-w p b{display:block;font-weight:600;color:#fff}
 @media (max-width:860px){
   .me-a{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:88px}

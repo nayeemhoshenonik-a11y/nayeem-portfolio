@@ -64,6 +64,6 @@
     });
     box.appendChild(b); bs.push(b);
   });
-  if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) film(); else kill(); }, { threshold: .02 }).observe(pane); else vis = true;
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { pick(); film(); } else kill(); }, { threshold: .02 }).observe(pane); else vis = true;
   show(li[0]);
 })();

@@ -1,0 +1,42 @@
+/* 06 From idea to final site: one page at four stages in one frame. --c1..3 are the cuts between the stages. */
+@property --c1{syntax:'<percentage>';inherits:true;initial-value:100%}
+@property --c2{syntax:'<percentage>';inherits:true;initial-value:100%}
+@property --c3{syntax:'<percentage>';inherits:true;initial-value:100%}
+.pc{background:var(--bg);color:var(--ink)}
+.pc-in{max-width:1280px;margin:0 auto;padding:clamp(72px,8vw,120px) clamp(20px,5vw,80px)}
+.pc h2{margin:0;font:700 clamp(44px,5.4vw,84px)/.93 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.pc-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px;margin-bottom:clamp(28px,3vw,44px)}
+.pc-h p{max-width:36ch;margin:0;font-size:17px;line-height:1.6;color:var(--mut)}
+.pc-f{position:relative;aspect-ratio:1.9;border-radius:14px;overflow:hidden;background:#FAF6EA;box-shadow:0 0 0 1px #12183F1F,0 50px 90px -50px #12183F8C;transition:--c1 .9s cubic-bezier(.65,0,.15,1),--c2 .9s cubic-bezier(.65,0,.15,1) .06s,--c3 .9s cubic-bezier(.65,0,.15,1) .12s}
+.pc-f img,.pc-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pc-f>:nth-child(2){clip-path:inset(0 0 0 var(--c1))}
+.pc-f>:nth-child(3){clip-path:inset(0 0 0 var(--c2))}
+.pc-f>:nth-child(4){clip-path:inset(0 0 0 var(--c3))}
+.pc-f::after{content:"";position:absolute;inset:0;background:linear-gradient(#FFF,#FFF) var(--c1) 0/3px 100% no-repeat,linear-gradient(#FFF,#FFF) var(--c2) 0/3px 100% no-repeat,linear-gradient(#FFF,#FFF) var(--c3) 0/3px 100% no-repeat;filter:drop-shadow(0 0 6px #0006);pointer-events:none}
+.pc-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.pc-s button{display:flex;flex-direction:column;gap:8px;width:100%;height:100%;padding:22px 22px 18px 2px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.pc-s b{position:relative;align-self:flex-start;font:700 clamp(22px,2vw,30px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.pc-s b::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--hi);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s ease}
+.pc-s .on b::after{transform:none}
+.pc-s span{font-size:16px;line-height:1.55;color:var(--mut)}
+.pc-s button:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:6px}
+
+.pc-j{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px clamp(32px,6vw,110px);margin-top:clamp(80px,9vw,140px)}
+.pc-j h2{position:sticky;top:110px;align-self:start}
+.pc-j ul{margin:0;padding:0;list-style:none}
+.pc-j li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 24px;padding:26px 0;border-top:1px solid var(--line2)}
+.pc-j li>span{padding-top:5px;font-size:15px;color:var(--mut)}
+.pc-j li:first-child>span{color:var(--hi);font-weight:600}
+.pc-j h3{margin:0;font:700 clamp(22px,2vw,30px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.pc-j p{max-width:56ch;margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--mut)}
+
+@media (max-width:820px){
+  .pc-f{aspect-ratio:1.6;margin:0 -8px}
+  .pc-s{grid-template-columns:minmax(0,1fr)}
+  .pc-s li+li{border-top:1px solid var(--line2)}
+  .pc-s button{padding:16px 2px}
+  .pc-j{grid-template-columns:minmax(0,1fr);margin-top:72px}
+  .pc-j h2{position:static}
+  .pc-j li{grid-template-columns:minmax(0,1fr);padding:20px 0}
+}
+@media (prefers-reduced-motion:reduce){.pc-f{transition:none}}

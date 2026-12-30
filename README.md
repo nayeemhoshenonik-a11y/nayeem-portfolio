@@ -152,8 +152,13 @@ css/sector.css        sector pages and sector cards
 css/work.css          case study pages
 css/explore.css       walkthrough pages
 css/layers.css        home page "What I do": one site pulled apart into six layers as you scroll
-css/cinema.css        home page "Now showing": the cinema with the film strip of every project
-js/main.js            3D showroom ring with sector filter, the six layers, the cinema, shelf, hero WebGL
+css/cinema.css        home page "Work that speaks": the theatre, with every project along the stage
+js/hall.js            draws the theatre and lights it with the colours of the film that is playing
+css/booth.css         home page about section: the projector and the film cans (skills), and the last line of the page
+css/process.css       home page "From idea to final site": one page at four stages
+tools/thumbs.py       small stills for the row along the stage; run it after adding a project image
+tools/scenes/         the Blender (bpy) scripts behind the theatre and the projector renders
+js/main.js            3D showroom ring with sector filter, the six layers, the theatre, the four stages, hero WebGL
 js/hero.js            home page first screen: it builds itself on arrival, layer by layer
 js/sector.js          sector and case study pages: project deck, lazy videos, viewer
 js/menu.js            menu button on phones

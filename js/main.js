@@ -38,13 +38,21 @@
     if (reduce && v.getAttribute('data-v') !== 'room') v.controls = true;
     if (io) io.observe(v); else sync(v);
   }
-  function makeVideo(p, kind, fit) {
-    var v = document.createElement('video');
+  function makeVideo(p, kind, fit, v) {
+    var had = !!v;
+    v = v || document.createElement('video');
     v.setAttribute('data-v', kind);
-    v.src = p.v; v.poster = p.img; v.preload = 'auto'; v.autoplay = true;
+    if (!had) v.src = p.v;
+    v.poster = p.img; v.preload = 'auto'; v.autoplay = true;
     v.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: ' + (fit || 'cover') + '; display: block';
     prepVideo(v);
     return v;
+  }
+  // Taking a video off the page does not stop its download. Emptying it does, so the next one gets the connection.
+  function freeVideo(v) {
+    if (!v) return;
+    if (io) io.unobserve(v);
+    v.pause(); v.removeAttribute('src'); v.load();
   }
   function makeImg(p, alt, fit) {
     var im = document.createElement('img');
@@ -74,7 +82,7 @@
     if (sc) { rs.href = 'sectors/' + sc.slug + '/'; rs.textContent = sc.name + ' ↗'; rs.hidden = false; } else rs.hidden = true;
     $('#roomDesc').textContent = p.d;
     $('#roomFrame').style.boxShadow = '0 60px 120px -40px ' + p.acc + '80';
-    roomMedia.innerHTML = '';
+    freeVideo($('video', roomMedia)); roomMedia.innerHTML = '';
     if (p.v) { var v = makeVideo(p, 'room', 'contain'); v.controls = true; roomMedia.appendChild(v); }
     else roomMedia.appendChild(makeImg(p, p.n + ' screen', 'contain'));
     room.hidden = false; roomOpen = true;
@@ -83,20 +91,21 @@
     if (c) c.focus({ preventScroll: true });
   }
   function closeRoom() {
-    room.hidden = true; roomOpen = false; roomMedia.innerHTML = '';
+    room.hidden = true; roomOpen = false; freeVideo($('video', roomMedia)); roomMedia.innerHTML = '';
     Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), sync);
   }
   room.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRoom(); });
 
   // ---------------------------------------------------------------- 3D showroom ring
   var ringEl = $('[data-ring]'), stage = $('[data-stage]');
-  var step = 360 / N, ang = 0, vel = 0, target = null, drag = false, hover = false, hold = 0, front = -1, suppress = false, ringVis = true;
+  var step = 360 / N, ang = 0, vel = 0, target = null, drag = false, hover = false, hold = 0, front = -1, suppress = false, ringVis = !window.IntersectionObserver;
   var cards = [];
   // Small sectors repeat their projects around the ring so every filter fills the stage;
   // the ring is moved in depth so the front card always sits at the same size, however many projects there are.
   var slots = 0, dz = 0, ringR = function (k) { return k < 2 ? 0 : Math.max(0.6, 0.53 / Math.sin(Math.PI / k)); };
   var RMAX = 2.72; // depth of the front card, in card widths
   function buildRing(list) {
+    if (front >= 0) ringStop();
     P = list; N = P.length;
     slots = N < 2 || N >= 10 ? N : N * Math.ceil(10 / N);
     step = 360 / Math.max(1, slots);
@@ -121,18 +130,35 @@
     ringEl.appendChild(b);
     return b;
   }
+  var ringT = 0;
+  function ringStop() {
+    clearTimeout(ringT);
+    var c = cards[front], v = c && $('video', c);
+    if (v) { freeVideo(v); v.parentNode.removeChild(v); }
+  }
+  function ringPlay() {
+    clearTimeout(ringT);
+    ringT = setTimeout(function () {
+      var p = P[front % N], m = cards[front] && $('[data-media]', cards[front]);
+      if (!p || !p.v || !m || !ringVis || $('video', m)) return;
+      var v = makeVideo(p, 'ring'); // laid over the still, and shown once it moves
+      v.removeAttribute('poster'); v.style.opacity = '0'; v.style.transition = 'opacity .3s';
+      v.addEventListener('timeupdate', function () { if (v.currentTime > 0) v.style.opacity = '1'; });
+      if (reduce) v.style.opacity = '1';
+      m.appendChild(v);
+    }, 350);
+  }
   function setFront(i) {
     if (i === front) return;
     if (front >= 0) {
       var old = cards[front];
       old.querySelector('[data-frame]').style.borderColor = '#12183F26';
-      var om = old.querySelector('[data-media]');
-      om.innerHTML = ''; om.appendChild(makeImg(P[front % N]));
+      ringStop();
     }
     front = i;
     var p = P[i % N], c = cards[i];
     c.querySelector('[data-frame]').style.borderColor = ACCENT;
-    if (p.v) { var m = c.querySelector('[data-media]'); m.innerHTML = ''; m.appendChild(makeVideo(p, 'ring')); }
+    ringPlay();
     $('#spNum').textContent = pad(i % N + 1) + ' / ' + pad(N);
     $('#spNum').style.color = p.at;
     $('#spName').textContent = p.n;
@@ -183,7 +209,7 @@
     window.addEventListener('pointercancel', up);
     stage.addEventListener('pointerenter', function () { hover = true; });
     stage.addEventListener('pointerleave', function () { hover = false; });
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { ringVis = es[0].isIntersecting; }).observe(stage);
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { ringVis = es[0].isIntersecting; if (ringVis) ringPlay(); else ringStop(); }).observe(stage);
   })();
 
   document.addEventListener('click', function (e) {
@@ -301,99 +327,106 @@
   })();
 
   // ---------------------------------------------------------------- 04 now showing: every project on the big screen
-  // One film at a time on the screen; the strip below holds every project. Swipe, drag, the arrows or a tap
-  // change the film; when a film ends and nobody has touched anything for a while, the next one rolls.
-  var dustTick = null;
+  // The curtain opens when you arrive. One film at a time: a title card, then the film, and the hall takes its light
+  // from what is on the screen (js/hall.js). The frames along the stage hold every project; swipe, drag, arrows or a tap
+  // change the film, and when one ends and nobody has touched anything for a while, the next one rolls.
+  var hallTick = null;
   (function () {
     var cn = $('#rack'), strip = $('#cnStrip');
     if (!cn || !strip || !ALL.length) return;
-    var film = $('#cnFilm'), leader = $('#cnLeader'), tiles = $('#cnTiles'), screen = $('#cnScreen');
-    var M = ALL.length, ci = -1, lastUser = 0, frames = [], seen = false, vis = false, settle = 0, cur = null;
-    var dragging = false, dragged = false, sx = 0, sl = 0;
-    ALL.forEach(function (p, i) {
-      var b = document.createElement('button');
+    var film = $('#cnFilm'), card = $('#cnCard'), screen = $('#cnScreen'), set = $('.cn-set', cn), info = $('.cn-info', cn);
+    var M = ALL.length, ci = -1, lastUser = 0, frames = [], seen = false, vis = false, settle = 0, cur = null, next = null, waitT = 0, cardT = 0;
+    var dragging = false, dragged = false, sx = 0, sl = 0, opened = false;
+    // the row is laid out three times, so it never runs out on either side; at rest we are always in the middle copy
+    var at = M;
+    for (var fi = 0; fi < 3 * M; fi++) (function (k) {
+      var p = ALL[k % M], b = document.createElement('button');
       b.type = 'button'; b.className = 'cn-fr';
-      b.setAttribute('aria-label', p.n + ', ' + p.c);
-      b.appendChild(makeImg(p, ''));
-      var s = document.createElement('span');
-      s.textContent = 'NH ' + pad(i + 1);
-      b.appendChild(s);
-      b.addEventListener('click', function () { if (dragged) return; lastUser = Date.now(); show(i, true); });
+      if (k >= M && k < 2 * M) b.setAttribute('aria-label', p.n + ', ' + p.c);
+      else { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      var im = makeImg(p, '');
+      im.onerror = function () { im.onerror = null; im.src = p.img; };
+      im.src = p.img.replace(/img\/([^\/]+)\.\w+$/, 'img/thumb/$1.webp');
+      b.appendChild(im);
+      b.addEventListener('click', function () { if (dragged) return; lastUser = Date.now(); show(k, true); });
       strip.appendChild(b); frames.push(b);
-    });
+    })(fi);
+    function mid(k) { var f = frames[k]; return f.offsetLeft + f.offsetWidth / 2 - strip.clientWidth / 2; }
     function nearest() {
-      var mid = strip.scrollLeft + strip.clientWidth / 2, best = ci, bd = Infinity;
-      frames.forEach(function (f, k) { var d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      var x = strip.scrollLeft, best = at, bd = Infinity;
+      frames.forEach(function (f, k) { var d = Math.abs(mid(k) - x); if (d < bd) { bd = d; best = k; } });
       return best;
     }
-    function center(i, smooth) {
-      var f = frames[i];
-      strip.scrollTo({ left: f.offsetLeft + f.offsetWidth / 2 - strip.clientWidth / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    function center(k, smooth) { strip.scrollTo({ left: mid(k), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+    function home() { // back to the same frame in the middle copy, without anyone seeing it
+      var k = M + at % M;
+      if (k !== at) { strip.scrollLeft += mid(k) - mid(at); at = k; mark(); }
     }
-    function board(name) {
-      tiles.textContent = '';
-      Array.from(name.toUpperCase()).forEach(function (ch, n) {
-        var t = document.createElement('i');
-        if (ch === ' ') t.className = 'sp'; else t.textContent = ch;
-        t.style.setProperty('--n', n);
-        tiles.appendChild(t);
-      });
-    }
-    var info = $('.cn-info', cn);
-    function show(i, scroll, auto) {
-      i = ((i % M) + M) % M;
+    function mark() { frames.forEach(function (f, k) { f.classList.toggle('on', k === at); if (k === at) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); }); }
+    function show(k, scroll, auto) { // k counts frames, not projects
+      var i = ((k % M) + M) % M;
+      if (at >= 0) frames[at].style.removeProperty('--pr');
+      at = Math.min(3 * M - 1, Math.max(0, k)); mark();
       info.setAttribute('aria-live', auto ? 'off' : 'polite'); // announce what you chose, not every film that rolls on by itself
-      if (scroll) center(i, true);
+      if (scroll) center(at, true);
       if (i === ci) return;
       ci = i;
       var p = ALL[i];
-      frames.forEach(function (f, k) { f.classList.toggle('on', k === i); if (k === i) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); });
       cn.style.setProperty('--acc', p.acc);
-      board(p.n);
-      $('#cnNum').textContent = 'Reel ' + pad(i + 1) + ' / ' + pad(M);
-      $('#cnCat').textContent = p.c + (KIND[p.type] ? ' · ' + KIND[p.type] : '');
+      $('#cnNum').textContent = pad(i + 1) + ' / ' + pad(M);
+      $('#cnCat').textContent = p.c + (KIND[p.type] ? ', ' + KIND[p.type].toLowerCase() : '');
       $('#cnName').textContent = p.n;
       $('#cnDesc').textContent = p.d;
       $('#cnCase').href = 'work/' + p.slug + '/';
       goLink($('#cnGo'), p, 'Open live site ↗');
       screen.setAttribute('aria-label', 'Watch ' + p.n + ' big');
-      if (seen) roll(p, i);
-      else { film.textContent = ''; film.appendChild(makeImg(p, '', 'contain')); }
+      if (rolled) roll(p);
+      else { film.textContent = ''; film.appendChild(makeImg(p, '')); }
     }
-    // a leader frame with the reel number, then the new film
-    function roll(p, i) {
-      $('b', leader).textContent = pad(i + 1);
-      if (!reduce) { leader.classList.remove('go'); void leader.offsetWidth; leader.classList.add('go'); }
-      var v = p.v ? makeVideo(p, 'cinema', 'contain') : makeImg(p, '', 'contain');
-      if (reduce && p.v) { v.autoplay = false; v.removeAttribute('autoplay'); v.controls = false; } // the viewer has the controls
-      if (p.v) {
-        v.loop = false;
-        v.addEventListener('ended', function () {
-          if (cur !== v) return;
-          if (vis && !roomOpen && Date.now() - lastUser > 8000) show(ci + 1, true, true);
-          else { v.currentTime = 0; sync(v); }
-        });
-      }
-      v.style.opacity = '0';
-      v.style.transition = 'opacity .35s ease';
-      film.appendChild(v);
-      cur = v;
-      setTimeout(function () {
+    // fetch the next film only once this one has all it needs
+    function ready(n) {
+      n = n || ALL[(ci + 1) % M];
+      if (!n.v || reduce || (next && next.__p === n)) return;
+      freeVideo(next);
+      next = document.createElement('video'); next.__p = n;
+      next.muted = true; next.playsInline = true; next.preload = 'auto'; next.src = n.v;
+    }
+    // the title card stays up until the film is really moving
+    function roll(p) {
+      clearTimeout(waitT); clearTimeout(cardT);
+      Array.prototype.slice.call(film.children).forEach(function (c) { if (c.tagName === 'VIDEO') freeVideo(c); film.removeChild(c); });
+      $('b', card).textContent = p.n; $('em', card).textContent = p.c;
+      card.classList.remove('on', 'wait'); void card.offsetWidth; card.classList.add('on');
+      var t0 = Date.now(), v = null, up = false;
+      function lift() { if (up || cur !== v) return; up = true; clearTimeout(waitT); card.classList.remove('wait'); cardT = setTimeout(function () { opened = true; card.classList.remove('on'); }, Math.max(0, (reduce ? 0 : opened ? 1150 : 2600) - (Date.now() - t0))); }
+      if (!p.v) { v = makeImg(p, ''); film.appendChild(v); cur = v; lift(); return; }
+      if (next && next.__p !== p) { freeVideo(next); next = null; } // you picked another film: give it the whole connection
+      v = makeVideo(p, 'cinema', 'cover', next); next = null;
+      if (reduce) { v.autoplay = false; v.removeAttribute('autoplay'); v.controls = false; } // the viewer has the controls
+      v.loop = false;
+      v.addEventListener('ended', function () {
         if (cur !== v) return;
-        v.style.opacity = '1';
-        Array.prototype.slice.call(film.children).forEach(function (c) {
-          if (c === v) return;
-          if (c.tagName === 'VIDEO') { if (io) io.unobserve(c); c.pause(); }
-          film.removeChild(c);
-        });
-      }, reduce ? 0 : 360);
+        if (vis && !roomOpen && Date.now() - lastUser > 8000) show(at + 1, true, true);
+        else { v.currentTime = 0; sync(v); }
+      });
+      v.addEventListener('timeupdate', function () {
+        if (cur !== v || !v.duration) return;
+        frames[at].style.setProperty('--pr', (v.currentTime / v.duration).toFixed(4));
+        if (v.currentTime > 0.05) lift();
+        if (v.buffered.length && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.3) ready();
+      });
+      v.addEventListener('error', function () { if (cur === v) { v.style.display = 'none'; film.appendChild(makeImg(p, '')); lift(); } });
+      film.appendChild(v); cur = v;
+      if (reduce) lift();
+      else waitT = setTimeout(function () { if (!up && cur === v) card.classList.add('wait'); }, 1500);
     }
     strip.addEventListener('scroll', function () {
       clearTimeout(settle);
       settle = setTimeout(function () {
         if (dragging) return;
         var k = nearest();
-        if (k !== ci) { lastUser = Date.now(); show(k, false); }
+        if (k !== at) { lastUser = Date.now(); show(k, false); }
+        home();
       }, 160);
     }, { passive: true });
     // drag the strip with a mouse; fingers and trackpads scroll it natively
@@ -418,86 +451,114 @@
     strip.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
-      e.preventDefault(); lastUser = Date.now(); show(ci + d, true);
-      frames[ci].focus({ preventScroll: true });
+      e.preventDefault(); lastUser = Date.now(); show(at + d, true);
+      frames[M + ci].focus({ preventScroll: true });
     });
     Array.prototype.forEach.call(cn.querySelectorAll('.cn-arrow'), function (b) {
-      b.addEventListener('click', function () { lastUser = Date.now(); show(ci + Number(b.getAttribute('data-d')), true); });
+      b.addEventListener('click', function () { lastUser = Date.now(); show(at + Number(b.getAttribute('data-d')), true); });
     });
     screen.addEventListener('click', function () { openRoom(ALL[ci]); });
     $('#cnBig').addEventListener('click', function () { openRoom(ALL[ci]); });
     var rt = 0;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { center(ci, false); }, 150); });
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { center(at, false); }, 150); });
+
+    // the hall: curtain, house lights, and light from the film
+    var title = $('.cn-title', cn), half = null, hall = null, openAt = 0, open = reduce ? 1 : 0, lit = false, last = 0, lastS = 0, now0 = 0;
+    var want = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], got = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], want3 = 0;
+    var sm = document.createElement('canvas'), sc = null;
+    sm.width = 12; sm.height = 8;
+    try { sc = sm.getContext('2d', { willReadFrequently: true }); } catch (e) {}
+    function noHall() { set.classList.add('still', 'ready'); hall = null; open = 1; title.classList.add('gone'); if (half) half.classList.add('gone'); if (seen && !rolled) first(); }
+    var rolled = false;
+    function first() { rolled = true; roll(ALL[ci]); }
+    if (reduce) title.classList.add('gone');
+    else { half = title.cloneNode(true); half.setAttribute('aria-hidden', 'true'); half.classList.add('r'); $('h2', half).removeAttribute('id'); title.classList.add('l'); set.insertBefore(half, title.nextSibling); }
+    function start() {
+      if (hall || !window.makeHall) { if (!hall) noHall(); return; }
+      hall = window.makeHall($('#cnGL'), 'assets/hall/', function (ok) {
+        if (!ok) { noHall(); return; }
+        lit = true; // the room is there: only now may the curtain move
+        setTimeout(function () { set.classList.add('ready'); }, 650);
+        if (openAt) openAt = Math.max(openAt, performance.now() + 900);
+      });
+      if (!hall) noHall();
+    }
+    function hex(h) { return [1, 3, 5].map(function (i) { return Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2); }); }
+    function sample() {
+      var on = card.classList.contains('on');
+      if (on || !cur || !sc) { var a = hex(ALL[ci].acc); want = [0, 1, 2].map(function (k) { var g = k === 1 ? 1.1 : 0.8; return a.map(function (x) { return x * g + 0.03; }); }); return; }
+      if (cur.tagName === 'VIDEO' && cur.readyState < 2) return; // no picture yet: keep the light we have
+      var d;
+      try { sc.drawImage(cur, 0, 0, 12, 8); d = sc.getImageData(0, 0, 12, 8).data; } catch (e) { return; }
+      for (var k = 0; k < 3; k++) {
+        var r = 0, g = 0, b = 0;
+        for (var y = 0; y < 8; y++) for (var x = k * 4; x < k * 4 + 4; x++) { var o = (y * 12 + x) * 4; r += Math.pow(d[o] / 255, 2.2); g += Math.pow(d[o + 1] / 255, 2.2); b += Math.pow(d[o + 2] / 255, 2.2); }
+        var l = (r * 0.25 + g * 0.6 + b * 0.15), s = 1.55;
+        want[k] = [r, g, b].map(function (c) { return Math.max(0, l + (c - l) * s) / 32; });
+      }
+    }
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    hallTick = function (now) {
+      if (!hall || !vis || now - last < 30) return;
+      var dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (openAt && lit && !rolled && now > openAt - 100) first();
+      if (openAt && lit && open < 1) {
+        open = Math.min(1, Math.max(0, (now - openAt) / 2300));
+        var e = ease(open), k = 1 + (0.10 - 1) * e, o = 1 - Math.max(0, (e - 0.55) / 0.35);
+        [title, half].forEach(function (t) { if (!t) return; t.style.setProperty('--k', k.toFixed(4)); t.style.setProperty('--o', Math.max(0, o).toFixed(3)); if (open === 1) t.classList.add('gone'); });
+      }
+      if (now - lastS > 110) { lastS = now; sample(); }
+      var f = 1 - Math.exp(-dt * 5);
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) got[i][j] += (want[i][j] - got[i][j]) * f;
+      var q = ease(open);
+      hall.draw(reduce ? 3 : now / 1000, { open: q, house: 1.15 - 0.62 * q, beam: 1.9 * Math.min(1, q * 1.6), c: got });
+    };
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (es) {
         vis = es[0].isIntersecting;
-        if (vis && !seen) { seen = true; roll(ALL[ci], ci); }
-      }, { rootMargin: '300px 0px' }).observe(screen);
-    } else { seen = vis = true; }
-    show(0, false);
-    requestAnimationFrame(function () { center(0, false); });
-
-    // dust in the projector light
-    var cv = $('#cnDust'), ctx = cv && cv.getContext && cv.getContext('2d'), motes = [], dw = 0, dh = 0, lastD = 0;
-    if (!ctx || reduce) return;
-    for (var m = 0; m < 46; m++) {
-      motes.push({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.3, vx: (Math.random() - 0.5) * 0.0005, vy: -0.0004 - Math.random() * 0.0008, a: 0.2 + Math.random() * 0.55, t: Math.random() * 6.3 });
-    }
-    dustTick = function (now) {
-      if (!vis || now - lastD < 33) return;
-      lastD = now;
-      var w = cv.clientWidth, h = cv.clientHeight;
-      if (!w || !h) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      if (dw !== w || dh !== h) { dw = w; dh = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#FFF3DC';
-      motes.forEach(function (o) {
-        o.x += o.vx; o.y += o.vy; o.t += 0.04;
-        if (o.y < -0.05) { o.y = 1.05; o.x = Math.random(); }
-        if (o.x < -0.05) o.x = 1.05; else if (o.x > 1.05) o.x = -0.05;
-        ctx.globalAlpha = o.a * (0.55 + 0.45 * Math.sin(o.t));
-        ctx.beginPath(); ctx.arc(o.x * w, o.y * h, o.r, 0, 6.2832); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-    };
+        if (vis && !hall && !set.classList.contains('still')) { start(); ready(ALL[ci]); }
+        else if (!vis) { freeVideo(next); next = null; }
+      }, { rootMargin: '300px 0px' }).observe(set);
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting && !seen) { seen = true; openAt = performance.now() + 700; if (!hall && set.classList.contains('still')) first(); }
+      }, { threshold: 0.55 }).observe(screen);
+    } else { seen = vis = opened = true; noHall(); }
+    show(M, false);
+    if (!window.IntersectionObserver) first();
+    requestAnimationFrame(function () { center(at, false); });
   })();
 
-  // ---------------------------------------------------------------- studio shelf
-  var T = [
-    { n: 'HTML', g: 'fe', bg: '#D63C17', fg: '#FFFFFF' }, { n: 'CSS', g: 'fe', bg: '#2965F1', fg: '#FFFFFF' },
-    { n: 'JavaScript', g: 'fe', bg: '#F7DF1E', fg: '#15171C' }, { n: 'React', g: 'fe', bg: '#61DAFB', fg: '#15171C' },
-    { n: 'PHP', g: 'be', bg: '#5F639E', fg: '#FFFFFF' }, { n: 'Laravel', g: 'be', bg: '#E0261A', fg: '#FFFFFF' },
-    { n: 'MySQL', g: 'be', bg: '#00758F', fg: '#FFFFFF' }, { n: 'WordPress', g: 'cms', bg: '#21759B', fg: '#FFFFFF' },
-    { n: 'Three.js', g: 'cms', bg: '#15171C', fg: '#FFFFFF' }
-  ];
-  var grid = $('#shelfGrid'), pills = $('#shelfPills');
-  var blocks = T.map(function (t) {
-    var cell = document.createElement('div');
-    cell.style.cssText = 'height: clamp(100px, 9.5vw, 136px); border-right: 6px solid #34373D; border-bottom: 7px solid #34373D; display: flex; align-items: flex-end; justify-content: center';
-    cell.innerHTML = '<div class="tb" style="position: relative; width: 64%; height: 56%; border-radius: 6px 6px 2px 2px; background: ' + t.bg + '; color: ' + t.fg + '; display: flex; align-items: center; justify-content: center; font-family: \'JetBrains Mono\', monospace; font-weight: 600; font-size: clamp(10px, 0.95vw, 13px); box-shadow: inset -10px 0 0 #00000024, 0 16px 18px -10px #00000073"><span aria-hidden="true" style="position: absolute; left: 6px; right: -6px; top: -9px; height: 9px; border-radius: 3px 3px 0 0; background: ' + mix(t.bg, '#FFFFFF', 0.35) + '; transform: skewX(-40deg); transform-origin: 0 100%"></span>' + esc(t.n) + '</div>';
-    grid.appendChild(cell);
-    return cell.firstChild;
-  });
-  var PILLS = [['All', 'all'], ['Frontend', 'fe'], ['Backend', 'be'], ['CMS & 3D', 'cms']];
-  function setShelf(g) {
-    T.forEach(function (t, k) { var on = g === 'all' || g === t.g; blocks[k].style.opacity = on ? 1 : 0.2; blocks[k].style.transform = 'translateY(' + (on ? 0 : 8) + 'px)'; });
-    Array.prototype.forEach.call(pills.children, function (b) {
-      var on = b.getAttribute('data-g') === g;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.style.cssText = on
-        ? 'height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer'
-        : 'height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--body); font: 500 14px Inter, sans-serif; cursor: pointer';
+  // ---------------------------------------------------------------- 06 one page at four stages
+  // At rest each stage has a quarter of the frame, over its own step. Point at, focus or tap a step to see more of it.
+  (function () {
+    var f = $('#pcFrame'), ol = $('#pcSteps');
+    if (!f || !ol) return;
+    var v = $('video', f), li = Array.prototype.slice.call(ol.children), pinned = -1;
+    function cut(k) { // the three cuts between the four stages, in %
+      var w = k < 0 ? [25, 25, 25, 25] : [0, 1, 2, 3].map(function (i) { return i === k ? 70 : 10; }), x = 0;
+      for (var i = 0; i < 3; i++) { x += w[i]; f.style.setProperty('--c' + (i + 1), x + '%'); }
+      li.forEach(function (l, i) { l.classList.toggle('on', i === k); l.firstElementChild.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+    }
+    li.forEach(function (l, i) {
+      var b = l.firstElementChild;
+      if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+        l.addEventListener('pointerenter', function () { cut(i); });
+        l.addEventListener('pointerleave', function () { cut(pinned); });
+      }
+      b.addEventListener('focus', function () { if (b.matches(':focus-visible')) cut(i); });
+      b.addEventListener('blur', function () { cut(pinned); });
+      b.addEventListener('click', function () { pinned = pinned === i ? -1 : i; cut(pinned); });
     });
-  }
-  PILLS.forEach(function (q) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = q[0]; b.setAttribute('data-g', q[1]);
-    b.addEventListener('click', function () { setShelf(q[1]); });
-    pills.appendChild(b);
-  });
-  setShelf('all');
+    if (!window.IntersectionObserver) { cut(-1); return; }
+    new IntersectionObserver(function (es) {
+      var on = es[0].isIntersecting;
+      if (on && !v.getAttribute('src') && !reduce) { v.muted = true; v.src = v.getAttribute('data-src'); }
+      if (on && !reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!v.paused) v.pause();
+    }, { rootMargin: '200px 0px' }).observe(f);
+    if (reduce) { cut(-1); return; }
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); cut(-1); } }, { threshold: 0.45 }); // arrives as a sketch, then gets built
+    o.observe(f);
+  })();
 
   // ---------------------------------------------------------------- hero: live 3D liquid chrome
   var cv = $('canvas[data-gl]'), nameEl = $('[data-px="name"]'), porEl = $('[data-px="por"]');
@@ -612,7 +673,7 @@
     }
     if (ringVis) ringTick();
     if (lyTick) lyTick();
-    if (dustTick) dustTick(now);
+    if (hallTick) hallTick(now);
     if (draw) draw(now);
   }
   ringTick();

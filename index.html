@@ -14,10 +14,12 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=ccdf5dd8">
+<link rel="stylesheet" href="css/style.css?v=f2313a0e">
 <link rel="stylesheet" href="css/sector.css?v=b42275cb">
 <link rel="stylesheet" href="css/layers.css?v=8e055019">
-<link rel="stylesheet" href="css/cinema.css?v=36beba33">
+<link rel="stylesheet" href="css/booth.css?v=062fae35">
+<link rel="stylesheet" href="css/process.css?v=15a6673f">
+<link rel="stylesheet" href="css/cinema.css?v=a57a9f71">
 <link rel="preload" href="assets/fonts/fraunces-name.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/hero.css?v=24770c6e">
 <script>
@@ -80,27 +82,20 @@
 <span>3D Websites</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Motion Design</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>UI/UX</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Software</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span>
 <span>3D Websites</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Motion Design</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>UI/UX</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span><span>Software</span><span style="color: #3B5BFF; -webkit-text-stroke: 0; font-size: 0.5em">✦</span>
 </div>
-<div class="mqr" style="display: flex; width: max-content; gap: 40px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut2)">
-<span>HTML</span><span>·</span><span>CSS</span><span>·</span><span>JavaScript</span><span>·</span><span>PHP</span><span>·</span><span>MySQL</span><span>·</span><span>Laravel</span><span>·</span><span>React</span><span>·</span><span>WordPress</span><span>·</span><span>Three.js</span><span>·</span>
-<span>HTML</span><span>·</span><span>CSS</span><span>·</span><span>JavaScript</span><span>·</span><span>PHP</span><span>·</span><span>MySQL</span><span>·</span><span>Laravel</span><span>·</span><span>React</span><span>·</span><span>WordPress</span><span>·</span><span>Three.js</span><span>·</span>
-</div>
 </section>
 
 <!-- 01 SHOWROOM: real projects on a rotating 3D ring -->
 <section id="work" style="position: relative; overflow: hidden; overflow: clip; background: var(--bg2); padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 7vw, 90px); border-bottom: 1px solid var(--line)">
 <div id="spGlow" aria-hidden="true" style="position: absolute; left: 50%; top: 55%; width: 100vw; height: 70vw; max-height: 1000px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, #D4F53433, transparent)"></div>
 <div class="rv" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
-<div>
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hi)">01 / Selected work</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 6.2vw, 90px); line-height: 0.92; letter-spacing: -0.04em"><span data-count>28</span> projects.<br><span style="color: var(--hi)">One spinning showroom.</span></h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.92; letter-spacing: -0.04em"><span data-count>28</span> projects.<br>One spinning showroom.</h2>
+<p style="margin: 0; max-width: 290px; text-wrap: balance; font-size: 17px; line-height: 1.6; color: var(--mut)">Drag to spin the ring. The project facing you plays. Tap it to open it big.</p>
 </div>
-<p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.6; color: var(--mut)">Drag to spin the ring. The project facing you plays — tap it to open it big.</p>
-</div>
-<div id="spChips" role="group" aria-label="Show projects by sector" style="position: relative; z-index: 6; max-width: 1280px; margin: clamp(22px, 3vw, 34px) auto 0; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px"></div>
+<div id="spChips" class="sp-chips" role="group" aria-label="Show projects by sector" style="position: relative; z-index: 6; max-width: 1280px; margin: clamp(22px, 3vw, 34px) auto 0; padding: 0 clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px"></div>
 
-<div data-stage="1" style="position: relative; height: clamp(330px, 38vw, 540px); margin-top: clamp(24px, 3vw, 40px); perspective: 1700px; perspective-origin: 50% 28%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
+<div data-stage="1" style="position: relative; height: clamp(300px, 37vw, 600px); margin-top: clamp(16px, 1.6vw, 26px); perspective: 1700px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none">
 <div aria-hidden="true" style="position: absolute; left: 50%; bottom: 2%; width: min(1100px, 120vw); height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #12183F24, transparent)"></div>
-<div data-ring="1" style="--cw: clamp(150px, 17vw, 250px); --r: calc(var(--cw) * 2.5); position: absolute; left: 50%; top: 40%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(0deg)">
+<div data-ring="1" style="--cw: clamp(150px, 18vw, 290px); --r: calc(var(--cw) * 2.5); position: absolute; left: 50%; top: 21%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(0deg)">
 </div>
 </div>
 
@@ -222,7 +217,6 @@
 <section id="services" class="ly" aria-labelledby="lyTitle">
 <div class="ly-pin">
 <div class="ly-head">
-<p class="ly-kick">03 / What I do</p>
 <h2 id="lyTitle">One site.<br>Six layers.</h2>
 <p class="ly-lead">Every site I build is a stack of these six services. Scroll to pull it apart.</p>
 </div>
@@ -258,117 +252,82 @@
 </div>
 </section>
 
-<!-- 04 NOW SHOWING: every project on the big screen (css/cinema.css, js/main.js) -->
+<!-- 04 NOW SHOWING: every project on the big screen (css/cinema.css, js/hall.js, js/main.js) -->
 <section id="rack" class="cn" aria-labelledby="cnTitle">
-<div class="cn-head rv">
-<p class="cn-k">04 / Now showing</p>
-<h2 id="cnTitle">Work that speaks.</h2>
-<p class="cn-k"><span data-count>28</span> films · swipe the reel · tap the screen</p>
-</div>
-
-<div class="cn-hall">
-<div class="cn-glow" aria-hidden="true"></div>
-<div class="cn-curtain cn-cl" aria-hidden="true"></div>
-<div class="cn-curtain cn-cr" aria-hidden="true"></div>
-<div class="cn-board" aria-hidden="true"><span class="cn-now">Now showing</span><span class="cn-tiles" id="cnTiles"></span></div>
-<div class="cn-room">
-<div class="cn-beam" aria-hidden="true"><canvas id="cnDust"></canvas></div>
+<div class="cn-set">
 <button type="button" class="cn-screen" id="cnScreen" aria-label="Watch it big">
 <span class="cn-film" id="cnFilm"></span>
-<span class="cn-grain" aria-hidden="true"></span>
-<span class="cn-leader" id="cnLeader" aria-hidden="true"><i></i><b>01</b></span>
+<span class="cn-card" id="cnCard" aria-hidden="true"><b></b><em></em><i></i></span>
 <span class="cn-big" aria-hidden="true">Watch big ↗</span>
 </button>
-</div>
-<div class="cn-seats" aria-hidden="true">
-<div class="cn-row r1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="cn-row r2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-</div>
-
+<canvas class="cn-gl" id="cnGL" aria-hidden="true"></canvas>
+<div class="cn-title"><h2 id="cnTitle">Work that speaks.</h2><p>Take a seat. <span data-count>28</span> projects, one screen.</p></div>
 <div class="cn-reel">
 <button type="button" class="cn-arrow" data-d="-1" aria-label="Previous film"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="cn-strip" id="cnStrip" role="group" aria-label="All projects"></div>
 <button type="button" class="cn-arrow" data-d="1" aria-label="Next film"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
+</div>
 
 <div class="cn-info" aria-live="polite">
-<p class="cn-meta"><span id="cnNum">Reel 01</span><span id="cnCat"></span></p>
+<div class="cn-who">
+<p class="cn-meta"><span id="cnNum">01 / 28</span><span id="cnCat"></span></p>
 <h3 class="cn-name" id="cnName"></h3>
+</div>
+<div class="cn-what">
 <p class="cn-d" id="cnDesc"></p>
 <div class="cn-acts"><a id="cnCase" class="cn-b light" href="#rack">Case study</a><a id="cnGo" class="cn-b" href="#rack" hidden>Explore the site ↗</a><button type="button" id="cnBig" class="cn-b">Watch big ↗</button></div>
-</div>
-<div style="overflow: hidden; background: #3B5BFF; padding: 14px 0">
-<div class="mq" style="display: flex; width: max-content; gap: 34px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF">
-<span>Available · 2026</span><span>•</span><span>3D websites</span><span>•</span><span>Shopify themes</span><span>•</span><span>Working worldwide</span><span>•</span><span>Available · 2026</span><span>•</span><span>3D websites</span><span>•</span><span>Shopify themes</span><span>•</span><span>Working worldwide</span><span>•</span>
-<span>Available · 2026</span><span>•</span><span>3D websites</span><span>•</span><span>Shopify themes</span><span>•</span><span>Working worldwide</span><span>•</span><span>Available · 2026</span><span>•</span><span>3D websites</span><span>•</span><span>Shopify themes</span><span>•</span><span>Working worldwide</span><span>•</span>
 </div>
 </div>
 </section>
 
-<!-- 05 VIRTUAL STUDIO (about + skills) -->
-<section id="about" style="position: relative; overflow: hidden; overflow: clip; background: #F2F0EB; color: var(--ink)">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: #E7E4DC; clip-path: polygon(0 0, 16% 9%, 16% 80%, 0 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: #DDD9CF; clip-path: polygon(0 100%, 16% 80%, 100% 80%, 100% 100%)"></div>
-<svg aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke="#D3CEC2" stroke-width="1.2"><path d="M1290 40c60 40 90 120 60 190s-20 120 30 170"></path><path d="M1330 30c50 50 70 130 40 200s0 120 50 160"></path><path d="M300 520c40-30 110-20 140 20s90 50 130 20"></path><path d="M290 560c50-30 120-10 150 30s90 40 140 10"></path><path d="M60 120c30 60 20 120-10 170"></path><path d="M90 100c30 70 25 130-5 190"></path></svg>
-
-<div style="position: relative; text-align: center; padding-top: 40px">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-style: italic; font-size: 30px; letter-spacing: -0.02em">NAYEEM<span style="color: #3B5BFF">✦</span></p>
-<p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--body)">Virtual studio</p>
+<!-- 05 THE PROJECTION BOOTH: about, and the skills as film cans (css/booth.css) -->
+<section id="about" class="bt" aria-labelledby="btTitle">
+<div class="bt-in">
+<div class="bt-beam" aria-hidden="true"></div>
+<div class="bt-t">
+<h2 id="btTitle">Not just design. But an experience.</h2>
+<p>I'm Mohammad Nayeem Hoshen, a web designer &amp; software developer. I combine design, 3D and code to build websites that feel alive, and software that quietly runs businesses every day.</p>
+<p class="bt-c"><b>1,284 commits</b> in the last year</p>
 </div>
-
-<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(20px, 5vw, 80px) 150px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div class="rv" style="flex: 1 1 340px; max-width: 460px; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--body)">05 / Behind the pixels</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(40px, 4.6vw, 66px); line-height: 0.95; letter-spacing: -0.04em">Not just design.<br>But an experience.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--body)">I'm Mohammad Nayeem Hoshen, a web designer &amp; software developer. I combine design, 3D and code to build websites that feel alive — and software that quietly runs businesses every day.</p>
-<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--body)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9D55"></span><strong style="font-weight: 600; color: var(--ink)">1,284 commits</strong> in the last year</p>
+<div class="bt-m" aria-hidden="true">
+<img class="bt-body" src="assets/booth/projector.webp" width="1500" height="1265" alt="" loading="lazy" decoding="async">
+<img class="bt-reel a" src="assets/booth/reel.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="bt-reel b" src="assets/booth/reel.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
 </div>
-
-<div style="flex: 1.3 1 460px; min-width: 0; perspective: 1300px">
-<div style="transform: rotateY(-14deg); transform-origin: 100% 50%; filter: drop-shadow(0 50px 40px #00000026)">
-<div id="shelfGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 6px solid #34373D; border-top: 7px solid #34373D">
+<div class="bt-cans">
+<div class="bt-pile"><h3>Frontend</h3><ul><li class="c0"><span>HTML</span></li><li class="c1"><span>CSS</span></li><li class="c2"><span>JavaScript</span></li><li class="c3"><span>React</span></li></ul></div>
+<div class="bt-pile"><h3>Backend</h3><ul><li class="c1"><span>PHP</span></li><li class="c0"><span>Laravel</span></li><li class="c2"><span>MySQL</span></li></ul></div>
+<div class="bt-pile"><h3>CMS and 3D</h3><ul><li class="c3"><span>WordPress</span></li><li class="c1"><span>Three.js</span></li></ul></div>
 </div>
-</div>
-</div>
-</div>
-
-<div id="shelfPills" role="group" aria-label="Filter skills" style="position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 20px 40px -20px #00000040; white-space: nowrap">
 </div>
 </section>
 
 <!-- QUOTES:START (generated by tools/build.py from "testimonials"; nothing shows while that list is empty) --><!-- QUOTES:END -->
 
-<!-- 06 PROCESS + JOURNEY -->
-<section id="journey" style="border-top: 1px solid var(--line)">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 80px)">
-<div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: 44px">
-<div>
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hi)">06 / How I work</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.04em">From idea to final site.</h2>
+<!-- 06 PROCESS + JOURNEY: one page at four stages, side by side (css/process.css, js/main.js) -->
+<section id="journey" class="pc" aria-labelledby="pcTitle">
+<div class="pc-in">
+<div class="pc-h rv">
+<h2 id="pcTitle">From idea to final site.</h2>
+<p>One page at four stages, from a rough sketch to the site running.</p>
 </div>
-<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.6; color: var(--mut)">Every site starts as a rough wireframe — and ends as a living 3D website.</p>
+<div class="pc-f" id="pcFrame" aria-hidden="true">
+<img src="assets/process/sketch.webp" alt="" loading="lazy" decoding="async" style="--n:0"><img src="assets/process/plan.webp" alt="" loading="lazy" decoding="async" style="--n:1"><img src="assets/img/weeby.jpg" alt="" loading="lazy" decoding="async" style="--n:2"><video data-src="assets/video/weeby-loop.mp4" poster="assets/img/weeby.jpg" muted playsinline loop preload="none" style="--n:3"></video>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 24px">
-<div class="rv" style="border-top: 2px solid #3B5BFF; padding-top: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--hi)">01</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">The idea</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--mut)">I listen — your business, your customers and the feeling you want.</p></div>
-<div class="rv" style="border-top: 2px solid #3B5BFF; padding-top: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--hi)">02</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">The plan</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--mut)">Structure, references and a 3D/motion direction before any code.</p></div>
-<div class="rv" style="border-top: 2px solid #3B5BFF; padding-top: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--hi)">03</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">The design</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--mut)">A unique interface where every section has its own moment.</p></div>
-<div class="rv" style="border-top: 2px solid #3B5BFF; padding-top: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--hi)">04</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">The launch</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--mut)">Fast, responsive build, go live — and I stay to maintain it.</p></div>
-</div>
-
-<h2 class="rv" style="margin: clamp(72px, 9vw, 120px) 0 36px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.04em">Keep moving.<br><span style="color: var(--hi)">Keep building.</span></h2>
-<div style="display: flex; flex-direction: column">
-<div class="tl-row rv" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hi)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3B5BFF"></span>Today</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">3D Web Designer &amp; Developer</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Building fully 3D animated websites like DENTEX and VOLTA for brands that want to stand out.</p></div>
-<div class="tl-row rv" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut2)"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line3); box-sizing: border-box"></span>Ongoing</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">Software Developer</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Business software and custom tools built with Laravel, PHP and MySQL — running in daily use.</p></div>
-<div class="tl-row rv" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut2)"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line3); box-sizing: border-box"></span>Ongoing</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">Website Management</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Building, customizing and maintaining client websites long after launch.</p></div>
-<div class="tl-row rv" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut2)"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line3); box-sizing: border-box"></span>The start</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">First lines of code</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--mut)">HTML, CSS and JavaScript — where the love for building on the web began.</p></div>
-</div>
-<div class="rv" style="margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<span style="margin-right: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Little wins. <span style="color: var(--hi)">Big meaning.</span></span>
-<span style="padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line2); font-size: 14px; color: var(--body)">✓ DENTEX 3D demo live online</span>
-<span style="padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line2); font-size: 14px; color: var(--body)">✓ A case study for every project</span>
-<span style="padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line2); font-size: 14px; color: var(--body)">✓ Software solutions in real daily use</span>
-<span style="padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line2); font-size: 14px; color: var(--body)">✓ 9 technologies in the toolkit</span>
+<ol class="pc-s" id="pcSteps">
+<li><button type="button"><b>The idea</b><span>I listen: your business, your customers and the feeling you want.</span></button></li>
+<li><button type="button"><b>The plan</b><span>Structure, references and a 3D and motion direction before any code.</span></button></li>
+<li><button type="button"><b>The design</b><span>A unique interface where every section has its own moment.</span></button></li>
+<li><button type="button"><b>The launch</b><span>Fast, responsive build, then live. I stay to maintain it.</span></button></li>
+</ol>
+<div class="pc-j">
+<h2>Keep moving. Keep building.</h2>
+<ul>
+<li class="rv"><span>Today</span><div><h3>3D Web Designer &amp; Developer</h3><p>Building fully 3D animated websites like DENTEX and VOLTA for brands that want to stand out.</p></div></li>
+<li class="rv"><span>Ongoing</span><div><h3>Software Developer</h3><p>Business software and custom tools built with Laravel, PHP and MySQL, running in daily use.</p></div></li>
+<li class="rv"><span>Ongoing</span><div><h3>Website Management</h3><p>Building, customizing and maintaining client websites long after launch.</p></div></li>
+<li class="rv"><span>The start</span><div><h3>First lines of code</h3><p>HTML, CSS and JavaScript, where the love for building on the web began.</p></div></li>
+</ul>
 </div>
 </div>
 </section>
@@ -379,7 +338,6 @@
 <div class="orbit" aria-hidden="true" style="position: absolute; right: -140px; top: -200px; width: 400px; height: 400px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 26s linear infinite"><span style="position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 18px #FFFFFF"></span></div>
 <div class="orbit" aria-hidden="true" style="position: absolute; right: -60px; top: -120px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid #FFFFFF33; animation: spin 16s linear infinite reverse"><span style="position: absolute; bottom: -4px; left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span></div>
 <div class="lf-w" style="position: relative; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">07 / Let's connect</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(46px, 5.6vw, 84px); line-height: 0.92; letter-spacing: -0.045em">Let's work together.</h2>
 <p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.6">Three quick answers, and your message to me is written. I read every one myself.</p>
 </div>
@@ -399,10 +357,10 @@
 
 <!-- FOOTER -->
 <footer style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px) 40px">
-<p class="rv" style="margin: 0; padding: 24px 0 40px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 11vw, 168px); line-height: 0.88; letter-spacing: -0.05em">Make it<br>feel <span style="color: var(--hi)">real.</span></p>
+<p class="ft-big">Make it <br>feel real.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mut2)">
 <span>© 2026 Mohammad Nayeem Hoshen. Designed &amp; built by me.</span>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#top" style="text-decoration: none">Showroom</a><a href="#services" style="text-decoration: none">Services</a><a href="#work" style="text-decoration: none">Work</a><a href="sectors/" style="text-decoration: none">Sectors</a><a href="#contact" style="text-decoration: none">Contact</a></nav>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="#work" style="text-decoration: none">Work</a><a href="sectors/" style="text-decoration: none">Sectors</a><a href="#services" style="text-decoration: none">Services</a><a href="#about" style="text-decoration: none">About</a><a href="#contact" style="text-decoration: none">Contact</a></nav>
 </div>
 </footer>
 
@@ -411,6 +369,7 @@
 <script src="js/lead.js?v=5957ce88"></script>
 <script src="js/hero.js?v=7673ff22"></script>
 <script src="js/data.js?v=3d9e361f"></script>
-<script src="js/main.js?v=24d19490"></script>
+<script src="js/hall.js?v=0b6ca916"></script>
+<script src="js/main.js?v=451f4e01"></script>
 </body>
 </html>

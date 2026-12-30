@@ -8,10 +8,11 @@
 .pp-t{position:absolute;z-index:2;left:0;right:0;top:0;padding:clamp(16px,1.6vw,24px) clamp(16px,1.6vw,24px) 0}
 .pp-t b{display:block;max-width:12ch;font:700 clamp(23px,2.3vw,38px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;text-shadow:0 1px 16px color-mix(in srgb,var(--pc) 70%,#0008)}
 .pp-t span{display:block;margin-top:8px;font:600 15px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
-.pp-d{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:60px clamp(16px,1.6vw,24px) clamp(14px,1.4vw,20px);background:linear-gradient(transparent,color-mix(in srgb,var(--pc) 45%,#02041A) 66%);font:500 16px/1.45 Inter,sans-serif;translate:0 101%;transition:translate .45s cubic-bezier(.2,.8,.2,1)}
+.pp-d{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:60px clamp(16px,1.6vw,24px) clamp(14px,1.4vw,20px);background:linear-gradient(transparent,color-mix(in srgb,var(--pc) 34%,#02041A) 60%);font:500 16px/1.45 Inter,sans-serif;translate:0 101%;transition:translate .45s cubic-bezier(.2,.8,.2,1)}
 .pp:hover .pp-d,.pp:focus-visible .pp-d{translate:0 0}
 .pp:focus-visible{outline:3px solid #FFC36B;outline-offset:-3px}
 .pp.dk{color:var(--ink)}.pp.dk .pp-t b{text-shadow:none}
+.pp-d{color:#fff}
 .sx{background:var(--bg);padding:clamp(72px,8vw,120px) 0 0}
 .sx-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px;max-width:1280px;margin:0 auto clamp(32px,4vw,56px);padding:0 clamp(20px,5vw,80px)}
 .sx-h h2{margin:0;font:700 clamp(44px,6.2vw,96px)/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em}

@@ -191,8 +191,20 @@ def topbar(root, current):
 </header>"""
 
 
-PROP = {"restaurants": "#D8391D", "healthcare": "#2C8E88", "gyms": "#2B79C4", "salons": "#E0628E", "fashion-retail": "#8FA91F", "food-brands": "#EE9423",
-        "architecture": "#5C8A4C", "education": "#7E57BE", "tech": "#2F4DE8", "automotive": "#C32A3C", "luxury": "#234F47", "other": "#DCCBA8"}
+PROP = {"restaurants": "#EB5535", "healthcare": "#329A93", "gyms": "#3280BC", "salons": "#EF7AA2", "fashion-retail": "#A7BF32", "food-brands": "#FAA12B",
+        "architecture": "#699757", "education": "#835CC5", "tech": "#3652EA", "automotive": "#CB2D3E", "luxury": "#26554A", "other": "#DDCCAF"}
+
+
+def deep(c):
+    """The colour of a set, a shade darker where that lets white text read well on it. Bright ones keep dark text."""
+    if contrast("#FFFFFF", c) < 3.3:
+        return c
+    while contrast("#FFFFFF", c) < 4.6:
+        c = "#" + "".join(f"{round(int(c[i:i+2], 16) * .97):02X}" for i in (1, 3, 5))
+    return c
+
+
+PROP = {k: deep(v) for k, v in PROP.items()}
 PROP_OBJ = {"restaurants": "burger", "healthcare": "capsule", "gyms": "kettlebell", "salons": "hair dryer", "fashion-retail": "handbag", "food-brands": "soda can",
             "architecture": "model house", "education": "alphabet blocks", "tech": "old computer", "automotive": "toy racing car", "luxury": "diamond ring", "other": "question mark"}
 
@@ -203,7 +215,7 @@ def turning(slug, root):
 
 def prop(slug, root, href, name, text, count):
     c = f"<span>{count}</span>" if count else ""
-    return f"""<a class="pp{' dk' if slug == 'other' else ''}" href="{href}" style="--pc:{PROP[slug]}">{turning(slug, root)}
+    return f"""<a class="pp{' dk' if on_colour(PROP[slug]) != '#FFFFFF' else ''}" href="{href}" style="--pc:{PROP[slug]}">{turning(slug, root)}
 <span class="pp-t"><b>{e(name)}</b>{c}</span><span class="pp-d">{e(text)}</span></a>"""
 
 

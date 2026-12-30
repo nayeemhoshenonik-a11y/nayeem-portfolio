@@ -18,6 +18,7 @@
 .tk .lf .f{position:relative}
 .tk .lf label,.tk .lf legend{color:#3A3F60}
 .tk .lf input[type=text],.tk .lf select{height:50px;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding-left:2px;background-color:transparent;font:700 clamp(20px,1.8vw,25px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.tk .lf input[type=text]:focus-visible,.tk .lf select:focus-visible{outline:none;border-bottom-color:#2F47D8;box-shadow:0 3px 0 #2F47D8}
 .tk .lf .ch span{border-color:#A79B80;background:transparent}
 .tk .lf .ch input:checked+span{background:var(--ink)}
 .tk .lf .go{background:#E0452A;font-size:17px}

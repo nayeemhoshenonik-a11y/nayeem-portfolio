@@ -12,6 +12,7 @@
   function centre(i) { var c = film.children[i]; return fx + c.offsetLeft + c.offsetWidth / 2; }
   function size() {
     phone = matchMedia('(max-width: 820px)').matches;
+    Z = phone ? 1.22 : 1.55;
     fx = track.offsetLeft + film.offsetLeft; fy = track.offsetTop + film.offsetTop; fw = film.offsetWidth; fh = film.offsetHeight; y = fy + fh / 2;
     big.style.width = fw + 'px'; big.style.boxSizing = 'border-box';
     if (x < 0 || !done) { x = centre(0); goal = x; }
@@ -29,7 +30,7 @@
   function run() {
     raf = 0;
     var d = goal - x;
-    x += intro ? Math.sign(d) * Math.min(Math.abs(d), Math.max(0.6, Math.min(Math.abs(d) * 0.045, fw * 0.0042))) : d * 0.14;
+    x += intro ? Math.sign(d) * Math.min(Math.abs(d), Math.max(0.6, Math.min(Math.abs(d) * 0.045, fw * 0.0065))) : d * 0.14;
     if (Math.abs(goal - x) < 0.4) { x = goal; intro = false; }
     draw();
     if (x !== goal) raf = requestAnimationFrame(run);

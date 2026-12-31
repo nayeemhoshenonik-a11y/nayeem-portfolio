@@ -1,12 +1,8 @@
 /* 9. The end of every page: the name, six letters wide, each letter a window onto a site that is running (js/letters.js). */
-@font-face{font-family:Anybody;src:url(../assets/fonts/anybody-nayeem.woff2) format('woff2');font-stretch:50% 150%;font-weight:680;font-display:block}
 .lt{position:relative;padding:clamp(56px,6vw,100px) var(--pad) 28px;background:#fff;color:var(--ink);overflow:hidden}
-.lt-r{position:relative;height:var(--h,24vw)}
-.lt-r+.lt-r{margin-top:12px}
-.lt-l{position:absolute;top:0;height:100%;overflow:hidden;isolation:isolate;background:#fff}
-.lt-l img,.lt-l video{position:absolute;top:-1px;left:50%;height:calc(100% + 2px);width:auto;max-width:none;aspect-ratio:1.6;object-fit:cover}
-.lt-l i{position:absolute;inset:-2px;background:#fff;color:#000;mix-blend-mode:screen;font:680 100px/1 Anybody;overflow:hidden}
-.lt-l i span{position:absolute;white-space:nowrap;transform-origin:0 0}
+.lt-r{position:relative;height:var(--h,28vw)}
+.lt-l{position:absolute;left:0;top:0;height:100%;overflow:hidden;background:#D5DCE5}
+.lt-l img,.lt-l video{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;aspect-ratio:1.6;object-fit:cover}
 .lt-g{position:absolute;top:calc(100% + 12px);font-size:.95em;line-height:1.35;white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .lt-g b{display:block;width:max-content;font-weight:680}
 .lt-g span{display:block;opacity:0;transition:opacity .3s}.lt-g.on span{opacity:1}
@@ -16,5 +12,5 @@
 .lt-f nav a{padding:5px 0}
 .lt-f .s{grid-template-columns:repeat(2,auto)}
 .lt-f p{max-width:36ch;color:var(--mut)}.lt-f p b{display:block;margin-bottom:6px;font-weight:680;color:var(--ink)}
-@media (max-width:860px){.lt-f{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 24px;margin-top:56px}.lt-f p{grid-column:1/-1;order:3}.lt-f .s{grid-template-columns:minmax(0,1fr)}.lt-f nav a{padding:8px 0}}
-@media (max-width:760px),(max-aspect-ratio:1/1){.lt-g{display:none}}
+@media (max-width:860px){.lt-f{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 24px;margin-top:96px}.lt-f p{grid-column:1/-1;order:3}.lt-f .s{grid-template-columns:minmax(0,1fr)}.lt-f nav a{padding:8px 0}}
+@media (max-width:760px),(max-aspect-ratio:1/1){.lt-g{top:calc(100% + 10px)}}

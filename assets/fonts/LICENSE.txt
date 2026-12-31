@@ -1,7 +1,7 @@
 The fonts in this folder are subsets of open-source families, all under the SIL Open Font License 1.1 (https://openfontlicense.org):
 
 instrument.woff2, instrument-cond.woff2   Instrument Sans, The Instrument Sans Project Authors
-anybody-nayeem.woff2, w-anybody.woff2     Anybody, The Anybody Project Authors
+w-anybody.woff2, js/letters.js (outlines)  Anybody, The Anybody Project Authors
 w-anton.woff2                             Anton, The Anton Project Authors
 w-archivo.woff2                           Archivo, The Archivo Project Authors
 w-bowlby.woff2                            Bowlby One, Vernon Adams

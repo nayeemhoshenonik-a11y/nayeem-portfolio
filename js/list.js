@@ -45,8 +45,14 @@
     if (best) show(best);
   }
   window.addEventListener('scroll', pick, { passive: true });
+  // the mouse picks a name only when it really moves, not when the list scrolls away under it
+  var px = -1, py = -1;
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' || (e.clientX === px && e.clientY === py)) return;
+    px = e.clientX; py = e.clientY;
+    var l = vis && e.target.closest && e.target.closest('.wk-n li'); if (l) show(l);
+  }, { passive: true });
   li.forEach(function (l) {
-    l.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(l); });
     l.firstElementChild.addEventListener('focus', function () { lock = Date.now() + 400; show(l); });
   });
   win.addEventListener('click', function () { if (window.openProject) window.openProject(P[cur.getAttribute('data-s')]); });

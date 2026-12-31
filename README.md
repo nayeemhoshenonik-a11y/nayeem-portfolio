@@ -163,12 +163,11 @@ demos/                live demos (Dentex, BUBBA)
 data/portfolio.json   projects and sectors: edit this
 tools/build.py        builds everything above, js/data.js, sitemap.xml and robots.txt
 tools/serve.py        local preview server that lets videos seek
-tools/bands.py        the picture sheet of the first screen; run it after a project or its still changes
 tools/thumbs.py       small stills for the row along the stage of the theatre; run it after adding a project
 tools/scenes/         the Blender (bpy) scripts behind the theatre
 
 css/style.css         colours, letters, buttons, menu, the full-screen viewer: every page
-css/bands.css         home 1: one band of colour per website, each opens into the site     js/bands.js (canvas)
+css/front.css         home 1: Nayeem, his name, and two of his sites on a laptop and a phone   js/front.js
 css/list.css          home 2: a wheel of names, the one in front plays                  js/list.js
 css/sell.css          home 3 and sector pages: a colour, a word and a product           js/sell.js
 css/parts.css         home 4: a small shop that works, and six switches                 js/parts.js
@@ -184,9 +183,9 @@ js/menu.js            the floating menu
 assets/img            project stills and portrait
 assets/video          project screen recordings
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
-assets/bands          first screen: the picture sheet and three short films
+assets/front          first screen: the portrait (enlarged), the laptop and the phone (rendered in Blender)
 assets/things         the products, cut out of the projects' own pictures
-assets/letters        short, small films for the closing letters and the first screen
+assets/letters        short, small films for the closing letters
 assets/fonts          Instrument Sans (text, and a narrow cut for headings) and the letters of the big words. All SIL Open
                       Font License, see assets/fonts/LICENSE.txt
 ```

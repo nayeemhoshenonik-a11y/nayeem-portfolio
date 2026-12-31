@@ -1,0 +1,35 @@
+/* 1. First screen: Nayeem in front of his own name, with two of his websites on a laptop and a phone (js/front.js moves
+   the layers a little with the pointer). Everything is placed in CSS, so it looks the same without JavaScript.
+   Units: on a wide screen things are sized by its height, on a tall screen by its width. */
+.fr{position:relative;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(180deg,#DCE3EC 0,#C3CEDC 58%,#AEBCCE 100%);--x:0;--y:0;--h:max(100svh,600px);--u:min(var(--h),58vw);--c:max(50%,calc(var(--pad) + 292px + var(--u)*.4))}
+.fr-n{position:absolute;left:50%;top:92px;font:700 29.84vw/.72 var(--hd);letter-spacing:-.05em;color:#fff;white-space:nowrap;transform:translate(calc(-51.8% - var(--x)*10px),0);user-select:none;-webkit-user-select:none}
+.fr img{display:block;width:100%;height:auto}
+.fr-m{position:absolute;z-index:2;left:var(--c);top:calc(var(--h) - var(--u)*.765);width:calc(var(--u)*.92);transform:translate(calc(-50% + var(--x)*6px),0)}
+.fr-l,.fr-p{position:absolute;-webkit-tap-highlight-color:transparent}
+.fr-l{z-index:3;left:calc(var(--c) + var(--u)*.52);top:calc(var(--h) - var(--u)*.56);width:calc(var(--u)*.86);transform:translate(calc(var(--x)*26px),calc(var(--y)*14px))}
+.fr-p{z-index:4;left:calc(var(--c) + var(--u)*.30);top:calc(var(--h) - var(--u)*.74);width:calc(var(--u)*.42);transform:translate(calc(var(--x)*40px),calc(var(--y)*20px))}
+.fr-l img,.fr-p img{filter:drop-shadow(0 34px 28px #0E1A2B66);animation:frl 8s ease-in-out infinite alternate}
+.fr-p img{animation:frp 6.6s ease-in-out infinite alternate}
+@keyframes frl{from{transform:translateY(-9px) rotate(-4deg)}to{transform:translateY(9px) rotate(-2deg)}}
+@keyframes frp{from{transform:translateY(-12px) rotate(3.6deg)}to{transform:translateY(12px) rotate(6.4deg)}}
+.fr-l:focus-visible,.fr-p:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:24px}
+.fr-t{position:absolute;z-index:6;left:var(--pad);bottom:34px;width:34vw}
+.fr h1{font:640 min(3.7vw,calc(var(--h)*.084))/.94 var(--hd);letter-spacing:-.042em;text-wrap:balance}
+.fr-t p{max-width:34ch;margin:.8em 0 1em;font-size:clamp(17px,1.25vw,22px);line-height:1.4;font-weight:500;color:var(--ink)}
+.fr-a{display:flex;align-items:center;gap:26px}
+@media (max-aspect-ratio:1/1){
+  .fr{--w:min(100vw,calc(var(--h)*.6));--nt:max(92px,calc(var(--h)*.062));--b:max(40px,calc(var(--h)*.052))}
+  .fr-n{top:var(--nt);font-size:29.52vw}
+  .fr-m{left:50%;top:calc(var(--nt) + 21.2vw - var(--w)*.17);width:var(--w)}
+  .fr-l{left:-10vw;top:calc(var(--h)*.455);width:60vw}
+  .fr-p{left:65.5vw;top:calc(var(--h)*.355);width:36vw}
+  /* the picture sinks into the blue of his shirt, so the words always have a plain ground */
+  .fr-t::before{content:"";position:absolute;z-index:-1;left:calc(var(--pad)*-1);right:calc(var(--pad)*-1);top:calc(var(--h)*-.17);bottom:calc(var(--b)*-1);background:linear-gradient(0deg,#141430 0,#141430 56%,#141430c4 calc(100% - var(--h)*.17),#14143000 100%);pointer-events:none}
+  .fr-t{width:auto;right:var(--pad);bottom:var(--b);color:#fff}
+  .fr h1{font-size:min(12.2vw,calc(var(--h)*.072));color:#fff}
+  .fr-t p{max-width:40ch;margin:1em 0 1.2em;font-size:clamp(17px,2.35vw,28px);color:#fff}
+  .fr .b{background:#fff;color:var(--ink)}
+}
+@media (max-width:700px) and (max-aspect-ratio:1/1){.fr-l{top:calc(var(--h)*.43)}.fr-p{top:calc(var(--h)*.335)}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.fr{min-height:340px;--h:max(100svh,340px)}.fr-n{top:84px}.fr h1{font-size:31px}.fr-t{bottom:22px;width:40vw}.fr-t p{margin:.6em 0 .7em;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.fr-l img,.fr-p img{animation:none;transform:rotate(-3deg)}.fr-p img{transform:rotate(5deg)}}

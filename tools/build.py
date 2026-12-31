@@ -11,7 +11,6 @@ Run from the repository root:  python3 tools/build.py
 import hashlib
 import html
 import json
-import math
 import re
 import shutil
 from pathlib import Path
@@ -662,26 +661,7 @@ def sectors_index():
 
 
 # ---------------------------------------------------------------- home page (blocks injected into index.html)
-# the first screen opens these by itself, one after another; each has a short, small film
-LOOPS = {"uniq-burger": "bands", "miravane": "bands", "froth": "letters", "bayline": "bands", "crosta": "letters", "strata": "letters",
-         "mr-wala": "letters", "colour-drop": "letters", "wok-wave": "letters"}
-
-
-def wheel(c):
-    """Where a colour goes in the row of bands: round the colour wheel from red to pink, then the greys from light to dark (OKLCH)."""
-    r, g, b = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))]
-    m = [(.4122214708 * r + .5363325363 * g + .0514459929 * b), (.2119034982 * r + .6806995451 * g + .1073969566 * b), (.0883024619 * r + .2817188376 * g + .6299787005 * b)]
-    l_, m_, s_ = [x ** (1 / 3) for x in m]
-    L = .2104542553 * l_ + .7936177850 * m_ - .0040720468 * s_
-    A, B = 1.9779984951 * l_ - 2.4285922050 * m_ + .4505937099 * s_, .0259040371 * l_ + .7827717662 * m_ - .8086757660 * s_
-    return (1, -L) if math.hypot(A, B) < .035 else (0, (math.degrees(math.atan2(B, A)) - 12) % 360)
-
-
 def home_blocks():
-    by = {p["slug"]: p for p in PROJECTS}
-    order = sorted(range(len(PROJECTS)), key=lambda i: wheel(PROJECTS[i]["acc"]))
-    stops = ",".join(f'{PROJECTS[k]["acc"]} {100 * i / len(order):.2f}% {100 * (i + 1) / len(order):.2f}%' for i, k in enumerate(order))
-    loops = {k: f"assets/{d}/{k}.mp4" for k, d in LOOPS.items() if k in by}
     names = "".join(f'<li data-s="{p["slug"]}"><a href="work/{p["slug"]}/"><b>{e(p["n"])}</b><span>{e(cat(p))}</span></a></li>' for p in PROJECTS)
     ls = [look(s) for s in SECTORS]
     chips = "".join(f'<a href="sectors/{x["k"]}/" style="--c:{s["look"]["chip"]}" aria-label="{e(x["n"])}"{" class=" + chr(34) + "wide" + chr(34) if x["r"] > 1 else ""}><img src="assets/things/{x["i"]}.webp" alt="" loading="lazy"></a>'
@@ -689,7 +669,6 @@ def home_blocks():
     f, k = ls[0], SECTORS[0]["look"]
     return {
         "MENU": menu(""),
-        "BANDS": f"""<div class="bn-c" style="--bn:linear-gradient(90deg,{stops})" data-order="{','.join(map(str, order))}" data-loops="{e(json.dumps(loops))}"><canvas aria-hidden="true"></canvas><a class="bn-l" href="#work" aria-label="Open the site that is showing"></a></div>""",
         "NAMES": f'<ul class="wk-n">{names}</ul>',
         "SECTORS": f"""<section id="sectors" class="sl" style="--ki:{k['ink']};--ko:{k['on']};background:{ground(k)}" aria-labelledby="slTitle">
 <div class="sl-t"><h2 id="slTitle">What do you sell?</h2><h3 class="tx">{e(f['n'])}</h3><p class="tx">{e(f['t'])}</p><a class="b" href="sectors/{f['k']}/">{e(f['go'])}</a></div>

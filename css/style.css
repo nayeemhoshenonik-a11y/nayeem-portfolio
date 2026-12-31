@@ -55,6 +55,7 @@ h2{font:620 clamp(40px,5.3vw,92px)/.98 var(--hd);letter-spacing:-.035em;text-wra
   .nv.up{transform:translateY(-160%)}.nv:focus-within{transform:none}
   .nv>nav{display:none}.nv-n{margin-right:auto}.nv .b{margin:0 6px 0 0;padding:0 17px}.mm{display:block}
 }
+@media (max-width:384px){.nv{left:10px;right:10px;padding-left:16px;font-size:15px}.nv-n{margin-right:auto}.nv .b{margin-right:5px;padding:0 13px;font-size:15px}}
 
 /* client words (only when "testimonials" in data/portfolio.json has entries) */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px clamp(28px,4vw,64px);padding:clamp(72px,9vw,140px) var(--pad)}

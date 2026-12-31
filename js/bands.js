@@ -111,7 +111,7 @@
   });
   tag.addEventListener('focus', function () { held = Infinity; }); tag.addEventListener('blur', function () { held = 0; nextAt = performance.now() + 2000; });
   var im = new Image();
-  im.onload = function () { sheet = im; ready = performance.now(); dirty = true; };
+  im.onload = function () { sheet = im; ready = performance.now() || 1; dirty = true; };
   size(); born = performance.now(); nextAt = born + 4200; box.classList.add('on');
   im.src = 'assets/bands/sheet' + (Math.min(W, H) * dpr < 700 ? '-s' : '') + '.webp';
   if (window.ResizeObserver) new ResizeObserver(size).observe(box); else window.addEventListener('resize', size);

@@ -186,7 +186,7 @@ assets/video          project screen recordings
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
 assets/bands          first screen: the picture sheet and three short films
 assets/things         the products, cut out of the projects' own pictures
-assets/letters        short, small films for the closing letters and the wall
+assets/letters        short, small films for the closing letters and the first screen
 assets/fonts          Instrument Sans (text, and a narrow cut for headings) and the letters of the big words. All SIL Open
                       Font License, see assets/fonts/LICENSE.txt
 ```

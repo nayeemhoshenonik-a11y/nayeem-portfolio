@@ -163,15 +163,15 @@ demos/                live demos (Dentex, BUBBA)
 data/portfolio.json   projects and sectors: edit this
 tools/build.py        builds everything above, js/data.js, sitemap.xml and robots.txt
 tools/serve.py        local preview server that lets videos seek
-tools/wall.py         the picture sheet of the first screen; run it after a project's still changes
+tools/bands.py        the picture sheet of the first screen; run it after a project or its still changes
 tools/thumbs.py       small stills for the row along the stage of the theatre; run it after adding a project
 tools/scenes/         the Blender (bpy) scripts behind the theatre
 
 css/style.css         colours, letters, buttons, menu, the full-screen viewer: every page
-css/wall.css          home 1: two curved bands of real sites around the headline        js/wall.js (WebGL)
-css/list.css          home 2: every project as a name, the one you're on plays          js/list.js
+css/bands.css         home 1: one band of colour per website, each opens into the site     js/bands.js (canvas)
+css/list.css          home 2: a wheel of names, the one in front plays                  js/list.js
 css/sell.css          home 3 and sector pages: a colour, a word and a product           js/sell.js
-css/layers.css        home 4: one site pulled apart into six layers as you scroll       js/main.js
+css/parts.css         home 4: a small shop that works, and six switches                 js/parts.js
 css/cinema.css        home 5: the theatre, lit by the film that is playing              js/hall.js, js/main.js
 css/process.css       home 6: one page at four stages                                   js/main.js
 css/me.css            home 7: about
@@ -184,7 +184,7 @@ js/menu.js            the floating menu
 assets/img            project stills and portrait
 assets/video          project screen recordings
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
-assets/wall           first screen: the picture sheet, three short films, and the same view as a still
+assets/bands          first screen: the picture sheet and three short films
 assets/things         the products, cut out of the projects' own pictures
 assets/letters        short, small films for the closing letters and the wall
 assets/fonts          Instrument Sans (text, and a narrow cut for headings) and the letters of the big words. All SIL Open

@@ -91,76 +91,6 @@
   document.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeRoom(); });
   window.openProject = openRoom; // js/list.js opens the viewer too
 
-  // ---------------------------------------------------------------- 03 what I do: one site, pulled apart into six layers
-  // Scrolling drives it: --e goes from 0 (one flat site) to 1 (layers apart), then the stack opens over each service in turn.
-  var lyTick = null;
-  (function () {
-    var sec = $('#services');
-    if (!sec || reduce) return;
-    var layers = Array.prototype.slice.call(sec.querySelectorAll('.ly-l')).sort(function (a, b) {
-      return parseFloat(b.style.getPropertyValue('--i')) - parseFloat(a.style.getPropertyValue('--i'));
-    }); // [0] is the top layer: service 01
-    var items = Array.prototype.slice.call(sec.querySelectorAll('.ly-list li'));
-    var bars = Array.prototype.slice.call(sec.querySelectorAll('.ly-bars i'));
-    var count = $('.ly-count b', sec);
-    var TINT = ['#E6EDFB', '#FBE8E1', '#FBF1D3', '#ECE8FB', '#DDF1E8', '#EEF3D9'];
-    var A = 0.04, B = 0.27, C = 0.94; // apart between A and B; six services between B and C
-    var vis = false, shown = -1, cur = -1, focus = null, gap = layers.map(function () { return -0.5; });
-    sec.classList.add('live');
-    // the top layer is a real site in motion: its loop loads when the section comes near, and only plays while it's on screen
-    var loop = $('video[data-src]', sec);
-    function playLoop(on) {
-      if (!loop) return;
-      if (on && !loop.getAttribute('src')) { loop.muted = true; loop.src = loop.getAttribute('data-src'); }
-      if (on) { var pr = loop.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!loop.paused) loop.pause();
-    }
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; playLoop(vis); }, { rootMargin: '240px 0px' }).observe(sec);
-    else { vis = true; playLoop(true); }
-    function progress() {
-      var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
-      return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    }
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function set(el, k, v) { el.__s = el.__s || {}; if (el.__s[k] !== v) { el.__s[k] = v; el.style.setProperty(k, v); } }
-    function activate(j) {
-      if (j === cur) return;
-      cur = j;
-      items.forEach(function (li, k) { li.classList.toggle('on', k === j); });
-      layers.forEach(function (l, k) { l.classList.toggle('on', k === j); });
-      focus = null;
-      bars.forEach(function (b, k) { b.classList.toggle('on', k <= j); });
-      count.textContent = pad(j + 1);
-      sec.style.setProperty('--tint', TINT[j]);
-    }
-    items.forEach(function (li, j) {
-      li.querySelector('button').addEventListener('click', function () {
-        var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
-        window.scrollTo({ top: window.scrollY + r.top + (B + (j + 0.5) / 6 * (C - B)) * span, behavior: 'smooth' });
-      });
-    });
-    lyTick = function (force) {
-      if (!vis && !force) return;
-      var p = progress();
-      shown = shown < 0 || force ? p : shown + (p - shown) * 0.16;
-      if (Math.abs(p - shown) < 0.0004) shown = p;
-      var e = ease(Math.min(1, Math.max(0, (shown - A) / (B - A))));
-      var j = Math.min(5, Math.max(0, Math.floor((shown - B) / (C - B) * 6)));
-      activate(j);
-      set(sec, '--e', e.toFixed(4));
-      // the others fade back once the services start coming out one by one
-      var f = shown > B - 0.02;
-      if (f !== focus) { focus = f; layers.forEach(function (l, k) { l.classList.toggle('dim', f && k !== j); }); }
-      // the layers above the active one rise and the rest settle, so a gap opens over it
-      layers.forEach(function (l, k) {
-        var want = k < j ? 0.5 : -0.5;
-        gap[k] += (want - gap[k]) * 0.14;
-        if (Math.abs(want - gap[k]) < 0.003) gap[k] = want;
-        set(l, '--k', gap[k].toFixed(3));
-      });
-    };
-    lyTick(true);
-  })();
-
   // ---------------------------------------------------------------- 04 now showing: every project on the big screen
   // The curtain opens when you arrive. One film at a time: a title card, then the film, and the hall takes its light
   // from what is on the screen (js/hall.js). The frames along the stage hold every project; swipe, drag, arrows or a tap
@@ -398,7 +328,6 @@
   // ---------------------------------------------------------------- frame loop
   function loop(now) {
     requestAnimationFrame(loop);
-    if (lyTick) lyTick();
     if (hallTick) hallTick(now);
   }
   requestAnimationFrame(loop);

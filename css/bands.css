@@ -1,0 +1,23 @@
+/* 1. First screen: one band of colour for every website, from red to violet. A band opens into the site it stands for (js/bands.js).
+   Without JavaScript the colours stay, as one gradient made by tools/build.py. */
+.bn{display:flex;flex-direction:column;height:100svh;min-height:600px;padding-top:clamp(88px,14svh,170px);background:#fff;overflow:hidden}
+.bn h1{margin:0 var(--pad);font:640 min(10vw,22svh)/.9 var(--hd);letter-spacing:-.042em;white-space:nowrap}
+.bn h1 span:last-child{color:var(--ink)}
+.bn-r{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin:clamp(16px,2.6svh,34px) var(--pad) clamp(20px,3.4svh,44px)}
+.bn-r p{max-width:52ch;font-size:clamp(17px,1.3vw,22px);line-height:1.45;color:var(--body);text-wrap:balance}
+.bn-a{display:flex;align-items:center;gap:26px;flex:none}
+.bn-c{position:relative;flex:1;min-height:0;background:var(--bn);touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bn-c.on{background:none}
+.bn-c canvas{position:absolute;inset:0;width:100%;height:100%}
+.bn-l{position:absolute;z-index:2;left:0;top:0;max-width:calc(100vw - 28px);padding:11px 17px 12px;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;line-height:1.3;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px -14px #0009;opacity:0;transition:opacity .25s;will-change:transform}
+.bn-l.on{opacity:1}
+.bn-l b{display:block;font:640 23px/1.05 var(--hd);letter-spacing:-.02em}
+.bn-l:focus-visible{opacity:1}
+@media (max-aspect-ratio:1/1){
+  .bn{padding-top:clamp(86px,8svh,150px)}
+  .bn h1{font-size:min(17.2vw,12svh);white-space:normal}
+  .bn h1 span:last-child{display:block}
+  .bn-r p{font-size:clamp(17px,2.1vw,24px)}
+}
+@media (max-aspect-ratio:1/1) and (max-width:640px){.bn-r{flex-direction:column;align-items:flex-start;margin-top:14px;gap:16px}.bn-l{font-size:15.5px}.bn-l b{font-size:21px}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.bn{padding-top:78px}.bn-r p{display:none}.bn-r{justify-content:flex-start}}

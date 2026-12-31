@@ -6,7 +6,7 @@
   if (!wk || !D) return;
   var P = {}, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width:860px)');
   D.projects.forEach(function (p) { P[p.slug] = p; });
-  var li = [].slice.call(wk.querySelectorAll('.wk-n li')), win = wk.querySelector('.wk-w'), pane = wk.querySelector('.wk-p'), txt = wk.querySelector('.wk-d'), cat = wk.querySelector('.wk-c'), KIND = { concept: ', concept', unofficial: ', unofficial concept' };
+  var li = [].slice.call(wk.querySelectorAll('.wk-n li')), win = wk.querySelector('.wk-w'), pane = wk.querySelector('.wk-p'), txt = wk.querySelector('.wk-d'), cat = wk.querySelector('.wk-c'), all = wk.querySelector('.wk-all');
   var cs = wk.querySelector('[data-k=case]'), go = wk.querySelector('[data-k=go]'), cur = null, vid = null, t = 0, vis = false, lock = 0, open = false;
   function kill() { clearTimeout(t); if (!vid) return; vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid = null; }
   function film() {
@@ -26,10 +26,11 @@
     cur = el; el.classList.add('on');
     var p = P[el.getAttribute('data-s')], old = win.querySelectorAll('img');
     kill();
+    var q = p.ar.split('/'); win.style.setProperty('--ar', Math.max(1.5, Math.min(1.7778, q[0] / q[1])).toFixed(4));
     var im = new Image(); im.alt = ''; im.className = 'in'; im.src = p.img; win.appendChild(im);
     setTimeout(function () { [].forEach.call(old, function (o) { o.remove(); }); }, reduce ? 0 : 560);
     wk.style.setProperty('--pa', p.pa); wk.style.setProperty('--pon', p.on);
-    txt.textContent = p.d; cat.textContent = p.c + (KIND[p.type] || ''); win.setAttribute('aria-label', 'Watch ' + p.n + ' big');
+    txt.textContent = p.d; cat.textContent = p.c + (p.k ? ', ' + p.k : ''); win.setAttribute('aria-label', 'Watch ' + p.n + ' big');
     cs.href = 'work/' + p.slug + '/';
     if (p.live) { go.href = p.live; go.target = '_blank'; go.rel = 'noopener'; go.textContent = 'Open the live site'; go.hidden = false; }
     else if (p.x) { go.href = p.x; go.removeAttribute('target'); go.textContent = 'Scroll through it'; go.hidden = false; }
@@ -51,18 +52,27 @@
   win.addEventListener('click', function () { if (window.openProject) window.openProject(P[cur.getAttribute('data-s')]); });
   document.addEventListener('room', function (e) { open = e.detail; if (open) kill(); else film(); });
 
-  // one industry at a time
+  // my picks first; everything, or one industry, a tap away
   var box = wk.querySelector('.wk-f'), bs = [];
-  [{ slug: '', short: 'All', count: D.projects.length }].concat(D.sectors).forEach(function (s) {
+  function only(s) {
+    li.forEach(function (l, i) { l.hidden = s === 'picks' ? i >= D.picks : !!s && P[l.getAttribute('data-s')].sectors.indexOf(s) < 0; });
+    if (all) all.hidden = s !== 'picks';
+  }
+  [{ slug: 'picks', short: 'Favourites', count: D.picks }, { slug: '', short: 'All', count: D.projects.length }].concat(D.sectors).forEach(function (s) {
     if (!s.count) return;
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = s.short + ' ' + s.count; b.setAttribute('aria-pressed', s.slug ? 'false' : 'true');
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = s.short + ' ' + s.count; b.setAttribute('aria-pressed', s.slug === 'picks' ? 'true' : 'false');
     b.addEventListener('click', function () {
       bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      li.forEach(function (l) { l.hidden = !!s.slug && P[l.getAttribute('data-s')].sectors.indexOf(s.slug) < 0; });
+      only(s.slug);
       lock = 0; var f = li.filter(function (l) { return !l.hidden; })[0]; show(f); lock = Date.now() + 300;
       if (narrow.matches) { var r = wk.querySelector('.wk-n').getBoundingClientRect(); if (r.top < 0) window.scrollTo({ top: scrollY + pane.getBoundingClientRect().top, behavior: 'auto' }); }
     });
     box.appendChild(b); bs.push(b);
+  });
+  only('picks');
+  if (all) all.addEventListener('click', function () { // the list grows where you are
+    only(''); bs.forEach(function (x, i) { x.setAttribute('aria-pressed', i === 1 ? 'true' : 'false'); });
+    var n = li[D.picks]; if (n) n.firstElementChild.focus({ preventScroll: true });
   });
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { pick(); film(); } else kill(); }, { threshold: .02 }).observe(pane); else vis = true;
   show(li[0]);

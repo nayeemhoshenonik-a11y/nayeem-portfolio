@@ -1,6 +1,6 @@
 /* The industries (home page), and the one look on top of a sector page (data-one).
    A look: k slug, n name, t line, i picture, r its width / height, h or w its size in screen heights or widths, x y offset,
-   o rotation, a "top" (hangs from the top) or "floor" (fills the bottom), word, f font, cap, bg, ink, on, nc, sh, c chip, pr project. */
+   o rotation, a "top" (hangs from the top) or "floor" (fills the bottom), sky the empty part above a floor picture, word, f font, cap, bg, ink, on, nc, sh, c chip, pr project. */
 (function () {
   'use strict';
   var st = document.querySelector('.sl');
@@ -28,10 +28,10 @@
     var base = low ? txt * .43 / vh : ph ? .3 : one ? (txt - 26) / vh : w.bl || .6, k = Math.min(vw * .93 / wd, vh * (low ? txt * .2 / vh : ph ? .16 : one ? Math.min(.44, base - 92 / vh) : w.cap || .4) / c);
     s.fontSize = 100 * k + 'px'; s.top = vh * base - (50 - (A + D) / 2 + A) * k + 'px';
     var hh, ww, x = 0, y = 0;
-    if (low && w.a === 'floor') { hh = Math.max((vh - txt * .5) / .74, vw * 1.04 / w.r); ww = hh * w.r; y = txt * .5 + hh * .26 - vh * .5; x = ww * .12; }
+    if (low && w.a === 'floor') { hh = Math.max((vh - txt * .5) / (.98 - (w.sky || .24)), vw * 1.04 / w.r); ww = hh * w.r; y = txt * .5 + hh * (.5 - (w.sky || .24)) - vh * .5; x = ww * .12; }
     else if (low && w.a === 'top') { hh = txt * .86; ww = hh * w.r; y = hh / 2 - vh * .5 - 4; x = vw * .16; }
     else if (low) { hh = Math.min(txt * .54, vw * .86 / w.r); ww = hh * w.r; y = txt * .67 - vh * .5; }
-    else if (w.a === 'floor') { ww = Math.max(vw * 1.04, vh * (ph ? .96 : .9) * w.r); hh = ww / w.r; y = vh * (ph ? .3 : one ? .42 : .47) - hh * .24 + hh / 2 - vh * .5; if (ph) x = ww * .12; }
+    else if (w.a === 'floor') { ww = Math.max(vw * 1.04, vh * (ph ? .96 : w.h || .9) * w.r); hh = ww / w.r; y = vh * (ph ? .3 : one ? .42 : .47 + (w.y || 0)) - hh * .24 + hh / 2 - vh * .5; if (ph) x = ww * .12; }
     else if (w.a === 'top') { hh = vh * (ph ? .5 : .74); ww = hh * w.r; y = hh / 2 - vh * .5 - 4; if (ph) x = vw * .16; }
     else if (ph) { hh = Math.min(vh * .37, vw * .88 / w.r); ww = hh * w.r; y = -vh * .04; }
     else { hh = w.h ? vh * w.h : Math.min(vw * w.w, vh * 1.1) / w.r; ww = hh * w.r; x = (w.x || 0) * vw; y = (w.y || 0) * vh; }

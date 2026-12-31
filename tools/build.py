@@ -74,9 +74,10 @@ def plural(n, word):
 
 
 # "concept": my own brand, fictional. "unofficial": my take on a real brand or person, not commissioned.
-# Anything else is client work.
-KIND = {"concept": "Concept", "unofficial": "Unofficial concept"}
-STATUS = {"concept": "Self-initiated concept", "unofficial": "Unofficial concept", "": "Client project"}
+# "collab": made together with another developer, named in "by". Anything else is client work.
+# "by" can also be set on an unofficial concept; the name is shown wherever the project is.
+KIND = {"concept": "Concept", "unofficial": "Unofficial concept", "collab": "Collaboration"}
+STATUS = {"concept": "Self-initiated concept", "unofficial": "Unofficial concept", "collab": "Collaboration", "": "Client project"}
 
 
 COUNT = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
@@ -84,6 +85,16 @@ COUNT = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "E
 
 def kind(p):
     return p.get("type") if p.get("type") in KIND else ""
+
+
+def tag(p):
+    """What kind of project it is, in a few words: "concept", "with <developer>", "unofficial concept with <developer>"."""
+    k = {"concept": "concept", "unofficial": "unofficial concept"}.get(kind(p), "")
+    return " ".join(x for x in (k, f"with {p['by']}" if p.get("by") else "") if x)
+
+
+def cat(p):
+    return p["c"] + (f", {tag(p)}" if tag(p) else "")
 
 
 def explore_path(p):
@@ -110,6 +121,9 @@ def chapters(p):
 
 def recording_note(p):
     k, cs = kind(p), p["cs"]
+    if p.get("by"):
+        note = (e(cs["note"]) + " ") if cs.get("note") else ""
+        return f"Screen recording of the working site. {note}Designed and built together with <b>{e(p['by'])}</b>."
     if k == "concept":
         return (f"Screen recording of the working site. {e(p['n'])} is a self-initiated concept: the brand, products and "
                 "prices are fictional; the design, motion and build are mine.")
@@ -195,8 +209,8 @@ def look(s):
     p = next(p for p in PROJECTS if p["slug"] == k["credit"])
     out = {"k": s["slug"], "n": s["name"], "t": s["tagline"] + ".", "go": k["go"], "i": k["img"], "r": round(w / h, 4), "word": k["word"], "f": k["font"], "cap": k["cap"],
            "bg": ground(k), "ink": k["ink"], "on": k["on"], "nc": k["name"], "sh": k["shadow"],
-           "pr": [p["n"], {"concept": "concept", "unofficial": "unofficial concept", "": "client work"}[kind(p)]]}
-    for a, b in (("h", "h"), ("w", "w"), ("x", "x"), ("y", "y"), ("rot", "o"), ("bl", "bl"), ("at", "a")):
+           "pr": [p["n"], tag(p) or "client work"]}
+    for a, b in (("h", "h"), ("w", "w"), ("x", "x"), ("y", "y"), ("rot", "o"), ("bl", "bl"), ("sky", "sky"), ("at", "a")):
         if a in k:
             out[b] = k[a]
     return out
@@ -211,7 +225,7 @@ def tile(s, root):
     w, h = webp_size(f"assets/things/{k['img']}.webp")
     n = len(in_sector(s["slug"]))
     cls = "tl" + (" wide" if w > h and not k.get("at") else "") + (f" {k['at']}" if k.get("at") else "")
-    return (f'<a class="{cls}" href="{root}sectors/{s["slug"]}/" style="--kb:{ground(k)};--ki:{k["on"] if k.get("at") == "floor" else k["ink"]};--ks:{k["shadow"]};--o:{k.get("rot", 0)}deg">'
+    return (f'<a class="{cls}" href="{root}sectors/{s["slug"]}/" style="--kb:{ground(k)};--ki:{k.get("tile") or (k["on"] if k.get("at") == "floor" else k["ink"])};--ks:{k["shadow"]};--o:{k.get("rot", 0)}deg">'
             f'<img src="{root}assets/things/{k["img"]}.webp" width="{w}" height="{h}" alt="" loading="lazy"><b>{e(s["name"])}{f"<small>{plural(n, 'project')}</small>" if n else ""}</b></a>')
 
 
@@ -315,18 +329,26 @@ def sector_page(s, idx):
 
     needs = "".join(f'<article class="need"><h3>{e(n["t"])}</h3><p>{e(n["d"])}</p></article>' for n in s["needs"])
     rows = []
-    for p in ps:
+    big = ps if len(ps) < 9 else ps[:6]  # a long list shows its first six big and the rest as a grid
+    for p in big:
         live = go_button(p, root, "u", "Open the live site")
         text = (f'<p class="why"><b>What it brings to a {e(s["noun"])} site</b>{e(why[p["slug"]])}</p>' if p["slug"] in why else f'<p>{e(p["d"])}</p>')
         rows.append(f"""<article class="proj" id="{p['slug']}" style="--pa:{field(p['acc'])};--pon:{on_colour(field(p['acc']))}">
 <div class="pm" data-media="{p['slug']}"><img src="{root}{e(p['img'])}" alt="{e(p['n'])}, {e(p['c'])}" loading="lazy" style="object-position:{e(p['pos'])}">
 <button type="button" class="open" data-open="{p['slug']}" aria-label="Watch {e(p['n'])} big"></button></div>
 <div class="pinfo"><h3><a href="{root}work/{p['slug']}/">{e(p['n'])}</a></h3>
-<p class="cat">{e(p['c'])}{f", {KIND[kind(p)].lower()}" if kind(p) else ""}</p>
+<p class="cat">{e(cat(p))}</p>
 {text}
 <div class="acts"><a class="b" href="{root}work/{p['slug']}/">Case study</a>{live}</div></div>
 </article>""")
+    if len(ps) > len(big):
+        rows.append('<div class="grid">' + "".join(
+            f'<a class="gi" href="{root}work/{p["slug"]}/"><span class="pm" data-media="{p["slug"]}"><img src="{root}{e(p["img"])}" alt="" loading="lazy" style="object-position:{e(p["pos"])}"></span>'
+            f'<b>{e(p["n"])}</b><small>{e(cat(p))}</small></a>' for p in ps[len(big):]) + "</div>")
     notes = []
+    bys = list(dict.fromkeys(p["by"] for p in ps if p.get("by")))
+    if bys:
+        notes.append("Projects marked <b>with " + " or ".join(e(b) for b in bys) + "</b> were designed and built together with that developer.")
     if any(kind(p) == "concept" for p in ps):
         notes.append("Projects marked <b>concept</b> are self-initiated: the brand is fictional, the design, motion and build are mine.")
     if any(kind(p) == "unofficial" for p in ps):
@@ -336,7 +358,7 @@ def sector_page(s, idx):
     addons = e(", ".join(a[0].lower() + a[1:] if not a[:2].isupper() else a for a in s["addons"]))
     steps = "".join(f'<div class="step"><h3>{e(st["t"])}</h3><p>{e(st["d"])}</p></div>' for st in s["steps"])
     faq = "".join(f"<details><summary>{e(q['q'])}</summary><p>{e(q['a'])}</p></details>" for q in s["faq"])
-    sdata = as_json([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "type", "live")} | {"x": explore_path(p)} for p in ps])
+    sdata = as_json([{k: p.get(k, "") for k in ("slug", "n", "c", "acc", "v", "img", "pos", "d", "live")} | {"x": explore_path(p), "k": tag(p)} for p in ps])
     if own:
         work_head = (f"{e(s['name'])}, built.", f"{plural(len(own), 'project')} so far. Tap a screen to watch it big, or open the case study.")
     else:
@@ -416,16 +438,20 @@ def work_page(p, idx):
     kd = kind(p)
     title = f"{p['n']}: {p['c']} website case study · {SITE['name']}"
     desc = cs["line"] + {"concept": " A self-initiated concept, designed and built by Nayeem Hoshen.",
-                         "unofficial": " An unofficial concept, designed and built by Nayeem Hoshen.", "": ""}[kd]
+                         "unofficial": " An unofficial concept, designed and built by Nayeem Hoshen.", "collab": "", "": ""}[kd]
+    if p.get("by"):
+        desc = cs["line"] + f" Designed and built by Nayeem Hoshen together with {p['by']}."
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": sec["name"], "item": BASE + f"sectors/{sec['slug']}/"},
         {"@type": "ListItem", "position": 3, "name": p["n"], "item": BASE + path}]}
     work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["n"], "headline": cs["line"],
             "description": p["d"], "url": BASE + path, "image": BASE + p["img"], "genre": sec["name"],
-            "creativeWorkStatus": "Concept" if kd else "Published", "inLanguage": "en",
+            "creativeWorkStatus": "Concept" if kd in ("concept", "unofficial") else "Published", "inLanguage": "en",
             "creator": {"@type": "Person", "name": SITE["person"], "url": BASE},
             "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": BASE}}
+    if p.get("by"):
+        work["contributor"] = {"@type": "Person", "name": p["by"]}
     if p.get("v"):
         work["video"] = {"@type": "VideoObject", "name": f"{p['n']}: screen recording", "description": p["d"],
                          "contentUrl": BASE + p["v"], "thumbnailUrl": BASE + p["img"], "uploadDate": SITE["updated"]}
@@ -434,7 +460,9 @@ def work_page(p, idx):
     meta = [("Sector", f'<a href="{root}sectors/{sec["slug"]}/">{e(sec["name"])}</a>'), ("Project", e(p["c"]))]
     if cs.get("where"):
         meta.append(("Setting", e(cs["where"])))
-    meta.append(("Role", "Concept, design and build"))
+    meta.append(("Role", "Design and build" if p.get("by") else "Concept, design and build"))
+    if p.get("by"):
+        meta.append(("Made with", e(p["by"])))
     if p.get("platform"):
         meta.append(("Platform", e(p["platform"])))
     meta.append(("Status", STATUS[kd]))
@@ -450,18 +478,20 @@ def work_page(p, idx):
 </div></section>"""]
 
     sdata = [{"slug": p["slug"], "n": p["n"], "c": p["c"], "acc": p["acc"], "v": p.get("v", ""), "img": p["img"],
-              "pos": p["pos"], "d": p["d"], "type": p.get("type", ""), "live": p.get("live", ""), "x": xp}]
-    if cs.get("kitchens"):
+              "pos": p["pos"], "d": p["d"], "k": tag(p), "live": p.get("live", ""), "x": xp}]
+    extra_films = cs.get("films") or ({"title": f"{COUNT.get(len(cs['kitchens']), len(cs['kitchens']))} restaurants, one build.",
+                                       "lead": "Each kitchen is a full site of its own. Tap a screen to watch it.", "items": cs["kitchens"]} if cs.get("kitchens") else None)
+    if extra_films:
         cards = []
-        for k in cs["kitchens"]:
+        for k in extra_films["items"]:
             sdata.append({"slug": k["slug"], "n": k["n"], "c": k["c"], "acc": k["palette"][1], "v": k["v"], "img": k["img"],
-                          "pos": "50% 50%", "d": k["p"], "type": p.get("type", ""), "live": "", "x": ""})
+                          "pos": "50% 50%", "d": k["p"], "k": tag(p), "live": "", "x": ""})
             cards.append(f"""<article class="kit"><div class="pm" data-media="{k['slug']}" style="aspect-ratio:{k['ar']}"><img src="{root}{e(k['img'])}" alt="{e(k['n'])}, {e(k['c'])}" loading="lazy">
 <button type="button" class="open" data-open="{k['slug']}" aria-label="Watch {e(k['n'])} big"></button></div>
 <div class="kin"><h3>{e(k['n'])}</h3><p>{e(k['c'])}. {e(k['p'])}</p></div></article>""")
         sections.append(f"""<section class="sec g" id="kitchens">
-<div class="sh"><h2>{COUNT.get(len(cs["kitchens"]), len(cs["kitchens"]))} restaurants, one build.</h2><p>Each kitchen is a full site of its own. Tap a screen to watch it.</p></div>
-<div class="kits">{''.join(cards)}</div>
+<div class="sh"><h2>{e(extra_films['title'])}</h2><p>{e(extra_films['lead'])}</p></div>
+<div class="kits{' one' if len(cards) == 1 else ''}">{''.join(cards)}</div>
 </section>""")
 
     figs = []
@@ -470,7 +500,7 @@ def work_page(p, idx):
         w, h = jpeg_size(src)
         figs.append(f"""<figure class="mom reveal"><img src="{root}{src}" width="{w}" height="{h}" alt="{e(p['n'])}: {e(m['h'])}" loading="lazy">
 <figcaption><h3>{e(m['h'])}</h3><p>{e(m['p'])}</p></figcaption></figure>""")
-    sections.append(f"""<section class="sec{' g' if not cs.get('kitchens') else ''}" id="moments">
+    sections.append(f"""<section class="sec{' g' if not extra_films else ''}" id="moments">
 <div class="sh"><h2>What you see as you scroll.</h2><p>Stills from the recording, in the order you meet them.</p></div>
 <div class="moms">{''.join(figs)}</div>
 </section>""")
@@ -611,7 +641,7 @@ def sectors_index():
                                for i, s in enumerate(SECTORS)]}
     title = "Web Design by Industry | Nayeem Hoshen"
     desc = ("Websites for restaurants, clinics, gyms, salons, fashion stores, food brands, architects, schools, "
-            "software products, car brands and luxury houses. Pick your industry to see the work.")
+            "travel companies, property developers, weddings and events, software, car and luxury brands. Pick your industry to see the work.")
     return f"""{head(title, desc, 'sectors/', 'assets/img/share.jpg', root, jsonld(crumbs) + jsonld(lst))}
 <body data-root="{root}">
 {menu(root, 'sectors')}
@@ -632,15 +662,16 @@ def sectors_index():
 
 # ---------------------------------------------------------------- home page (blocks injected into index.html)
 # the sites on the wall of the first screen, in the order of the sheet that tools/wall.py makes; f: plays as a film
-WALL = ["crosta", "vauclair", "froth", "keel", "stack-shack", "solune", "strata", "joes-coffee", "weeby", "le-cercle", "colour-drop", "volta", "bm-shell", "bubba",
-        "chai-theory", "wok-wave", "dentex", "kerb", "hale", "tumble", "aria-max", "little-big-habits", "verdant", "mr-wala", "vitrine", "flowbase"]
+WALL = ["uniq-burger", "vauclair", "tideline", "weeby", "miravane", "crosta", "ktm-bikeville", "ecorce", "strata", "vikram-nila", "froth", "bayline", "bubba",
+        "aarav-meera", "dada-bhai", "colour-drop", "premier-mountain", "wok-wave", "solune", "lays", "dhamtari-roadways", "roost", "volta", "kilnhouse", "jama-delicacy", "mr-wala"]
+LOOPS = {"uniq-burger", "bayline", "miravane"}  # short films made for the wall, in assets/wall
 
 
 def home_blocks():
     by = {p["slug"]: p for p in PROJECTS}
     films = {x for _, x, _ in LETTERS}
-    wall = [{"s": k, "n": by[k]["n"], "c": by[k]["c"]} | ({"f": f"assets/letters/{k}.mp4"} if k in films else {}) for k in WALL]
-    names = "".join(f'<li data-s="{p["slug"]}"><a href="work/{p["slug"]}/"><b>{e(p["n"])}</b><span>{e(p["c"])}{f", {KIND[kind(p)].lower()}" if kind(p) else ""}</span></a></li>' for p in PROJECTS)
+    wall = [{"s": k, "n": by[k]["n"], "c": by[k]["c"]} | ({"f": f"assets/wall/{k}.mp4"} if k in LOOPS else {"f": f"assets/letters/{k}.mp4"} if k in films else {}) for k in WALL]
+    names = "".join(f'<li data-s="{p["slug"]}"><a href="work/{p["slug"]}/"><b>{e(p["n"])}</b><span>{e(cat(p))}</span></a></li>' for p in PROJECTS)
     ls = [look(s) for s in SECTORS]
     chips = "".join(f'<a href="sectors/{x["k"]}/" style="--c:{s["look"]["chip"]}" aria-label="{e(x["n"])}"{" class=" + chr(34) + "wide" + chr(34) if x["r"] > 1 else ""}><img src="assets/things/{x["i"]}.webp" alt="" loading="lazy"></a>'
                     for x, s in zip(ls, SECTORS))
@@ -664,6 +695,8 @@ def home_blocks():
 def inject_home():
     p = ROOT / "index.html"
     s = p.read_text(encoding="utf-8")
+    s = re.sub(r'content="\d+ websites', f'content="{len(PROJECTS)} websites', s)
+    s = re.sub(r"(<span data-collabs>)[^<]*(</span>)", lambda m: f"{m.group(1)}{sum(1 for x in PROJECTS if x.get('by'))}{m.group(2)}", s)
     s = re.sub(r"(<span data-count>)\d+(</span>)", lambda m: f"{m.group(1)}{len(PROJECTS)}{m.group(2)}", s)
     for tag, body in home_blocks().items():
         s, n = re.subn(rf"<!-- {tag}:START.*?<!-- {tag}:END -->", lambda m: f"<!-- {tag}:START (made by tools/build.py) -->{body}<!-- {tag}:END -->", s, flags=re.S)
@@ -692,8 +725,8 @@ def main():
         for k in p["sectors"]:
             assert k in slugs, f"{p['n']}: unknown sector {k}"
     # the home page doesn't need case-study text; x is the walkthrough page, if the project has one
-    lite = [{k: v for k, v in p.items() if k != "cs"} | {"x": explore_path(p), "pa": field(p["acc"]), "on": on_colour(field(p["acc"]))} for p in PROJECTS]
-    data = {"sectors": [{"slug": s["slug"], "short": s["short"], "count": len(in_sector(s["slug"]))} for s in SECTORS], "projects": lite}
+    lite = [{k: v for k, v in p.items() if k not in ("cs", "f", "type", "by")} | {"k": tag(p)} | {"x": explore_path(p), "pa": field(p["acc"]), "on": on_colour(field(p["acc"]))} for p in PROJECTS]
+    data = {"picks": SITE["picks"], "sectors": [{"slug": s["slug"], "short": s["short"], "count": len(in_sector(s["slug"]))} for s in SECTORS], "projects": lite}
     (ROOT / "js/data.js").write_text("/* Generated by tools/build.py from data/portfolio.json */\nwindow.PORTFOLIO = "
                                      + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     (ROOT / "sectors").mkdir(exist_ok=True)

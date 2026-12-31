@@ -32,11 +32,14 @@
     es.forEach(function (e) { var v = e.target.__video; if (!v) return; if (e.isIntersecting) play(v); else pause(v); });
   }, { threshold: 0.25 }) : null;
   $$('[data-media]').forEach(function (m) {
-    var p = bySlug[m.getAttribute('data-media')];
+    var p = bySlug[m.getAttribute('data-media')], card = m.closest('.gi');
     if (!p || !p.v) return;
     var v = mkVideo(p);
     m.insertBefore(v, m.querySelector('.open')); m.__video = v;
-    if (vio) vio.observe(m);
+    if (card) { // the grid of a long list: a film plays while you point at it
+      card.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(v); });
+      card.addEventListener('pointerleave', function () { pause(v); v.classList.remove('on'); });
+    } else if (vio) vio.observe(m);
   });
 
   // ------------------------------------------------------------ reveals
@@ -53,13 +56,12 @@
   });
 
   // ------------------------------------------------------------ project viewer
-  var KIND = { concept: 'Concept', unofficial: 'Unofficial concept' };
   var room = $('#room'), lastFocus = null;
   function openRoom(p) {
     if (!room || !p) return;
     lastFocus = document.activeElement;
     $('#rName').textContent = p.n;
-    $('#rCat').textContent = p.c + (KIND[p.type] ? ', ' + KIND[p.type].toLowerCase() : '');
+    $('#rCat').textContent = p.c + (p.k ? ', ' + p.k : '');
     $('#rDesc').textContent = p.d;
     var live = $('#rLive');
     if (p.live) { live.href = url(p.live); live.target = '_blank'; live.textContent = 'Open the live site'; live.hidden = false; }
@@ -81,7 +83,7 @@
   function closeRoom() {
     if (!room || room.hidden) return;
     room.hidden = true; $('#rMedia').innerHTML = ''; document.documentElement.style.overflow = '';
-    $$('[data-media]').forEach(function (m) { var r = m.getBoundingClientRect(); if (m.__video && r.bottom > 0 && r.top < innerHeight) play(m.__video); });
+    $$('[data-media]').forEach(function (m) { var r = m.getBoundingClientRect(); if (m.__video && !m.closest('.gi') && r.bottom > 0 && r.top < innerHeight) play(m.__video); });
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   document.addEventListener('click', function (e) {

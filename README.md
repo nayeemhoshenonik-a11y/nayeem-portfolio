@@ -105,6 +105,16 @@ window: it plays on its own, and scrolling, swiping, the arrow keys or dragging 
 it like scrolling the real page. The chapters come from `cs.mt`. These pages are kept out of the
 sitemap and point search engines to the case study.
 
+### Projects made with someone else
+
+Set `"by": "their name"` on a project and `"type": "collab"` (or `"unofficial"` for a real brand). The name then appears wherever
+the project does: the list, the viewer, the theatre, its industry page and its case study.
+
+### Favourites
+
+The home list opens with the first `site.picks` projects; the others are behind "All". The order in `projects` is the order
+everywhere, so put the strongest first. An industry page shows its first six big and the rest as a grid once it has nine or more.
+
 Only describe what the recording shows. No invented clients, reviews or results.
 
 ### Change the site's colours
@@ -136,6 +146,7 @@ Extra fields in a sector:
   file). `bg` is three colours from the middle out, or a CSS gradient; `name` colours the word, `ink` the text, `on` the text on
   the button. `h` or `w` is the size of the thing in screen heights or widths, `x`, `y`, `rot` nudge it, `cap` is the tallest the
   word may get. `at` is `top` for something that hangs from the top edge, or `floor` for a picture that fills the bottom.
+  For `floor`, `sky` is the empty part of the picture above the scene (0 to 1) and `tile` the colour of the name on its tile.
 - `"run"`: how it reads in the contact sentence ("I run a clinic").
 - `"offer"` and `"cta"`: the line and the button of the contact block.
 - `"related"` and `"demo"`: for a sector without its own project yet (gyms, salons). `related` lists the closest
@@ -173,7 +184,7 @@ js/menu.js            the floating menu
 assets/img            project stills and portrait
 assets/video          project screen recordings
 assets/work           case study stills (assets/work/<slug>/1.jpg …)
-assets/wall           first screen: the picture sheet, and the same view as a still
+assets/wall           first screen: the picture sheet, three short films, and the same view as a still
 assets/things         the products, cut out of the projects' own pictures
 assets/letters        short, small films for the closing letters and the wall
 assets/fonts          Instrument Sans (text, and a narrow cut for headings) and the letters of the big words. All SIL Open

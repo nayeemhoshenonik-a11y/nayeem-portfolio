@@ -52,7 +52,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('video[data-v]'), prepVideo);
 
   // the second way in, next to the case study: the live demo (new tab), or the recorded walkthrough
-  var KIND = { concept: 'Concept', unofficial: 'Unofficial concept' };
   function goLink(a, p, liveLabel) {
     if (p.live) { a.href = p.live; a.target = '_blank'; a.rel = 'noopener'; a.textContent = liveLabel; a.hidden = false; }
     else if (p.x) { a.href = p.x; a.removeAttribute('target'); a.textContent = 'Scroll through it'; a.hidden = false; }
@@ -66,7 +65,7 @@
     if (!p) return;
     lastFocus = document.activeElement;
     $('#rName').textContent = p.n;
-    $('#rCat').textContent = p.c + (KIND[p.type] ? ', ' + KIND[p.type].toLowerCase() : '');
+    $('#rCat').textContent = p.c + (p.k ? ', ' + p.k : '');
     goLink($('#rLive'), p, 'Open the live site');
     $('#rCase').href = 'work/' + p.slug + '/'; $('#rCase').hidden = false;
     $('#rDesc').textContent = p.d;
@@ -210,7 +209,7 @@
       var p = ALL[i];
       cn.style.setProperty('--acc', p.acc);
       $('#cnNum').textContent = pad(i + 1) + ' / ' + pad(M);
-      $('#cnCat').textContent = p.c + (KIND[p.type] ? ', ' + KIND[p.type].toLowerCase() : '');
+      $('#cnCat').textContent = p.c + (p.k ? ', ' + p.k : '');
       $('#cnName').textContent = p.n;
       $('#cnDesc').textContent = p.d;
       $('#cnCase').href = 'work/' + p.slug + '/';

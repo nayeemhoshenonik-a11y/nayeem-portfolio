@@ -14,5 +14,5 @@ for i, slug in enumerate(build.WALL + ["strata", "crosta"]):
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2
     sheet.paste(im.crop((x, y, x + W, y + H)), (i % 4 * W, i // 4 * H))
-sheet.save(ROOT / "assets/wall/wall.webp", quality=82, method=6)
+sheet.save(ROOT / "assets/wall/wall.webp", quality=78, method=6)
 sheet.resize((W * 2, H * 7 // 2), Image.LANCZOS).save(ROOT / "assets/wall/wall-s.webp", quality=80, method=6)
